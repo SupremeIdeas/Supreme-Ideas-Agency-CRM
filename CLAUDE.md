@@ -124,6 +124,29 @@ anyone's wallet.
   keep them together if this is ever touched. An expired handoff is a plain 404 regardless of
   role, and only a successful serve writes a `confidential_handoff_downloads` row.
 
+## COHURT GROUPS + CHAT ARE LIVE (Phase 5 — done, 2026-12-12)
+
+**Never reuse `x-nia-glow-wrapper` outside the Nia/support-chat experience** — its own
+docblock says so explicitly, and Cohurt's typing indicator already needed a plain
+cache-backed equivalent instead (`CohurtGroupChat`'s `typingCacheKey()`/`whoIsTyping()`).
+Same caution applies to any future reuse of a component whose docblock names what it's
+*for* — check that list before assuming it fits a new use.
+
+- **`CohurtInviteService::accept()` is the one shared path** both invite entry points
+  (`CohurtInviteController` for an already-registered user, `RegisterResponse` for a brand
+  new one) call. Don't duplicate its logic in either place.
+- **`RegisterResponse` now has two session-flag redirects stacked** (the Cohurt pending
+  invite, checked first, then the pre-existing white-label funnel continuation). If a future
+  phase adds a third, keep the same "pull from session, redirect if present" shape — it's
+  the established pattern for "this registration should land somewhere other than the
+  default destination."
+- **No broadcasting driver is configured in this fork** (`BROADCAST_CONNECTION=log`) —
+  Cohurt chat polls (`wire:poll.2s`), same as the existing support chat. Don't introduce
+  Reverb/Pusher for a single feature; if a future phase needs real broadcasting for a good
+  reason, that's a platform-wide decision, not a per-feature one.
+- **`cohurt_groups.is_open` groups have no funding progress shown yet on purpose** — Phase 6
+  supplies the real numbers. Don't add a progress bar before then.
+
 ## Tech stack (inherited from NaaraSim — do not substitute)
 
 - **Laravel 12** (PHP 8.2+), TALL stack: **Livewire 3** + **Alpine.js 3** + **Tailwind 3.4** (`darkMode: 'class'`)

@@ -217,6 +217,14 @@ if (class_exists(\App\Http\Controllers\WlFunnelStartController::class)) {
 }
 Route::get('/contact', fn () => view('marketing.contact', ['sections' => SiteContent::page('contact')]))->name('contact');
 
+// Supreme Ideas CRM Phase 5 §2 — Cohurt invite link. Deliberately NOT behind
+// auth: a guest clicking it gets parked (session) and sent to register;
+// an authenticated user joins immediately. The two friendly error pages
+// are §5's explicit "clear expired/invalid state, not a generic error".
+Route::get('/cohurt/join/{token}', App\Http\Controllers\CohurtInviteController::class)->name('cohurt.join');
+Route::get('/cohurt/invite-expired', fn () => view('pages.cohurt-invite-expired'))->name('cohurt.invite-expired');
+Route::get('/cohurt/invite-invalid', fn () => view('pages.cohurt-invite-invalid'))->name('cohurt.invite-invalid');
+
 // Help Center hub (Naara Care overhaul) — one route reachable both signed in
 // and signed out; only the live chat thread below (/support) requires auth.
 Route::get('/help', \App\Livewire\HelpCenter::class)->name('help.center');
@@ -448,6 +456,10 @@ Route::middleware(['auth', 'active'])->group(function () {
         // signed-in client's own workspace inside each component's mount().
         Route::get('/workspaces/{workspace}/brief', BriefIntake::class)->name('agency.brief');
         Route::get('/workspaces/{workspace}/tracker', ProjectTracker::class)->name('agency.tracker');
+        // Supreme Ideas CRM Phase 5 §3/§4 — Cohurt groups.
+        Route::get('/cohurt/browse', App\Livewire\Cohurt\BrowseGroups::class)->name('cohurt.browse');
+        Route::get('/cohurt/groups/{group}/chat', App\Livewire\Cohurt\CohurtGroupChat::class)->name('cohurt.chat');
+        Route::get('/cohurt/messages/{message}/attachment', App\Http\Controllers\CohurtMessageAttachmentController::class)->name('cohurt.message.attachment');
         // Supreme Ideas CRM Phase 4 §3/§4 — pay an invoice installment, download a released file.
         Route::post('/invoice-installments/{installment}/pay/{gateway}', [App\Http\Controllers\InvoiceInstallmentPaymentController::class, 'initiate'])->name('agency.installment.pay');
         Route::get('/confidential-handoffs/{handoff}/download', App\Http\Controllers\ConfidentialHandoffController::class)->name('confidential-handoffs.download');

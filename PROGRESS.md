@@ -9,12 +9,14 @@
 
 ## NEXT
 
-1. **Start Phase 5 (Cohurt — Groups & WhatsApp-style Collaboration Layer)** —
-   `docs/blueprint/SupremeIdeasCRM_Phase5_CohurtGroups.md`. By now every phase's own §0 reuse
-   map has needed at least one real correction against actual code (Phase 2: the named classes
-   never existed anywhere; Phase 3: Wizard/Builder do something unrelated; Phase 4: Credits ≠
-   wallet money) — verify Phase 5's claims the same way before building on them, it's the
-   established pattern now, not an exception.
+1. **Start Phase 6 (Cohurt — Funding, Approval & License Issuance Loop)** —
+   `docs/blueprint/SupremeIdeasCRM_Phase6_CohurtFundingLicensing.md`. Builds the funding math,
+   admin approval, and license-key issuance directly on `cohurt_groups`/`cohurt_group_members`
+   (Phase 5). Phase 5 deliberately left the chat header's funding progress hidden rather than
+   faked — Phase 6 is where real numbers arrive; wire the header up once they exist instead of
+   guessing at a shape now. Keep verifying each phase's §0 against real code — Phase 5's own
+   §0 caught Phase 1's `WhatsAppAutopilot` mischaracterization, so even a phase that corrects
+   an earlier one isn't automatically exempt from needing its *own* claims checked.
 2. **Still no "create workspace" admin screen** — Phase 3 didn't need one, Phase 4 didn't
    either (it operates on projects that already exist). The only way to create a `Workspace`
    row is directly. Build one whenever a phase actually needs it, or on its own if it starts
@@ -47,6 +49,59 @@
 ---
 
 ## DONE
+
+- **Phase 5: Cohurt — Groups & WhatsApp-style Collaboration Layer (2026-12-12).**
+  - **This phase's own §0 already corrects an earlier phase's mistake** — Phase 1's blueprint
+    named `app/Services/WhatsApp` as the reuse target for Cohurt's chat UI; Phase 5's §0 found
+    (and said plainly) that's wrong: `WhatsAppAutopilot`/`WhatsAppCloudClient` are a WhatsApp
+    *Business Cloud API* integration for outbound messages to real phone numbers, not an
+    in-app group-chat framework. Checked independently and confirmed correct. **One more
+    reuse claim needed a correction anyway**: §4 suggests reusing
+    `x-nia-glow-wrapper` for the typing indicator — that component's own docblock explicitly
+    scopes it to "the Nia chat input... never search, login, forms, filters, admin, or the
+    Wizard," so using it for Cohurt would be the same category of mistake this phase's §0
+    already caught once. Built a plain `ns-card`-based equivalent instead. Confirmed
+    `SupportConversation`/`SupportMessage`'s 1:1 shape and `BROADCAST_CONNECTION=log` (no
+    broadcasting driver) directly — both as claimed.
+  - **§1 — four new tables**, built verbatim to spec: `cohurt_groups`, `cohurt_group_members`
+    (a real model, not a bare pivot — `role`/`invited_by`/`joined_at` need querying),
+    `cohurt_invites`, `cohurt_messages` (attachment columns deliberately mirror
+    `SupportMessage`'s field names/semantics — reuse the *pattern*, not the table, per §0/§1).
+  - **§2 — the invite-then-redirect flow**: `CohurtInviteController` (`/cohurt/join/{token}`,
+    not behind auth) handles both branches — a guest's token is parked in session and they're
+    sent to `register`; an authenticated user joins immediately. `RegisterResponse` (the
+    fork's existing Fortify extension point — it already had an identical pattern for the
+    white-label funnel's `wl_funnel_continue` session flag, so this isn't a new mechanic, just
+    a new session key using the established one) pulls the parked token post-registration and
+    redirects straight into the group's chat, skipping both the normal dashboard destination
+    and the Aurora Welcome animation. `CohurtInviteService::accept()` is the one shared
+    acceptance path both entry points call, so they can't drift apart.
+  - **§3 — `/cohurt/browse`**: `is_open = true` groups only, filterable by `product_id`, a
+    member-count "so far" signal — no funding math yet, deliberately (Phase 6's job).
+  - **§4 — `CohurtGroupChat`**: `mount()` aborts 403 for a non-member, checked against a real
+    `cohurt_group_members` row, not hidden navigation. `wire:poll.2s` for messages (matching
+    the fork's no-broadcasting-driver reality). Typing state lives in short-TTL cache entries
+    keyed per user per group (`cohurt:typing:{group}:{user}`), not a database table — correct
+    for ephemeral state, and verified to let multiple users' typing states coexist without
+    overwriting each other. Funding progress in the header is deliberately absent (not a fake
+    progress bar) until Phase 6 supplies real numbers. Also built (not explicitly asked for by
+    §1–§5, but a message with an attachment and no way to retrieve it would be a dead link):
+    `CohurtMessageAttachmentController`, same private-disk-streaming pattern as
+    `SupportVoiceController`, scoped to group membership.
+  - **§5 — verified live, every bullet, via a real `php artisan serve` round-trip**: a guest
+    clicking an invite link is parked and redirected to `/register`; completing registration
+    in that same session lands directly on `/cohurt/groups/{id}/chat` with **zero** stop at
+    the dashboard — confirmed on the wire, not inferred; the same invite token, reused, now
+    redirects to the dedicated `cohurt.invite-invalid` page (not a generic error), and a
+    separately-seeded expired token redirects to `cohurt.invite-expired`; `/cohurt/browse`
+    rendered exactly one of two seeded groups (the `is_open` one) and omitted the invite-only
+    one by name; a non-member's direct URL guess at a group's chat got a 403; two users'
+    typing-cache entries were confirmed to coexist simultaneously without either overwriting
+    the other, and `whoIsTyping()` was confirmed to exclude the viewing user's own name from
+    what they see.
+  - **Not built**: the nice-to-have in §2.2 (actually sending an invite link over real
+    WhatsApp via `WhatsAppAutopilot`) — explicitly flagged in the spec itself as a later-phase
+    addition, not this one.
 
 - **Phase 4: Invoicing, Deposit-Split Payments & Confidential Handoff (2026-12-12).**
   - **§0's payment/payout/attachment-pattern claims were all accurate** (checked directly,
