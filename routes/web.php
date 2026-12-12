@@ -157,6 +157,8 @@ use App\Livewire\Admin\PortInRequests;
 use App\Livewire\Notifications;
 use App\Livewire\PartnerEarnings;
 use App\Livewire\PricingPage;
+use App\Livewire\Agency\BriefIntake;
+use App\Livewire\Agency\ProjectTracker;
 use App\Livewire\Profile;
 use App\Livewire\Receipts;
 use App\Livewire\Referrals;
@@ -442,6 +444,11 @@ Route::middleware(['auth', 'active'])->group(function () {
         // Route::get('/numbers/port-in', PortIn::class)->name('numbers.port-in');
         Route::get('/referrals', Referrals::class)->name('referrals');
 
+        // Supreme Ideas CRM Phase 3 §2/§4 — Core Agency OS. Scoped to the
+        // signed-in client's own workspace inside each component's mount().
+        Route::get('/workspaces/{workspace}/brief', BriefIntake::class)->name('agency.brief');
+        Route::get('/workspaces/{workspace}/tracker', ProjectTracker::class)->name('agency.tracker');
+
         // NaaraCredits rewards area (loyalty module) — opt-in earning.
         Route::get('/receipts', Receipts::class)->name('receipts');
         Route::get('/rewards', Rewards::class)->name('rewards');
@@ -709,6 +716,8 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
     ->group(function () {
         // Panel entry + 2FA self-enrolment — any panel user (incl. staff).
         Route::get('/', App\Livewire\Admin\Dashboard::class)->name('dashboard');
+        // Supreme Ideas CRM Phase 3 §4 — CEO/staff internal task board, every project.
+        Route::get('/tasks', App\Livewire\Admin\TaskBoard::class)->name('tasks');
         Route::get('/security', Security::class)->name('security');
         // Personal account (any panel user manages their own name/email/password).
         Route::get('/account', App\Livewire\Admin\Account::class)->name('account');

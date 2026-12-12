@@ -81,6 +81,27 @@ SupremeIdeasCRM_Phase2_DESIGN-PROPOSAL.md` has the full reasoning for that gap.
   system for its own subscribers, or does it call out to this CRM as the one master for every
   product? See `PROGRESS.md` NEXT — nothing built in Phase 2 forecloses either answer.
 
+## CORE AGENCY OS IS LIVE (Phase 3 — done, 2026-12-12)
+
+`workspaces` → `creative_briefs`/`projects` → `milestones`/`tasks`, plus `ai_actions_log` as the
+audit trail for every autonomous AI write. **Read
+`docs/blueprint/SupremeIdeasCRM_Phase3_CoreAgencyOS.md` before touching this area** — its own
+§0 reuse map names `app/Services/Wizard`, `app/Services/Builder` and `app/Services/Support` as
+things to repoint; two of those three turned out, on direct inspection, to do something
+unrelated to what §0 claims (Wizard is an eSIM/Numbers purchase-option classifier, Builder is
+the marketing-site CMS page builder) — do not assume any phase's reuse map is accurate without
+checking the real code first, the way Phase 1's own direct-inspection audit did.
+
+- **`App\Livewire\Agency\BriefIntake`** is a small, self-contained step machine — it does not
+  use Wizard. **`App\Jobs\GenerateProjectTimeline`** calls `App\Services\AI\AnthropicClient`
+  directly — it does not use Builder's `PageBuilderService`.
+- **The AI-assisted task-assignee suggestion never writes `tasks.assignee_id` by itself** —
+  only the CEO's own `confirmAssignee()` click does. Keep that split if this flow is ever
+  touched again; it's the one guardrail Phase 3's own §6 testing section calls out by name.
+- `ai_actions_log.required_approval` is `false` for `generate_timeline` (nothing money-moving)
+  and `true` for the assignee suggestion. Phase 4 is where this flag starts actually gating a
+  money or file-release action — don't assume it already does.
+
 ## Tech stack (inherited from NaaraSim — do not substitute)
 
 - **Laravel 12** (PHP 8.2+), TALL stack: **Livewire 3** + **Alpine.js 3** + **Tailwind 3.4** (`darkMode: 'class'`)

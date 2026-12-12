@@ -9,11 +9,15 @@
 
 ## NEXT
 
-1. **Start Phase 3 (Core Agency OS)** — `docs/blueprint/SupremeIdeasCRM_Phase3_CoreAgencyOS.md`.
-   All 10 phase docs are now committed (the owner re-sent the zip this session; see DONE).
-   Read Phase 3 fully before touching code — don't assume it, the way Phase 2's own §0 turned
-   out to assume classes that were never actually built (see DONE below). Confirm Phase 1's
-   deliverable checklist and Phase 2's §7 testing section still hold first.
+1. **Start Phase 4 (Invoicing, Deposit-Split Payments & Confidential Handoff)** —
+   `docs/blueprint/SupremeIdeasCRM_Phase4_InvoicingPaymentsHandoff.md`. Phase 3 deliberately
+   stopped `projects.status` at paid-or-not-paid specifically so Phase 4 builds the real
+   invoicing/payment-split mechanics on top, once — read its full spec before assuming
+   anything about how it plugs into Phase 3's schema (same lesson as Phase 2 and 3's own §0
+   reuse maps both turning out to need verification against real code, not just applying
+   them). Also wire up a "create workspace for a client" admin screen if Phase 4 needs one —
+   Phase 3 intentionally didn't build one since §1–§6 never asked for it, so right now the
+   only way to create a `Workspace` row is directly (tinker/seeder).
 2. **Phase 2 has one real gap, flagged in its own spec as needing the owner's decision (§0):**
    "once this fork becomes the generalized master, does the *original* NaaraSim installation
    keep running its own independent copy of Batches 1–7 for its own white-label subscribers, or
@@ -42,6 +46,76 @@
 ---
 
 ## DONE
+
+- **Phase 3: Core Agency OS (2026-12-12).**
+  - **Verified the §0 reuse map against real code before building on it — two of its five
+    claims didn't hold up, same pattern as Phase 2's §0.** `app/Services/Wizard` turned out to
+    be `WizardIntent`, a tiny free-text-to-fixed-option classifier for buying eSIM/Numbers
+    products — not a definable multi-step flow engine. `app/Services/Builder` turned out to be
+    `PageBuilderService`, the marketing-site Section Builder's draft/publish/rollback pipeline
+    for CMS page sections — completely unrelated to AI content generation. `app/Services/
+    Support`'s "the engine behind Nia... reading/typing/reveal phase machine" didn't match
+    either: `NaaraCareAgent` is a bounded tool-use loop for support *tickets* specifically, and
+    "Nia" turned out to be a CSS glow effect name inside the Wizard *widget*, not a separate
+    service. Built self-contained replacements instead of forcing a fit: a new, small
+    step-machine Livewire component for brief intake (§2), and a queued job that calls
+    `App\Services\AI\AnthropicClient` (the real, generic client already backing both
+    `WizardIntent` and `NaaraCareAgent`) directly for timeline generation (§3), rather than
+    routing through either wrong service. `App\Services\Staff\StaffService` and
+    `App\Services\Analytics\PlatformAnalyticsService` were NOT touched — Staff has no roster
+    method (it manages creating/promoting staff, not listing them; the task board queries the
+    role system directly instead) and Phase 3's own §1–§6 never actually requires touching
+    Analytics (that table's analytics row is forward-looking context for Phase 8, not a Phase 3
+    deliverable).
+  - **§1 — six new tables**, built verbatim to spec: `workspaces`, `creative_briefs` (created
+    before `projects` despite reading like its child, since `projects.creative_brief_id`
+    needs it to already exist), `projects` (status enum stops at paid-or-not — Phase 4's job
+    to go further), `milestones`, `tasks`. Models: `Workspace`, `Project`, `Milestone`, `Task`,
+    `CreativeBrief`, all with the relations the schema implies.
+  - **§2 — brief intake**: `App\Livewire\Agency\BriefIntake`, a small 5-question step machine
+    (project type, goals, references, budget range, timeline expectations — the vision doc's
+    own list), chat-styled (past answers render as sent bubbles, the live question as a
+    received one) using the same `ns-card`/`ns-ring` primitives already verified safe in
+    Phase 1's work, not a system borrowed from Wizard/Support. Each finished flow writes
+    `creative_briefs.structured_answers` as JSON keyed by step name and dispatches the
+    timeline job.
+  - **§3 — `App\Jobs\GenerateProjectTimeline`**, `ShouldQueue`, calls `AnthropicClient::
+    completeJson()` with the brief's structured answers, creates `milestones`, advances
+    `projects.status` to `timeline_generated`, and calls `AiActionsLog::record()`. Fails open
+    (returns silently) when no Anthropic key is configured — verified live: it does not throw
+    when `$ai->enabled()` is false, exactly the fallback posture every other AI feature in this
+    fork already uses.
+  - **§4 — the two task views**: `App\Livewire\Agency\ProjectTracker` (client Kanban,
+    `workspaces/{workspace}/tracker` — scoped to the *workspace*, not a single project, since
+    that's what the spec's own route shape implies and a workspace can hold more than one
+    project; `wire:poll.10s` rather than broadcasting, since this fork has no wallet/transaction
+    live-update mechanism of its own to reuse as §4 suggested — checked, wallet updates are
+    plain post-action page reloads, not a push/poll system) and `App\Livewire\Admin\TaskBoard`
+    (`{adminGateway}/tasks`, every task regardless of `client_visible`, with an AI-assisted
+    assignee suggestion that **only ever writes `tasks.assignee_id` on the CEO's own confirm
+    click** — suggestion and confirmation are two separate methods, verified by reading the
+    code path, not just by claim).
+  - **§5 — `ai_actions_log`**, built verbatim to spec, with `AiActionsLog::record()` as the one
+    write path (mirrors `App\Support\Auditor`'s existing discipline for admin actions).
+    `required_approval` stays `false` for `generate_timeline` (nothing money-moving yet,
+    exactly as §5 specifies) and is set `true` for the assignee suggestion, resolved when the
+    CEO confirms.
+  - **§6 — verified live, not just read**: logged in as a seeded client and a seeded admin via
+    a real `php artisan serve` + HTTP round-trip (same method as Phase 1's verification).
+    Confirmed directly on the wire: the client tracker shows a `client_visible = true` task
+    and genuinely omits a `client_visible = false` one in the same project (not just "the
+    query looks right" — the actual rendered HTML was checked); a client requesting another
+    client's workspace gets a 403; the admin task board renders every task regardless of
+    visibility; the AI-assignee flow's `suggestAssignee()`/`confirmAssignee()` split was
+    confirmed in the Livewire component code (only `confirmAssignee()` touches
+    `assignee_id`). Found and fixed one real robustness gap while testing with an
+    incompletely-seeded roles table: `User::role([...])` throws `RoleDoesNotExist` for a role
+    name with no row at all (not just "no users have it") — the task board now filters to
+    roles that actually exist first, matching the fail-open posture `FeatureEntitlements`/
+    `FeatureLocks` already use elsewhere in this fork, rather than letting an admin page
+    hard-500 over an incomplete seed.
+  - **Not built** (not asked for by §1–§6): a "create workspace" UI — the spec assumes
+    workspaces exist to be read/written, not a creation flow; tracked in NEXT.
 
 - **Phase 2: Generalize the License Authority (2026-12-12).** Owner re-sent the full
   `Supreme_Ideas_Agency_CRM_builds.zip` mid-session; all 10 phase docs are now committed to
