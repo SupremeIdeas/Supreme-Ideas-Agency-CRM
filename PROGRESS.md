@@ -9,23 +9,24 @@
 
 ## NEXT
 
-1. **Start Phase 4 (Invoicing, Deposit-Split Payments & Confidential Handoff)** —
-   `docs/blueprint/SupremeIdeasCRM_Phase4_InvoicingPaymentsHandoff.md`. Phase 3 deliberately
-   stopped `projects.status` at paid-or-not-paid specifically so Phase 4 builds the real
-   invoicing/payment-split mechanics on top, once — read its full spec before assuming
-   anything about how it plugs into Phase 3's schema (same lesson as Phase 2 and 3's own §0
-   reuse maps both turning out to need verification against real code, not just applying
-   them). Also wire up a "create workspace for a client" admin screen if Phase 4 needs one —
-   Phase 3 intentionally didn't build one since §1–§6 never asked for it, so right now the
-   only way to create a `Workspace` row is directly (tinker/seeder).
-2. **Phase 2 has one real gap, flagged in its own spec as needing the owner's decision (§0):**
+1. **Start Phase 5 (Cohurt — Groups & WhatsApp-style Collaboration Layer)** —
+   `docs/blueprint/SupremeIdeasCRM_Phase5_CohurtGroups.md`. By now every phase's own §0 reuse
+   map has needed at least one real correction against actual code (Phase 2: the named classes
+   never existed anywhere; Phase 3: Wizard/Builder do something unrelated; Phase 4: Credits ≠
+   wallet money) — verify Phase 5's claims the same way before building on them, it's the
+   established pattern now, not an exception.
+2. **Still no "create workspace" admin screen** — Phase 3 didn't need one, Phase 4 didn't
+   either (it operates on projects that already exist). The only way to create a `Workspace`
+   row is directly. Build one whenever a phase actually needs it, or on its own if it starts
+   blocking manual testing.
+3. **Phase 2 has one real gap, flagged in its own spec as needing the owner's decision (§0):**
    "once this fork becomes the generalized master, does the *original* NaaraSim installation
    keep running its own independent copy of Batches 1–7 for its own white-label subscribers, or
    does it start calling out to this CRM as the one true master for every product, NaaraSim
    included?" Nothing built this session forecloses either answer (the schema is additive and
    product-scoped either way, per the spec), but Phase 9 (multi-product Updater) will need an
    actual answer before it can wire up cross-product API calls. Ask before Phase 9.
-3. **The remaining rebrand work is a real content-writing project, not a find-replace.** This
+4. **The remaining rebrand work is a real content-writing project, not a find-replace.** This
    session fixed every *safe* "NaaraSim" → "Supreme Ideas CRM" occurrence: page titles, PWA
    name, installer defaults, config fallbacks, "Powered by" badges, the Wizard widget's own
    labels, generic auth-page copy. What's left (~100 files) is product-specific *content* —
@@ -46,6 +47,70 @@
 ---
 
 ## DONE
+
+- **Phase 4: Invoicing, Deposit-Split Payments & Confidential Handoff (2026-12-12).**
+  - **§0's payment/payout/attachment-pattern claims were all accurate** (checked directly,
+    unlike Phases 2 and 3's §0s) — `App\Services\Payments\PaymentGatewayInterface` really does
+    have all nine named gateway adapters plus `DisputeService`/`RefundService`,
+    `App\Models\SupportMessage`'s `attachment_path`/`attachment_mime`/`attachment_name`
+    pattern is real. **But §0 and §2's pseudocode still had two real mistakes**, caught before
+    writing code: (1) §2's `BuilderService` reference is the same `PageBuilderService`
+    mismatch Phase 3 already found (the marketing-site CMS builder, unrelated to AI
+    generation) — fixed the same way, `App\Services\AI\AnthropicClient::completeJson()`
+    directly. (2) §0/§3 name `App\Services\Credits\CreditService` as "the wallet system" — it
+    is not; `CreditService` is NaaraCredits, the non-monetary loyalty-points system
+    (check-ins, referral rewards). The real money wallet is `App\Services\Wallet\
+    WalletService`, and even that isn't actually right here: crediting the *paying client's
+    own wallet* for paying an invoice makes no business sense (why would paying an invoice
+    give the client more of their own spending power?). Used `App\Services\Platform\
+    PlatformEarningsService::accrue()` instead — the real "the agency earned revenue"
+    ledger — verified correct live (see §7 below).
+  - **§1 — four new tables**, built verbatim to spec: `invoices`, `invoice_installments`
+    (where the 50/50 split actually lives, as data), `confidential_handoffs`,
+    `confidential_handoff_downloads`. Models with the relations the schema implies, plus
+    `Invoice::markSentAndSplit()` (the one and only code path that creates installment rows
+    and advances `pending_approval` → `sent`) and `Invoice::allInstallmentsPaid()`.
+  - **§2 — `App\Jobs\DraftInvoiceFromProject`**: calls `AnthropicClient` directly (not
+    `BuilderService`), creates the invoice at `pending_approval`, logs to `ai_actions_log`
+    with `requiresApproval: true`. No code path inside the job can reach `sent` — confirmed by
+    reading every reference to `markSentAndSplit()`: `App\Livewire\Admin\InvoiceApproval` is
+    the only caller anywhere in the app.
+  - **§3 — payment collection**: a *separate* controller/webhook pair
+    (`InvoiceInstallmentPaymentController` + `InvoiceInstallmentWebhookController`) from the
+    existing wallet top-up flow (`PaymentWebhookController`), deliberately not a modification
+    of it — that controller is hard-wired to "credit the paying user's own wallet"
+    (`TopUpIntent`/`CreditWalletJob`), live money-critical code with no reason to risk for this
+    phase. The new webhook mirrors its verify-before-touch/log/idempotent-on-reference
+    discipline exactly, but settles to `PlatformEarningsService` instead (see above). The
+    installment's `gateway_reference` is recorded at *initiation*, before redirect, so the
+    webhook looks the installment up by that reference and uses its own pre-set `amount` —
+    never the webhook payload's self-reported figure, same money-safety discipline as the
+    existing top-up flow's `TopUpIntent` pattern.
+  - **§4 — confidential handoff**: `App\Livewire\Admin\ConfidentialHandoffUpload` (gated to
+    `super_admin`/`admin`/`staff` — this fork's role vocabulary has no literal "ceo" role;
+    same mapping `TaskBoard` already uses for "CEO or staff" — with zero AI/automation entry
+    point, not just an instruction not to use one) and `ConfidentialHandoffController` for
+    serving: expiry check and download-logging live in the *same* method, so there's exactly
+    one place to get "access-controlled, download-logged, expires regardless of role" right.
+  - **§5/§7 testing — verified live, not just read**: full tinker walkthrough confirmed an
+    invoice splits into correct deposit/completion amounts only via `markSentAndSplit()`;
+    paying the deposit alone leaves the invoice `partially_paid` and the **project status
+    unchanged** (does not advance until the completion installment also clears); paying both
+    advances the invoice to `paid` and the project to `paid`; `PlatformEarningsService::
+    balance()` correctly accrued the exact amount (1000, matching the two 500 installments) —
+    confirming money lands as agency revenue, not anywhere in the client's own wallet. Real
+    HTTP round-trip (same `php artisan serve` method as Phases 1 and 3) for the confidential
+    handoff: an expired handoff 404s and writes **zero** `confidential_handoff_downloads`
+    rows; a live one streams 200 with the correct content and writes **exactly one** row, for
+    the live handoff only — the precise behavior §5 asks for, confirmed on the wire, not
+    inferred from the code. Grepped the full diff for card-number/CVV-shaped field names —
+    none. Both admin screens (`invoices`, `projects/{id}/confidential-handoff`) render clean
+    over real HTTP as a seeded `super_admin`.
+  - **Not built**: a UI for initiating an installment payment from the client side beyond the
+    `InvoiceInstallmentPaymentController::initiate()` endpoint itself (no spec section asked
+    for a specific client-facing payment page design, and Phase 3's workspace tracker doesn't
+    yet surface invoices — a reasonable next addition, not committed here since nothing in
+    §1–§5 specifically calls for it).
 
 - **Phase 3: Core Agency OS (2026-12-12).**
   - **Verified the §0 reuse map against real code before building on it — two of its five

@@ -448,6 +448,9 @@ Route::middleware(['auth', 'active'])->group(function () {
         // signed-in client's own workspace inside each component's mount().
         Route::get('/workspaces/{workspace}/brief', BriefIntake::class)->name('agency.brief');
         Route::get('/workspaces/{workspace}/tracker', ProjectTracker::class)->name('agency.tracker');
+        // Supreme Ideas CRM Phase 4 §3/§4 — pay an invoice installment, download a released file.
+        Route::post('/invoice-installments/{installment}/pay/{gateway}', [App\Http\Controllers\InvoiceInstallmentPaymentController::class, 'initiate'])->name('agency.installment.pay');
+        Route::get('/confidential-handoffs/{handoff}/download', App\Http\Controllers\ConfidentialHandoffController::class)->name('confidential-handoffs.download');
 
         // NaaraCredits rewards area (loyalty module) — opt-in earning.
         Route::get('/receipts', Receipts::class)->name('receipts');
@@ -636,6 +639,12 @@ Route::post('/webhooks/twilio/call-flow/whisper', [TwilioCallRecordingController
 Route::post('/webhooks/payments/{gateway}', PaymentWebhookController::class)
     ->name('webhooks.payments');
 
+// Supreme Ideas CRM Phase 4 §3 — invoice installment payments. A separate
+// webhook from the wallet top-up one above: this settles to agency revenue
+// (PlatformEarningsService), not the paying client's own wallet.
+Route::post('/webhooks/invoice-installments/{gateway}', \App\Http\Controllers\Webhooks\InvoiceInstallmentWebhookController::class)
+    ->name('webhooks.invoice-installments');
+
 // Payout (transfer) webhooks (ROADMAP §Layer 0.2): signature-verified,
 // idempotent payout-request settlement.
 Route::post('/webhooks/payouts/{provider}', PayoutWebhookController::class)
@@ -718,6 +727,9 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
         Route::get('/', App\Livewire\Admin\Dashboard::class)->name('dashboard');
         // Supreme Ideas CRM Phase 3 §4 — CEO/staff internal task board, every project.
         Route::get('/tasks', App\Livewire\Admin\TaskBoard::class)->name('tasks');
+        // Supreme Ideas CRM Phase 4 §2/§4 — invoice approval + confidential file handoff.
+        Route::get('/invoices', App\Livewire\Admin\InvoiceApproval::class)->name('invoices');
+        Route::get('/projects/{project}/confidential-handoff', App\Livewire\Admin\ConfidentialHandoffUpload::class)->name('confidential-handoff');
         Route::get('/security', Security::class)->name('security');
         // Personal account (any panel user manages their own name/email/password).
         Route::get('/account', App\Livewire\Admin\Account::class)->name('account');

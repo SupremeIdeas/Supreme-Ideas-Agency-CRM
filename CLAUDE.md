@@ -102,6 +102,28 @@ checking the real code first, the way Phase 1's own direct-inspection audit did.
   and `true` for the assignee suggestion. Phase 4 is where this flag starts actually gating a
   money or file-release action — don't assume it already does.
 
+## INVOICING + CONFIDENTIAL HANDOFF ARE LIVE (Phase 4 — done, 2026-12-12)
+
+**Two load-bearing corrections to remember, both confirmed by reading the real code:**
+`App\Services\Credits\CreditService` is NaaraCredits — non-monetary loyalty points
+(check-ins, referral rewards) — **never use it for real money.** The actual USD wallet is
+`App\Services\Wallet\WalletService`, but even that is the wrong target for an invoice
+payment: it would credit the *paying client's own* spending power, which makes no sense for
+money the agency earned. Invoice/installment money goes through
+`App\Services\Platform\PlatformEarningsService::accrue()` instead — agency revenue, not
+anyone's wallet.
+
+- **`InvoiceInstallmentWebhookController` is a separate webhook from `PaymentWebhookController`**
+  (the existing wallet top-up one) on purpose — do not merge them. The existing one is
+  hard-wired to credit a wallet; this one settles to platform earnings. Both verify signatures
+  and log to the same `webhook_logs` table, independently.
+- **`Invoice::markSentAndSplit()` is the only code path that may set `status = 'sent'`** or
+  create `invoice_installments` rows. If a future phase needs to send an invoice some other
+  way, route it through this method — don't duplicate its logic.
+- **`ConfidentialHandoffController`'s expiry check and download-logging live in one method** —
+  keep them together if this is ever touched. An expired handoff is a plain 404 regardless of
+  role, and only a successful serve writes a `confidential_handoff_downloads` row.
+
 ## Tech stack (inherited from NaaraSim — do not substitute)
 
 - **Laravel 12** (PHP 8.2+), TALL stack: **Livewire 3** + **Alpine.js 3** + **Tailwind 3.4** (`darkMode: 'class'`)

@@ -43,6 +43,16 @@ class Project extends Model
         return $this->hasMany(Milestone::class)->orderBy('sort_order');
     }
 
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    public function confidentialHandoffs(): HasMany
+    {
+        return $this->hasMany(ConfidentialHandoff::class);
+    }
+
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class);
