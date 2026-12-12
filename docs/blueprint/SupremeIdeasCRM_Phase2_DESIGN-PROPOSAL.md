@@ -1,11 +1,22 @@
-# Supreme Ideas CRM — Phase 2 Design Proposal (NOT the original spec)
+# Supreme Ideas CRM — Phase 2 Design Proposal (superseded, kept for its code-reality findings)
 
-**Status: provisional.** The real `SupremeIdeasCRM_Phase2_LicenseAuthority.md` blueprint doc was
-lost in an environment reset and has not been re-sent (see `PROGRESS.md` NEXT #1). This document
-is Claude's own reconstruction from the one-line phase title ("Generalize the License Authority —
-product-agnostic master registry") plus a full read of the existing code. It is a starting point
-for review, not something to build against blindly — if it diverges from what the owner actually
-specified, the real doc wins every time.
+**Status: superseded by the real `SupremeIdeasCRM_Phase2_LicenseAuthority.md`,** re-sent by the
+owner and now committed alongside this file. This document was written before that — from the
+one-line phase title alone, plus a full read of the existing code — to avoid guessing at a
+foundational schema with no spec at all. Kept rather than deleted because its code-reality
+findings turned out to matter: **the real spec's own §0 assumes a `LicenseEntitlement`/
+`license_plans`/`license_plan_tiers`/`LicenseFeatureCategories` architecture, from a
+"`NaaraSim_Updater_Batch6_LicenseAuthority.md`, inspected directly" — and none of those four
+names exist in this fork OR in live NaaraSim (520+ commits past this fork's point; checked
+directly).** The real spec's own stated intent — "it takes the one that already exists...
+and generalizes its vocabulary," "same tables... widened to cover a products dimension" — only
+resolves against what's actually wired in this codebase: `WhiteLabelLicensePlan`,
+`WhiteLabelInstance`, `WhiteLabelLicenseService`, `FeatureEntitlements`, `FeatureLocks`. The
+implementation in this phase's commits generalizes *those*, applying the real spec's renaming
+pattern (§4's `WhiteLabelInstance` → `LicensedInstance` + deprecated alias) and its `products`/
+`product_feature_categories` tables (§1–§2, built verbatim) — not the hypothetical classes
+§0 names. See `SupremeIdeasCRM_Phase2_LicenseAuthority.md` for the actual spec this phase was
+built against; the rest of this document is the original investigation that found the gap.
 
 ## What exists today (NaaraSim-specific, all real, all working)
 

@@ -9,17 +9,18 @@
 
 ## NEXT
 
-1. **Get Phases 2–10 blueprint docs back into the repo.** The original upload
-   (`Supreme_Ideas_Agency_CRM_builds.zip`, 10 phase files) was only read into a session's
-   context, not saved to disk before an environment reset cleared the scratchpad/uploads
-   directory. Only Phase 1's full text survived (it's now committed at
-   `docs/blueprint/SupremeIdeasCRM_Phase1_ForkAndStrip.md`, reconstructed verbatim from
-   conversation context). **Ask the owner to re-send the zip** before starting Phase 2
-   (Generalize the License Authority) — do not start Phase 2 from memory/guesswork about what
-   it says.
-2. Once Phase 2's doc is back: read it fully, confirm Phase 1's deliverable checklist still
-   holds (nothing has since re-added an eSIM/Numbers/GiftCards route, nav entry, or schedule),
-   then start Phase 2.
+1. **Start Phase 3 (Core Agency OS)** — `docs/blueprint/SupremeIdeasCRM_Phase3_CoreAgencyOS.md`.
+   All 10 phase docs are now committed (the owner re-sent the zip this session; see DONE).
+   Read Phase 3 fully before touching code — don't assume it, the way Phase 2's own §0 turned
+   out to assume classes that were never actually built (see DONE below). Confirm Phase 1's
+   deliverable checklist and Phase 2's §7 testing section still hold first.
+2. **Phase 2 has one real gap, flagged in its own spec as needing the owner's decision (§0):**
+   "once this fork becomes the generalized master, does the *original* NaaraSim installation
+   keep running its own independent copy of Batches 1–7 for its own white-label subscribers, or
+   does it start calling out to this CRM as the one true master for every product, NaaraSim
+   included?" Nothing built this session forecloses either answer (the schema is additive and
+   product-scoped either way, per the spec), but Phase 9 (multi-product Updater) will need an
+   actual answer before it can wire up cross-product API calls. Ask before Phase 9.
 3. **The remaining rebrand work is a real content-writing project, not a find-replace.** This
    session fixed every *safe* "NaaraSim" → "Supreme Ideas CRM" occurrence: page titles, PWA
    name, installer defaults, config fallbacks, "Powered by" badges, the Wizard widget's own
@@ -41,6 +42,79 @@
 ---
 
 ## DONE
+
+- **Phase 2: Generalize the License Authority (2026-12-12).** Owner re-sent the full
+  `Supreme_Ideas_Agency_CRM_builds.zip` mid-session; all 10 phase docs are now committed to
+  `docs/blueprint/` immediately (not just read into context — that's exactly how they got lost
+  before).
+  - **A real mismatch surfaced before writing any code, and mattered:** Phase 2's own §0 opens
+    by describing a `LicenseEntitlement`/`license_plans`/`license_plan_tiers`/
+    `LicenseFeatureCategories` architecture, citing "`NaaraSim_Updater_Batch6_LicenseAuthority.md`,
+    inspected directly." None of those four names exist anywhere in this fork, and a direct
+    check of live NaaraSim (520+ commits past this fork's point) confirms they don't exist there
+    either — that Batch 6 doc, wherever it lives, describes a target design nobody has built in
+    code yet. What's actually wired in this codebase is `WhiteLabelLicensePlan` (flat `tier`
+    string, not a `tiers()` relation), `WhiteLabelInstance` (with a *separate*,
+    orthogonal `entitlement_level` field — this fork keeps two independent gating axes where
+    the spec's sketch assumes one), `WhiteLabelLicenseService` (829 lines), and the real
+    feature-category catalog is `App\Support\FeatureLocks::catalog()` (4 keys: gift_cards,
+    esim_voice, preloader_customization, brand_hunt — not the "six" §0 claims). Built against
+    *that* real architecture, applying the spec's own stated intent ("takes the one that
+    already exists... generalizes its vocabulary") and its explicit renaming pattern (§4) —
+    not the hypothetical classes §0 names. Full reasoning in
+    `docs/blueprint/SupremeIdeasCRM_Phase2_DESIGN-PROPOSAL.md` (superseded as a plan, kept for
+    this finding).
+  - **§1 — `products` table + `Product` model**, built verbatim to spec. Seeded directly inside
+    the creation migration (not left to a separate seeder) with `naarasim` and
+    `supreme_ideas_crm` rows, because `php artisan migrate` alone never implies a seed run and
+    the very next two migrations need the `naarasim` row to exist the moment they run.
+  - **§2 — `product_feature_categories` table**, built verbatim to spec. Seeded from
+    `FeatureLocks::catalog()` (the real registry, not the hypothetical `LicenseFeatureCategories`)
+    against the `naarasim` product row via `ProductSeeder` — the old class stays as the actual
+    admin-facing authority (nothing about Phase 2 moves or risks that), this is the new,
+    additional product-scoped mirror of its vocabulary.
+  - **§3 — `product_id` added to the real plans table**, `white_label_license_plans` (the
+    spec's `license_plans` was never built). Existing rows backfilled to `naarasim`;
+    `WhiteLabelLicensePlanSeeder` updated to tag every plan it creates with the `naarasim`
+    product id going forward (all four existing plans are unambiguously NaaraSim's own —
+    verified they still are after reseeding).
+  - **§4 — `white_label_instances` → `licensed_instances`**, a proper `Schema::rename()` +
+    `product_id` backfill, not drop/recreate, exactly as the spec requires given this table
+    carries real production data on NaaraSim's own platform. `App\Models\LicensedInstance`
+    carries the real model definition (moved verbatim from the old class, `product()` relation
+    added); `App\Models\WhiteLabelInstance` is now a `@deprecated` one-line alias
+    (`extends LicensedInstance` with `protected $table` set explicitly — Eloquent's table-name
+    inference uses the *runtime* class, so this has to be explicit or the alias would resolve
+    against a table that no longer exists) so the 829-line `WhiteLabelLicenseService`, its
+    controller, its 8 notification classes, and every admin view that references
+    `WhiteLabelInstance` keep working completely unmodified.
+  - **§5 — `App\Support\LicenseEntitlement::categoryUnlocked(string $productKey, string $category)`**,
+    built against the real `FeatureEntitlements`/`FeatureLocks` mechanism rather than the
+    spec's sketched (non-existent) tier/category join. Adds exactly the product-identity check
+    Phase 2 calls for on top of that real chokepoint. `productKeyForThisInstall()` derives a
+    `Product.key`-shaped string from `config('updater.product_identifier')` by stripping a
+    trailing `-core`/`-whitelabel` and converting hyphens to underscores — documented as an
+    assumed convention (every value observed in this codebase fits it), explicitly flagged as
+    something Phase 9 (multi-product Updater) needs to formalize properly if a future product's
+    identifier doesn't fit.
+  - **§6 — confirmed nothing changed**: `FeatureFlags::enabled()`/`ProviderStatus::isActive()`
+    signatures untouched; the admin-approval-to-unlock human checkpoint untouched;
+    `FeatureLocks`/`FeatureEntitlements` still the live, unmodified enforcement path for
+    existing white-label forks.
+  - **§7 — verified live**, not just by reading the migrations: `php artisan migrate:fresh`
+    (all four new migrations run clean against the full 320+ table schema), both seeders run,
+    then checked directly in `tinker` — `LicenseEntitlement::isCanonicalInstallOf()` correctly
+    returns true for `supreme_ideas_crm` and false for `naarasim` on this install;
+    `categoryUnlocked('supreme_ideas_crm', 'anything')` is true (canonical, never gated);
+    `categoryUnlocked('naarasim', 'gift_cards')` is false (this install isn't a licensed
+    instance of naarasim); `WhiteLabelInstance::count()`/`getTable()` correctly resolve against
+    `licensed_instances`; `WhiteLabelLicenseService` still resolves via the container; all four
+    seeded plans carry the correct `product_id`. Re-ran the full `route:list`/`route:cache`/
+    `view:cache`/`artisan about` regression suite from prior sessions — zero new breakage.
+  - **Not done** (not asked for by §1–§7, and would be guessing past what the spec actually
+    says): physically renaming `WhiteLabelLicensePlan`/`WhiteLabelLicenseService` themselves,
+    or touching `FeatureLocks`'s own admin UI. The spec's §4 renaming pattern was only applied
+    to the one table/model it explicitly named.
 
 - **Live end-to-end verification + the rebrand's safe portion (2026-12-12).** `composer install
   --no-dev` finally completed (GitHub's anonymous API rate limit forced slow `git clone`

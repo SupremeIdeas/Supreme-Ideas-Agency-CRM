@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -12,6 +13,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * resolve to the same entitlement (full) — only `support_level` differs
  * between them, per the owner's own framing ("all same plan only that the
  * extended V2 is pro with more Extended support").
+ *
+ * Supreme Ideas CRM Phase 2 §3: `product_id` scopes this plan to one row in
+ * Product — every plan that existed before this phase was backfilled to the
+ * naarasim product, so `tier` keeps meaning exactly what it always did.
  */
 class WhiteLabelLicensePlan extends Model
 {
@@ -49,7 +54,7 @@ class WhiteLabelLicensePlan extends Model
     public const DEFAULT_EXTENDED_THRESHOLD = 2000;
 
     protected $fillable = [
-        'key', 'name', 'tagline', 'description', 'price_usd', 'tier',
+        'product_id', 'key', 'name', 'tagline', 'description', 'price_usd', 'tier',
         'support_level', 'cover_image_url', 'features', 'sort_order', 'is_active',
     ];
 
@@ -65,6 +70,11 @@ class WhiteLabelLicensePlan extends Model
     public function instances(): HasMany
     {
         return $this->hasMany(WhiteLabelInstance::class, 'license_plan_id');
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
     }
 
     /** The balance still owed to reach the Extended tier from THIS plan's

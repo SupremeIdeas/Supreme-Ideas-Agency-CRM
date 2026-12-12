@@ -56,6 +56,31 @@ only after confirming nothing routes to, imports, or schedules anything in it �
 `SupremeIdeasCRM_Phase1_ForkAndStrip.md` §6. Not urgent; dormant code is a cosmetic cost, not a
 correctness or security one.
 
+## LICENSE AUTHORITY IS NOW PRODUCT-SCOPED (Phase 2 — done, 2026-12-12)
+
+The white-label license system (`WhiteLabelLicensePlan`, `WhiteLabelLicenseService`,
+`FeatureEntitlements`/`FeatureLocks`) now keys off a `products` table instead of having exactly
+one implicit product baked in. **Read `docs/blueprint/SupremeIdeasCRM_Phase2_LicenseAuthority.md`
+before touching any of it** — its own §0 describes a `LicenseEntitlement`/`license_plans`/
+`LicenseFeatureCategories` architecture that was never actually built (checked directly against
+this fork and live NaaraSim); what was actually generalized is the real classes above, via the
+spec's own stated intent and its §4 renaming pattern. `docs/blueprint/
+SupremeIdeasCRM_Phase2_DESIGN-PROPOSAL.md` has the full reasoning for that gap.
+
+- `App\Models\WhiteLabelInstance` is now a `@deprecated` alias of `App\Models\LicensedInstance`
+  (table `licensed_instances`, renamed from `white_label_instances`). **New code should use
+  `LicensedInstance` directly; do not add new behavior to the `WhiteLabelInstance` alias class.**
+- `App\Support\LicenseEntitlement::categoryUnlocked(string $productKey, string $category)` is the
+  new product-aware entry point. It wraps the existing `FeatureEntitlements`/`FeatureLocks`
+  enforcement — those two classes are unmodified and still the real mechanism on an actual
+  white-label fork; `LicenseEntitlement` just adds the product-identity check.
+- `App\Models\Product` is the master registry (`naarasim`, `supreme_ideas_crm` seeded so far).
+  A new product this agency builds gets a row here before anything else references it.
+- **Open decision the owner still needs to make before Phase 9** (multi-product Updater): does
+  the original NaaraSim installation keep running its own independent copy of the license
+  system for its own subscribers, or does it call out to this CRM as the one master for every
+  product? See `PROGRESS.md` NEXT — nothing built in Phase 2 forecloses either answer.
+
 ## Tech stack (inherited from NaaraSim — do not substitute)
 
 - **Laravel 12** (PHP 8.2+), TALL stack: **Livewire 3** + **Alpine.js 3** + **Tailwind 3.4** (`darkMode: 'class'`)

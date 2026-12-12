@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Product;
 use App\Models\WhiteLabelInstance;
 use App\Models\WhiteLabelLicensePlan;
 use Illuminate\Database\Seeder;
@@ -12,11 +13,19 @@ use Illuminate\Database\Seeder;
  * banner under `public/images/white-label/` (owner-supplied artwork,
  * converted/optimized to the same convention as `public/images/audiences/`)
  * — the plan-management admin screen (§1.4) can still override it per plan.
+ *
+ * Supreme Ideas CRM Phase 2 §3: every plan below is unambiguously a NaaraSim
+ * white-label plan (its own copy, its own name/support/support_level), so
+ * each is tagged product_id = naarasim here rather than left to the
+ * migration's one-time backfill, which only covers rows that already
+ * existed at migration time.
  */
 class WhiteLabelLicensePlanSeeder extends Seeder
 {
     public function run(): void
     {
+        $naarasimId = Product::findByKey(Product::NAARASIM)?->id;
+
         $plans = [
             [
                 'key' => WhiteLabelLicensePlan::KEY_BASIC,
@@ -87,7 +96,7 @@ class WhiteLabelLicensePlanSeeder extends Seeder
         ];
 
         foreach ($plans as $plan) {
-            WhiteLabelLicensePlan::updateOrCreate(['key' => $plan['key']], $plan + ['is_active' => true]);
+            WhiteLabelLicensePlan::updateOrCreate(['key' => $plan['key']], $plan + ['is_active' => true, 'product_id' => $naarasimId]);
         }
     }
 }
