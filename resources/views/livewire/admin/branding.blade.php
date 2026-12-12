@@ -179,7 +179,7 @@
             <div class="space-y-5">
                 @foreach ([
                     ['family', 'Naara family', 'family'],
-                    ['product', 'NaaraSim', 'product'],
+                    ['product', 'Supreme Ideas CRM', 'product'],
                     ['gift', 'Naara Gift', 'gift'],
                 ] as [$var, $label, $model])
                     @php($previewSrc = \App\Support\BrandSettings::resolvedLogo($var, 'light') ?: '')

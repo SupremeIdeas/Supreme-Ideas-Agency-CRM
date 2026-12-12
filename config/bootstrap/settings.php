@@ -1257,7 +1257,7 @@ return [
         'site.footer.credit_phrasing' => 'no code default',
         'site.footer.legal' => 'default is an expression: null',
         'site.video_max_mb' => 'default is an expression: self::DEFAULT_MAX_MB',
-        'splash.product_name' => 'default is an expression: config(\'app.name\', \'NaaraSim\')',
+        'splash.product_name' => 'default is an expression: config(\'app.name\', \'Supreme Ideas CRM\')',
         'support.agent_name' => 'no code default',
         'support.avatar' => 'no code default',
         'support.greeting_enabled' => 'no code default',

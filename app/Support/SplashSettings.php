@@ -24,7 +24,7 @@ class SplashSettings
                 'enabled' => (bool) Setting::getValue('splash.enabled', false),
                 'product_logo_light' => (string) Setting::getValue('splash.product_logo_light', ''),
                 'product_logo_dark' => (string) Setting::getValue('splash.product_logo_dark', ''),
-                'product_name' => (string) Setting::getValue('splash.product_name', config('app.name', 'NaaraSim')),
+                'product_name' => (string) Setting::getValue('splash.product_name', config('app.name', 'Supreme Ideas CRM')),
                 'brand_logo_light' => (string) Setting::getValue('splash.brand_logo_light', ''),
                 'brand_logo_dark' => (string) Setting::getValue('splash.brand_logo_dark', ''),
                 'brand_tagline' => (string) Setting::getValue('splash.brand_tagline', 'from Supreme Ideas'),
@@ -43,7 +43,7 @@ class SplashSettings
         return [
             'enabled' => false,
             'product_logo_light' => '', 'product_logo_dark' => '',
-            'product_name' => config('app.name', 'NaaraSim'),
+            'product_name' => config('app.name', 'Supreme Ideas CRM'),
             'brand_logo_light' => '', 'brand_logo_dark' => '',
             'brand_tagline' => 'from Supreme Ideas',
             'duration_ms' => 1400, 'show_once_per_session' => true,

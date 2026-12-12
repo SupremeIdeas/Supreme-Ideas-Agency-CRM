@@ -38,9 +38,9 @@
             </p>
         </div>
 
-        {{-- Powered by NaaraSim — always present alongside the merchant brand. --}}
+        {{-- Powered by Supreme Ideas CRM — always present alongside the merchant brand. --}}
         <div class="flex items-center justify-center gap-1.5 border-t border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface-2))] py-4 text-xs text-[rgb(var(--nx-text-2))]">
-            <x-icon name="signal" class="h-3.5 w-3.5" /> Powered by <span class="font-semibold text-[rgb(var(--nx-text-2))]">NaaraSim</span>
+            <x-icon name="signal" class="h-3.5 w-3.5" /> Powered by <span class="font-semibold text-[rgb(var(--nx-text-2))]">Supreme Ideas CRM</span>
         </div>
     </div>
 </div>

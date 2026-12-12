@@ -1,4 +1,19 @@
-@php($__cards = \App\Support\NumbersBento::cards())
+@php
+    // DISCONNECTED (CRM Phase 1 fork-and-strip): NumbersBento::cards() has
+    // several cards whose link.route points at numbers.forwarding/dialer/
+    // contacts, now unrouted on this fork. x-nx.bento-card calls route()
+    // on that value unconditionally (no Route::has guard of its own, and
+    // it's the only caller of that component) — this is the one place
+    // that route() call happens, data-driven, so no amount of grepping
+    // Blade source for literal route('...') calls would have caught it.
+    // Filtered here rather than inside the component so NumbersBento's own
+    // admin-customization logic (order, visibility, display_mode) stays
+    // untouched.
+    $__cards = array_values(array_filter(
+        \App\Support\NumbersBento::cards(),
+        fn ($card) => ! isset($card['link']['route']) || \Illuminate\Support\Facades\Route::has($card['link']['route'])
+    ));
+@endphp
 {{-- Numbers landing (Prompt 20 §4.1): active-line strip (only when the member has one) -> heading -> bento 2 up / 1 full / 2 up / 1 full,
      same on mobile. Cards come from NumbersBento::cards() (admin copy, badge, image, order, visibility); every card is the one
      x-nx.bento-card so any skin can restyle it. --}}

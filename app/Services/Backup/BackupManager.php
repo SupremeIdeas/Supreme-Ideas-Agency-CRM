@@ -30,7 +30,7 @@ class BackupManager
     /** The folder the archives live in (spatie uses the backup name). */
     public function directory(): string
     {
-        return (string) config('backup.backup.name', config('app.name', 'NaaraSim'));
+        return (string) config('backup.backup.name', config('app.name', 'Supreme Ideas CRM'));
     }
 
     /** Run a database backup now (synchronous — call from a queued job). */

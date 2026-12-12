@@ -24,7 +24,7 @@
 @endpush
 
 <x-layouts.app :title="$title ?? config('app.name')" :page-type="$preloaderType" :body-class="\App\Support\PlatformTheme::bodyClass()">
-    <x-app-shell :primary="$primary" :more="$more" :promo="true" :header-panes="true" brand-label="NaaraSim" brand-icon="signal" :brand-route="route('dashboard')">
+    <x-app-shell :primary="$primary" :more="$more" :promo="true" :header-panes="true" brand-label="Supreme Ideas CRM" brand-icon="signal" :brand-route="route('dashboard')">
         {{-- In-app notification bell (owner request). Two keyed instances so the
              mobile header and desktop top strip each get their own Livewire id. --}}
         {{-- Header action order (BLUEPRINT-batch1-sections §1): notification bell
@@ -115,7 +115,7 @@
             @endif
             <span class="font-medium text-slate-600 dark:text-slate-300">{{ $coBrand->business_name }}</span>
             <span class="text-slate-300 dark:text-slate-600">·</span>
-            <span class="text-slate-400 dark:text-slate-500">Powered by NaaraSim</span>
+            <span class="text-slate-400 dark:text-slate-500">Powered by Supreme Ideas CRM</span>
         </div>
     @endif
 </x-layouts.app>

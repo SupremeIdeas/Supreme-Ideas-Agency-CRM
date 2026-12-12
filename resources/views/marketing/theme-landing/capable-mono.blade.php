@@ -82,7 +82,7 @@
                     <span class="h-2 w-2 rounded-sm border border-white/25"></span>
                     <span class="h-2 w-2 rounded-sm border border-white/25"></span>
                 </span>
-                <span class="font-mono text-[11px] text-white/35">~/naarasim/capabilities</span>
+                <span class="font-mono text-[11px] text-white/35">~/supreme-ideas-crm/capabilities</span>
             </div>
 
             @foreach ([
@@ -103,7 +103,7 @@
             {{-- Closing prompt — a single blinking lime cursor, the one
                  accent this section is allowed. --}}
             <div class="flex items-center gap-2 border-t border-white/10 px-5 py-4 font-mono text-xs text-white/30 sm:px-6">
-                naarasim@build&nbsp;~&nbsp;%
+                supreme-ideas-crm@build&nbsp;~&nbsp;%
                 <span class="inline-block h-3.5 w-[7px] animate-pulse bg-accent" aria-hidden="true"></span>
             </div>
         </div>

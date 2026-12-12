@@ -1,4 +1,4 @@
-<x-layouts.marketing title="Developer API — NaaraSim" description="Resell NaaraSim eSIM data and numbers from your own app via a simple REST API.">
+<x-layouts.marketing title="Developer API — Supreme Ideas CRM" description="Resell NaaraSim eSIM data and numbers from your own app via a simple REST API.">
     {{-- Hero --}}
     <section class="mx-auto max-w-6xl px-4 pt-14 pb-8">
         <div class="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-dark dark:bg-primary/20 dark:text-primary">

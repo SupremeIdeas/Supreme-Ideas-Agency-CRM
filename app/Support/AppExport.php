@@ -59,8 +59,8 @@ class AppExport
             // not an opt-in gate.
             'app_export_enabled' => true,
             'download_enabled' => false,      // public /download page live
-            'app_name' => config('app.name', 'NaaraSim'),
-            'short_name' => 'NaaraSim',
+            'app_name' => config('app.name', 'Supreme Ideas CRM'),
+            'short_name' => 'SI CRM',
             'theme_color' => '#0A6E6E',
             'background_color' => '#0D1B2A',
             'version' => '1.0.0',

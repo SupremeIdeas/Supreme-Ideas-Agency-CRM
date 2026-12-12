@@ -43,7 +43,7 @@
 {{-- 2. Photo band — solid-primary strip framing a real, hard-cornered photo. --}}
 <section class="border-t-8 border-navy bg-primary px-4 py-14 dark:border-white/20 sm:py-16">
     <div class="mx-auto max-w-4xl">
-        <img src="{{ asset('images/themes/shared/team-coworking.webp') }}" alt="The NaaraSim team at work"
+        <img src="{{ asset('images/themes/shared/team-coworking.webp') }}" alt="The Supreme Ideas CRM team at work"
              class="mx-auto h-64 w-full max-w-3xl border-4 border-navy object-cover dark:border-white sm:h-80">
     </div>
 </section>

@@ -136,7 +136,7 @@
         @endphp
         @if ($showDeviceGroup)
             <div data-reveal style="--reveal-delay:.20s; transform: scale({{ $imgScale }})" class="relative mx-auto mt-5 max-w-xs lg:hidden">
-                <img src="{{ asset('images/home/hero-mockup.webp') }}" width="400" height="495" alt="The NaaraSim app open on a phone"
+                <img src="{{ asset('images/home/hero-mockup.webp') }}" width="400" height="495" alt="The Supreme Ideas CRM app open on a phone"
                      loading="lazy" decoding="async" class="relative z-10 mx-auto w-full max-w-[230px] object-contain sm:max-w-[300px]">
                 <img src="{{ asset('images/home/hero-stat-card.webp') }}" alt="190+ countries covered, 3 simple ways to connect"
                      loading="lazy" decoding="async" class="absolute right-2 top-2 z-20 w-24 object-contain drop-shadow-xl sm:right-4 sm:w-32">
@@ -196,7 +196,7 @@
              match the reference composition. --}}
         @if ($showDeviceGroup)
             <div class="relative mt-12 hidden lg:mt-0 lg:block" data-reveal style="--reveal-delay:.28s; transform: scale({{ $imgScale }}); transform-origin: top right;">
-                <img src="{{ asset('images/home/hero-mockup.webp') }}" width="400" height="495" alt="The NaaraSim app open on a phone"
+                <img src="{{ asset('images/home/hero-mockup.webp') }}" width="400" height="495" alt="The Supreme Ideas CRM app open on a phone"
                      loading="lazy" decoding="async" class="relative z-10 mx-auto w-full max-w-[400px] object-contain xl:max-w-[440px]">
                 <img src="{{ asset('images/home/hero-stat-card.webp') }}" alt="190+ countries covered, 3 simple ways to connect"
                      loading="lazy" decoding="async" class="absolute right-2 top-10 z-20 w-44 object-contain drop-shadow-xl xl:right-2 xl:w-52">

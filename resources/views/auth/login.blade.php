@@ -1,4 +1,4 @@
-<x-layouts.auth title="Sign in — NaaraSim" :footer-art="true" heading="Welcome back" subheading="Sign in to manage your eSIMs, numbers and wallet.">
+<x-layouts.auth title="Sign in — Supreme Ideas CRM" :footer-art="true" heading="Welcome back" subheading="Sign in to manage your eSIMs, numbers and wallet.">
     @php($art = \App\Support\SiteChrome::art())
     @php($glass = $art['glass'] !== 'off')
     <form method="POST" action="/login"

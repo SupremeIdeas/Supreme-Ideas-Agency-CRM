@@ -37,5 +37,5 @@
         @endforeach
     </ol>
 
-    <p style="margin:16px 0 0;color:#94a3b8;font-size:12px;">Sent by {{ $brand }} via NaaraSim. Keep this code private — it activates your plan only once.</p>
+    <p style="margin:16px 0 0;color:#94a3b8;font-size:12px;">Sent by {{ $brand }}. Keep this code private — it activates your plan only once.</p>
 </x-mail.layout>

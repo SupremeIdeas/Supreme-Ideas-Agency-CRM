@@ -15,7 +15,7 @@
 ])
 @php
     $shareUrl = $url ?: url()->current();
-    $shareTitle = $title ?: config('app.name', 'NaaraSim');
+    $shareTitle = $title ?: config('app.name', 'Supreme Ideas CRM');
     $targets = \App\Support\SocialLinks::shareTargets($shareUrl, $shareTitle);
 @endphp
 <div x-data="{

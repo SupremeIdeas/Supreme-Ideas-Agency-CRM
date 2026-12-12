@@ -27,7 +27,7 @@ class BrandContext
      */
     private const SURFACES = [
         'product' => [
-            'label' => 'NaaraSim',
+            'label' => 'Supreme Ideas CRM',
             // eSIM/data + every number surface (call + message/SMS live here).
             'routes' => ['catalogue', 'numbers', 'numbers.*'],
         ],

@@ -1,4 +1,4 @@
-<x-layouts.app title="What's New — NaaraSim">
+<x-layouts.app title="What's New — Supreme Ideas CRM">
     <main class="mx-auto max-w-2xl px-4 py-12">
         <a href="{{ route('home') }}" class="mb-6 inline-flex items-center gap-1 text-sm text-[rgb(var(--nx-text-2))] hover:text-[rgb(var(--nx-teal-ink))] ">
             <x-icon name="chevron-right" class="h-4 w-4 rotate-180" /> Home

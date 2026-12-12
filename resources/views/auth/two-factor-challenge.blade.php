@@ -1,4 +1,4 @@
-<x-layouts.auth title="Two-factor — NaaraSim" heading="Two-factor authentication"
+<x-layouts.auth title="Two-factor — Supreme Ideas CRM" heading="Two-factor authentication"
     subheading="Enter the 6-digit code from your authenticator app (Google Authenticator, Authy, 1Password…).">
     <div x-data="{ recovery: false }"
          class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-[#2D4060] dark:bg-[#1A2840]">

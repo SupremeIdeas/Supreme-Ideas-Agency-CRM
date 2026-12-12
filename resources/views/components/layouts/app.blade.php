@@ -12,8 +12,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @auth<meta name="nx-sound" content="{{ json_encode(\App\Support\NotificationTones::clientConfig(auth()->user()), JSON_UNESCAPED_SLASHES) }}">@endauth
-    <title>{{ $title ?? config('app.name', 'NaaraSim') }}</title>
-    <meta property="og:title" content="{{ $title ?? config('app.name', 'NaaraSim') }}">
+    <title>{{ $title ?? config('app.name', 'Supreme Ideas CRM') }}</title>
+    <meta property="og:title" content="{{ $title ?? config('app.name', 'Supreme Ideas CRM') }}">
     @if (! empty($description ?? null))
         <meta name="description" content="{{ $description }}">
         <meta property="og:description" content="{{ $description }}">
@@ -49,7 +49,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="{{ \App\Support\AppExport::get('short_name', 'NaaraSim') }}">
+    <meta name="apple-mobile-web-app-title" content="{{ \App\Support\AppExport::get('short_name', 'SI CRM') }}">
 
     {{-- Preload the body font (compressed WOFF2) only. The display font loads via
          @font-face with font-display:swap — never preload the uncompressed TTF

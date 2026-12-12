@@ -1,7 +1,7 @@
-<x-layouts.auth title="Create account — NaaraSim" heading="Join NaaraSim" subheading="One account for eSIM data and phone numbers, worldwide.">
+<x-layouts.auth title="Create account — Supreme Ideas CRM" heading="Join Supreme Ideas CRM" subheading="One account for eSIM data and phone numbers, worldwide.">
     {{-- Merchant co-branding (ROADMAP §Layer 3.3): shown when signing up via a
          reseller invite. NaaraSim branding is never removed — the merchant sits
-         alongside it with "Powered by NaaraSim". --}}
+         alongside it with "Powered by Supreme Ideas CRM". --}}
     @includeIf('wl-funnel.register-banner')
     @isset($inviteMerchant)
         @if ($inviteMerchant)
@@ -14,7 +14,7 @@
                 @endif
                 <div class="min-w-0">
                     <p class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">You're joining via {{ $inviteMerchant->business_name }}</p>
-                    <p class="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500"><x-icon name="signal" class="h-3 w-3" /> Powered by NaaraSim</p>
+                    <p class="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500"><x-icon name="signal" class="h-3 w-3" /> Powered by Supreme Ideas CRM</p>
                 </div>
             </div>
         @endif

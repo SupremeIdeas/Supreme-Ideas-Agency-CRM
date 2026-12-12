@@ -54,6 +54,6 @@
                 @endif
             @endif
         </div>
-        <p class="mt-4 text-center text-xs text-slate-400">Powered by NaaraSim</p>
+        <p class="mt-4 text-center text-xs text-slate-400">Powered by Supreme Ideas CRM</p>
     </div>
 </x-layouts.app>

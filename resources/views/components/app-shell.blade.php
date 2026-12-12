@@ -1,7 +1,7 @@
 @props([
     'primary' => [],      // up to 4 items for the mobile bottom bar + top of sidebar
     'more' => [],         // secondary items: the mobile "More" sheet + lower sidebar
-    'brandLabel' => 'NaaraSim',
+    'brandLabel' => config('app.name', 'Supreme Ideas CRM'),
     'brandRoute' => null,
     'brandIcon' => 'signal',
     'promo' => false,     // customer shell only: promo card / banner in the More sheet

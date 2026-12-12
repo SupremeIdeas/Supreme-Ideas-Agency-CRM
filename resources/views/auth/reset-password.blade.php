@@ -1,4 +1,4 @@
-<x-layouts.auth title="Set a new password — NaaraSim" heading="Choose a new password" subheading="Pick something strong you'll remember.">
+<x-layouts.auth title="Set a new password — Supreme Ideas CRM" heading="Choose a new password" subheading="Pick something strong you'll remember.">
             <form method="POST" action="/reset-password"
                   class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-[#2D4060] dark:bg-[#1A2840]">
                 @csrf

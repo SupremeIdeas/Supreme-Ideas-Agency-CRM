@@ -1,5 +1,5 @@
 {{-- nx:converted (skin tokens only; see docs/appearance/SKIN-CONTRACT.md) --}}
-{{-- NaaraSim Wizard widget (roadmap §11). Floating, collapsible, glowing brand
+{{-- Supreme Ideas CRM Wizard widget (roadmap §11). Floating, collapsible, glowing brand
      border, SVG icons only, dark-mode parity. Buttons-only state machine — fully
      usable with no LLM. Money actions disable while in flight (wire:loading). --}}
 {{-- Sits above the mobile bottom nav (bottom-24) and drops to the corner on
@@ -14,7 +14,7 @@
     $wizAttention = in_array($wizSection, ['esim', 'number'], true);
 @endphp
 <div class="fixed bottom-24 right-4 z-50 transition-opacity duration-500 print:hidden lg:bottom-6 {{ $wizSection === 'gift' ? 'pointer-events-none opacity-0' : 'opacity-100' }}"
-     wire:key="naara-wizard" data-dock="wizard" data-dock-label="NaaraSim Wizard" data-dock-layer="0" data-dock-anchor="right:0"
+     wire:key="naara-wizard" data-dock="wizard" data-dock-label="Supreme Ideas CRM Wizard" data-dock-layer="0" data-dock-anchor="right:0"
      x-data="{ wizHidden: localStorage.getItem('nx_wiz_hidden') === '1' }"
      x-effect="localStorage.setItem('nx_wiz_hidden', wizHidden ? '1' : '0')"
      @if ($this->otpPending) wire:poll.4s @endif>
@@ -24,7 +24,7 @@
              so it never covers content. It collapses to a tiny restore bubble
              (persisted for the session), one tap to bring it back. --}}
         <button type="button" x-show="wizHidden" x-cloak @click="wizHidden = false"
-                aria-label="Show the NaaraSim helper"
+                aria-label="Show the Supreme Ideas CRM helper"
                 class="flex h-11 w-11 items-center justify-center rounded-full bg-[rgb(var(--nx-surface))] p-px shadow-lg shadow-[rgb(var(--nx-teal)/0.2)] ring-1 ring-[rgb(var(--nx-teal)/0.2)] transition hover:shadow-[rgb(var(--nx-teal)/0.3)]">
             <span class="flex h-full w-full items-center justify-center rounded-full bg-[rgb(var(--nx-cta-b)/0.1)] text-[rgb(var(--nx-teal-ink))]">
                 <x-icon name="message-circle" class="h-5 w-5" />
@@ -57,7 +57,7 @@
              feel) instead of a generic icon. --}}
         @php $naaraAvatar = \App\Support\SupportSettings::avatar(); @endphp
         <button type="button" wire:click="toggle"
-                aria-label="{{ $wizAttention ? 'Confused? Use The Wizard' : 'Open the NaaraSim helper' }}"
+                aria-label="{{ $wizAttention ? 'Confused? Use The Wizard' : 'Open the Supreme Ideas CRM helper' }}"
                 class="group relative rounded-full p-px shadow-lg shadow-[rgb(var(--nx-teal)/0.15)] transition hover:shadow-[rgb(var(--nx-teal)/0.25)] {{ $wizAttention ? 'nx-wiz-swell' : '' }}">
             {{-- A fine gradient edge + a single restrained, soft halo (professional,
                  not heavy — no second rotating aurora that fought Nia's glow).
@@ -67,7 +67,7 @@
             <span class="relative flex items-center gap-2 rounded-full bg-[rgb(var(--nx-surface))] px-3.5 py-2.5">
                 <span class="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full {{ $naaraAvatar ? '' : 'bg-[rgb(var(--nx-cta-b)/0.1)]' }}">
                     @if ($naaraAvatar)
-                        <img src="{{ $naaraAvatar }}" alt="NaaraSim" class="h-full w-full object-cover">
+                        <img src="{{ $naaraAvatar }}" alt="Supreme Ideas CRM" class="h-full w-full object-cover">
                     @else
                         <x-icon name="message-circle" class="h-4 w-4 text-[rgb(var(--nx-teal-ink))]" />
                     @endif
@@ -75,7 +75,7 @@
                 @if ($wizAttention)
                     <span class="pr-1 text-sm font-semibold text-[rgb(var(--nx-text))]">Confused? Use The Wizard</span>
                 @else
-                    <span class="hidden pr-1 text-sm font-semibold text-[rgb(var(--nx-text))] sm:inline">Ask NaaraSim</span>
+                    <span class="hidden pr-1 text-sm font-semibold text-[rgb(var(--nx-text))] sm:inline">Ask Supreme Ideas CRM</span>
                 @endif
             </span>
             @if ($otp)
@@ -99,7 +99,7 @@
                         <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[rgb(var(--nx-cta-b)/0.1)] text-[rgb(var(--nx-teal-ink))]">
                             <x-icon name="zap" class="h-4 w-4" />
                         </span>
-                        <span class="text-sm font-bold text-[rgb(var(--nx-text))]">NaaraSim Helper</span>
+                        <span class="text-sm font-bold text-[rgb(var(--nx-text))]">Supreme Ideas CRM Helper</span>
                     </div>
                     <div class="flex items-center gap-1">
                         @if ($step !== 'purpose')

@@ -1,4 +1,4 @@
-@props(['title' => config('app.name', 'NaaraSim')])
+@props(['title' => config('app.name', 'Supreme Ideas CRM')])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>

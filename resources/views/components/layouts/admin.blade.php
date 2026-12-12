@@ -256,8 +256,8 @@
     $more = $dropMissing($more);
 @endphp
 
-<x-layouts.app :title="($title ?? 'Admin').' — NaaraSim'" :page-type="$preloaderType" :body-class="\App\Support\PlatformTheme::bodyClass()">
-    <x-app-shell :primary="$primary" :more="$more" brand-label="NaaraSim Admin" brand-icon="settings" :brand-route="route('admin.dashboard')">
+<x-layouts.app :title="($title ?? 'Admin').' — Supreme Ideas CRM'" :page-type="$preloaderType" :body-class="\App\Support\PlatformTheme::bodyClass()">
+    <x-app-shell :primary="$primary" :more="$more" brand-label="Supreme Ideas CRM Admin" brand-icon="settings" :brand-route="route('admin.dashboard')">
         {{-- Content/billing/hot-menu blueprint Phase G — the admin "Hot Menu"
              quick-access trigger, same header-action shape as the customer
              notification bell. Two keyed instances so mobile + desktop each

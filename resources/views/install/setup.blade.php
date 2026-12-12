@@ -25,7 +25,7 @@
             <div x-show="tab === 'environment'" class="space-y-4">
                 <div>
                     <label class="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">App Name</label>
-                    <input name="app_name" value="{{ old('app_name', 'NaaraSim') }}" placeholder="App Name" required
+                    <input name="app_name" value="{{ old('app_name', 'Supreme Ideas CRM') }}" placeholder="App Name" required
                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm dark:border-[#2D4060] dark:bg-[#243352] dark:text-slate-100">
                 </div>
                 <div>

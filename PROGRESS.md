@@ -10,7 +10,7 @@
 ## NEXT
 
 1. **Get Phases 2–10 blueprint docs back into the repo.** The original upload
-   (`Supreme_Ideas_Agency_CRM_builds.zip`, 10 phase files) was only read into this session's
+   (`Supreme_Ideas_Agency_CRM_builds.zip`, 10 phase files) was only read into a session's
    context, not saved to disk before an environment reset cleared the scratchpad/uploads
    directory. Only Phase 1's full text survived (it's now committed at
    `docs/blueprint/SupremeIdeasCRM_Phase1_ForkAndStrip.md`, reconstructed verbatim from
@@ -20,24 +20,75 @@
 2. Once Phase 2's doc is back: read it fully, confirm Phase 1's deliverable checklist still
    holds (nothing has since re-added an eSIM/Numbers/GiftCards route, nav entry, or schedule),
    then start Phase 2.
-3. Rebrand pass is **still partial, but the part that mattered for safe co-installation is now
-   done** (see DONE below — `APP_NAME`, `DB_DATABASE`, cache/Redis/Horizon prefixes, session
-   cookie, Wasabi bucket, and the Updater product identifier are all unique to this fork now).
-   What's left is cosmetic, not risky: mail templates, marketing site copy, and any UI text
-   that still literally says "NaaraSim" instead of "Supreme Ideas CRM". Do this before anything
-   customer-facing ships, but it's no longer blocking safe deployment alongside NaaraSim.
-4. **Run `php artisan migrate` + an actual login click-through.** `composer install` finished
-   this session (see DONE) and the framework itself is confirmed clean — `artisan about`,
-   `route:list`, `route:cache`, and `view:cache` (every Blade template in the app, not just the
-   ones touched) all ran with zero errors against the real dependency tree. What's *not* yet
-   confirmed: an actual DB-backed request (no migrations were run, no MySQL/SQLite configured
-   in this session — `artisan about` reports the driver as `mysql` with no connection). Stand up
-   a DB, migrate, seed a user, and click through login → dashboard → admin before fully trusting
-   this runtime-clean beyond the framework-boot level.
+3. **The remaining rebrand work is a real content-writing project, not a find-replace.** This
+   session fixed every *safe* "NaaraSim" → "Supreme Ideas CRM" occurrence: page titles, PWA
+   name, installer defaults, config fallbacks, "Powered by" badges, the Wizard widget's own
+   labels, generic auth-page copy. What's left (~100 files) is product-specific *content* —
+   merchant-reseller copy ("Run your own co-branded storefront on NaaraSim: resell eSIMs and
+   numbers..."), the Developer API page's description, `app/Support/UserGuides.php`'s seeded
+   guide/agreement text ("across every NaaraSim product: eSIM data, Full eSIMs, virtual
+   numbers..."), the capable-mono theme's terminal-demo feature list (`esim --activate`,
+   `number --assign`), and similar. **Do not mechanically swap the brand name in these** — e.g.
+   "Resell Supreme Ideas CRM eSIMs" is actively more confusing than leaving "Resell NaaraSim
+   eSIMs", because it falsely claims this product IS an eSIM reseller business. This needs
+   real copy once Phase 2+ defines what Supreme Ideas CRM's own features actually are, not a
+   session of sed. Three Blade comments documenting *when/why* each marketing theme was
+   originally built for NaaraSim's content (`theme-landing/{neon-vertex,aurora-shift,
+   midnight-signal}.blade.php`) were deliberately left alone too — they're accurate history,
+   not a bug.
+4. ~~Run migrations + login click-through~~ — **done this session**, see DONE below.
 
 ---
 
 ## DONE
+
+- **Live end-to-end verification + the rebrand's safe portion (2026-12-12).** `composer install
+  --no-dev` finally completed (GitHub's anonymous API rate limit forced slow `git clone`
+  fallbacks for most packages again — same friction as the prior session, not fixable from
+  here). With a real `vendor/` in place this time, did the thing the deliverable checklist
+  actually asked for instead of stopping at static checks:
+  - `php artisan migrate` against a throwaway SQLite DB — 323 tables, zero errors.
+  - Seeded a real user, then a genuine HTTP round-trip against `php artisan serve`: GET
+    `/login` → extract CSRF token → POST credentials → 302 to `/dashboard` → GET `/dashboard`
+    → 200, correct title, zero exceptions in the response body. Confirmed the session cookie
+    on the wire is literally `supreme_ideas_crm_session` (the infra-isolation fix from the
+    prior session, now proven end-to-end, not just via `tinker`).
+  - Also hit `/numbers`, `/numbers/messages`, and the real admin path (`/adminheavens` — see
+    below) authenticated as a seeded `super_admin`. All 200, all clean.
+  - **This caught a real bug the prior session's static checks (route:list/schedule:list/
+    route:cache/view:cache) could never have found:** `/numbers` 500'd with
+    `RouteNotFoundException: Route [numbers.dialer] not defined`. Cause:
+    `resources/views/partials/numbers-bento.blade.php` renders cards from
+    `App\Support\NumbersBento::cards()`, three of which have `link.route` set to
+    `numbers.forwarding`/`numbers.dialer`/`numbers.contacts` — all three disconnected last
+    session. `resources/views/components/nx/bento-card.blade.php` (its only caller) calls
+    `route($card['link']['route'])` with no existence guard. Every grep this project has run
+    for disconnected route names only searches for a *literal* `route('name')` string in Blade
+    source — this one's route name came from PHP array data, invisible to that kind of sweep.
+    Fixed by filtering `$__cards` in `numbers-bento.blade.php` itself (keeps
+    `NumbersBento::cards()`'s own admin-customization logic untouched) to drop any card whose
+    `link.route` doesn't exist, via the same `Route::has()` pattern used everywhere else in
+    this fork. **Lesson for future phases: a route name sourced from admin-configurable data
+    (DB settings, a `Support` class's default array) is exactly where a static text search
+    misses a disconnect-related break — when touching anything like `NumbersBento`,
+    `BottomNav`, `AdminHotMenu` or similar data-driven nav/card builders again, verify with a
+    real HTTP request, not just `route:list`.**
+  - **Found and fixed a second cross-install hygiene gap** while verifying the real admin
+    path: `.env.example`'s `ADMIN_PATH` was `adminheavens` — literally NaaraSim's own secret
+    admin URL, carried over verbatim in the fork. Two installs sharing the exact same "secret"
+    admin path is a minor but real security smell (guessing/leaking one exposes the other).
+    Changed to `sicrmconsole`.
+  - Safe rebrand fixes (see NEXT #3 for what was deliberately *not* touched and why): PWA
+    short_name, every `config('app.name', 'NaaraSim')`-style fallback default (11 files),
+    the installer's default app-name field, all pure `title="... — NaaraSim"` page-title
+    suffixes and "Powered by NaaraSim" footer badges across auth/invoice/merchant-join pages,
+    the floating Wizard widget's own labels (`NaaraSim Helper` → `Supreme Ideas CRM Helper`,
+    etc. — safe because the Wizard itself is a generic kept feature, unlike the eSIM-specific
+    content it occasionally points at), the admin branding settings page's sub-brand label,
+    `BrandContext`'s "product" sub-brand label, and the generic offline-PWA message.
+  - Re-ran the full verification suite after every edit (lint + `route:list`/`route:cache`/
+    `view:cache`) — zero regressions from ~35 touched files, on top of the live HTTP checks
+    above.
 
 - **Infra-isolation pass — make this fork impossible to confuse with NaaraSim at the
   database/cache/storage level (2026-11-16).** Prompted by the owner flagging that installing
@@ -177,8 +228,12 @@
       offending registry entries were removed from `FeatureFlags::FEATURES` entirely.
 - [x] Preloader Studio page-type registrations for Numbers/Gifts removed; the Studio's own
       `BUILT_IN_TYPES` list never included them, so no orphaned-registration risk.
-- [x] **The app boots, no page renders a broken/dead link** — confirmed live: `route:list`
-      shows exactly the intended route set, `route:cache` and `view:cache` (all Blade templates,
-      app-wide) both compile with zero errors.
-- [ ] **Login works** — not yet confirmed. No DB was configured/migrated this session, so the
-      one thing not tested live is an actual authenticated request. See NEXT #4.
+- [x] **The app boots, no page renders a broken/dead link** — confirmed live, with a real HTTP
+      round-trip against a migrated DB, not just `route:list`/`view:cache`. One real break was
+      found and fixed this way (`numbers-bento.blade.php`'s data-driven card links — see DONE,
+      2026-12-12) that no static Blade-source grep could have caught.
+- [x] **Login works** — confirmed live: seeded a user, full GET /login → CSRF → POST → 302
+      /dashboard → GET /dashboard → 200 round-trip via `php artisan serve`, plus `/numbers`,
+      `/numbers/messages` and the real admin path, all authenticated, all clean.
+
+**Phase 1 is now fully green against every box in its own deliverable checklist.**

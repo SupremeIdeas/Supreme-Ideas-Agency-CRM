@@ -25,7 +25,7 @@
                 <span class="h-2 w-2 rounded-sm border border-slate-400 dark:border-white/25"></span>
                 <span class="h-2 w-2 rounded-sm border border-slate-400 dark:border-white/25"></span>
             </span>
-            <span class="font-mono text-[11px] text-slate-400 dark:text-white/35">~/naarasim/contact --send</span>
+            <span class="font-mono text-[11px] text-slate-400 dark:text-white/35">~/supreme-ideas-crm/contact --send</span>
         </div>
         <div class="p-6 sm:p-8">
             <livewire:contact-form />

@@ -3,7 +3,7 @@
      use a light, high-contrast brand palette that renders everywhere. Brand:
      Deep Teal #0A6E6E, Warm Gold #D4A017, Midnight Navy #0D1B2A. --}}
 @props(['heading' => null, 'accent' => null, 'templateKey' => 'global'])
-@php($appName = config('app.name', 'NaaraSim'))
+@php($appName = config('app.name', 'Supreme Ideas CRM'))
 @php($accentColor = $accent ?: \App\Support\MailTemplates::accent($templateKey))
 @php($resolvedHeading = \App\Support\MailTemplates::heading($templateKey, $heading))
 @php($creditParts = \App\Support\SiteChrome::footerCreditParts())

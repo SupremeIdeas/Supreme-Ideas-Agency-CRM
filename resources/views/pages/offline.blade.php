@@ -5,7 +5,7 @@
         </span>
         <h1 class="text-2xl font-bold text-slate-900 dark:text-white">You're offline</h1>
         <p class="mt-2 text-slate-600 dark:text-slate-300">
-            NaaraSim needs a connection for this page. Check your network and try again — your data and wallet are safe.
+            Supreme Ideas CRM needs a connection for this page. Check your network and try again — your data and wallet are safe.
         </p>
         <button type="button" onclick="location.reload()"
             class="mt-6 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark">

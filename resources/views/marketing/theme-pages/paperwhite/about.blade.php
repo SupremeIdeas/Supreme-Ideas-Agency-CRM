@@ -33,7 +33,7 @@
     <figure class="my-12">
         <img src="{{ asset('images/themes/shared/team-coworking.webp') }}" alt=""
              class="w-full border border-slate-200 object-cover dark:border-white/10" style="aspect-ratio: 16/9;">
-        <figcaption class="mt-2.5 text-center font-serif text-xs italic text-slate-400 dark:text-slate-500">Where NaaraSim gets built — Onitsha, Nigeria.</figcaption>
+        <figcaption class="mt-2.5 text-center font-serif text-xs italic text-slate-400 dark:text-slate-500">Where Supreme Ideas CRM gets built — Onitsha, Nigeria.</figcaption>
     </figure>
 
     {{-- Mission — an oversized italic pull-quote break in the reading flow. --}}

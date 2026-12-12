@@ -1,5 +1,5 @@
-<x-layouts.auth title="Admin sign-in — NaaraSim" :footer-art="true" heading="Administrator access"
-    subheading="Sign in to the NaaraSim control panel.">
+<x-layouts.auth title="Admin sign-in — Supreme Ideas CRM" :footer-art="true" heading="Administrator access"
+    subheading="Sign in to the Supreme Ideas CRM control panel.">
     @php($art = \App\Support\SiteChrome::art())
     @php($glass = $art['glass'] !== 'off')
     <form method="POST" action="/login"

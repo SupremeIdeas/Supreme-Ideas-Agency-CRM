@@ -39,7 +39,7 @@ class MailTemplates
      */
     public static function templates(): array
     {
-        $app = config('app.name', 'NaaraSim');
+        $app = config('app.name', 'Supreme Ideas CRM');
 
         $all = [
             'verify' => [

@@ -99,7 +99,7 @@ class BrandSettings
         return Cache::rememberForever(self::CACHE_KEY, function () {
             try {
                 return [
-                    'name' => (string) (Setting::getValue('brand.name') ?: config('app.name', 'NaaraSim')),
+                    'name' => (string) (Setting::getValue('brand.name') ?: config('app.name', 'Supreme Ideas CRM')),
                     // White-label brand WORD — the token swapped into product /
                     // sub-brand names ("Naara Rent" → "{word} Rent"). Default 'Naara'.
                     'word' => (string) (Setting::getValue('brand.word') ?: 'Naara'),
@@ -142,7 +142,7 @@ class BrandSettings
     private static function defaults(): array
     {
         return [
-            'name' => config('app.name', 'NaaraSim'),
+            'name' => config('app.name', 'Supreme Ideas CRM'),
             'word' => 'Naara',
             'family_light' => '', 'family_dark' => '',
             'product_light' => '', 'product_dark' => '',
