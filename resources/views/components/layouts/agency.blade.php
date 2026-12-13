@@ -77,5 +77,7 @@
         <main>{{ $slot }}</main>
 
         @include('agency.partials.footer')
+
+        <x-agency-widget />
     </div>
 </x-layouts.app>

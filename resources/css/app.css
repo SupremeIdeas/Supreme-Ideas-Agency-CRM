@@ -47,6 +47,7 @@
    scoped to resources/views/agency/**, see the file for why this is separate
    from --brand-primary/--brand-accent/--brand-navy above. */
 @import './agency-brand.css';
+@import './agency-widget.css';
 
 /* Country flags — self-hosted SVG set (flag-icons, MIT), bundled at build so
    no CDN is touched. Used via `fi fi-ng` classes (Module 27.5). */

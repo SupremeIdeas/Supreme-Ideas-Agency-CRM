@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             ProductSeeder::class,       // Supreme Ideas CRM Phase 2 §1/§2: master product registry, must run before anything that assigns a product_id
             PortfolioSeeder::class,     // real Supreme Ideas Agency case studies (owner request, 2026-12-13)
             AgencyNavLinkSeeder::class, // mega-menu/footer link content (owner request, 2026-12-13)
+            AgencyResourceSeeder::class, // Global Widget Resources tab seed content (owner request, 2026-12-13)
             BusinessRoleSeeder::class,  // Business Suite Prompt 13 §2: owner/admin/agent/viewer
             PricingSettingsSeeder::class,
             AdminPathSeeder::class,     // seeds admin_path from config('admin.path') (Prompt 22)

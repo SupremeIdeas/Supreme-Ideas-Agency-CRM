@@ -302,6 +302,49 @@ apply to every money path in this codebase, old or new:
   skin-token system — see below).
 - **Every action shows a loading state.** Money actions disable their button while in flight.
 
+## APPLE HIG DESIGN DISCIPLINE (owner standing rule, 2026-12-13)
+
+Owner request, same session as the Global Widget build: fold Apple's Human Interface Guidelines
+into standing design discipline for this project's UI/UX — not a mood board, concrete and
+checkable rules every new interactive surface is held to.
+
+- **Motion has one named curve, not ad hoc values.** Easing is
+  `cubic-bezier(0.32, 0.72, 0, 1)` (the Global Widget's `--mms-ease` — HIG's signature
+  decelerate-no-overshoot feel). Reuse that token for new animated UI instead of inventing a
+  curve per component. Duration: ~0.3–0.5s for a sheet/modal, ~0.2s for a toggle/button state.
+  Every animated component respects reduced motion — degrade cleanly under the widget's own
+  "Pause Animations" toggle (`html[data-a11y-pause="true"] * { animation: none !important;
+  transition: none !important; }`) and under `prefers-reduced-motion` generally.
+- **Materials (blur/glass) are a deliberate accent, not wallpaper.** `backdrop-filter: blur(..)
+  saturate(180%)` over a translucent surface (`.mms-glass` in `resources/css/agency-widget.css`
+  is the reference) is reserved for floating/overlay chrome — a hub, a modal, a toast — never a
+  full-page background or a large content area. Every glass surface needs a solid fallback color
+  for contexts where `backdrop-filter` isn't supported.
+- **Controls are native-feeling, never a bespoke reinvention.** A toggle is a pill-shaped track +
+  circular thumb that slides (`.mms-toggle`/`.mms-toggle::after`), a segmented control is a
+  pill-shaped group with one active solid segment (`.mms-seg`) — never a bare checkbox/radio
+  styled as a button. Minimum tap target 44×44px on anything tappable (buttons, icon-only
+  controls, list rows); pad the hit area if the visual glyph is smaller.
+- **Typography: one system stack, a real type scale, never ad hoc font-sizes.**
+  `-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue",
+  sans-serif` (the Global Widget's stack; this fork's own `font-agency`/Supreme Display treatment
+  plays the same role on the agency site). New UI reuses the existing Tailwind text-* scale
+  rather than a one-off px value; headings get real weight contrast (700/800), not just a size
+  bump.
+- **Color is semantic before it's decorative.** A status, a toggle's on/off state, or a selected
+  segment must be readable from shape/position/label alone — never color-only (WCAG SC 1.4.1).
+  Pair every "accent-colored = active" pattern with a position/weight/icon change too (see
+  `.mms-seg button.active`, `.mms-toggle.active`).
+- **Every new interactive surface ships an accessibility story day one, not as a retrofit.** At
+  minimum: a real `aria-label` on icon-only buttons, a visible focus state, and — for anything
+  that overlays or blocks content (a modal, a hub menu) — both a click-outside/backdrop-click
+  close AND an explicit close button, matching the Global Widget's own modal pattern
+  (`.mms-modal-wrap` backdrop click + `.mms-modal-close`).
+- **The Global Widget is the reference implementation** of all of the above —
+  `resources/views/components/agency-widget.blade.php` + `resources/css/agency-widget.css`.
+  Before inventing a new motion curve, toggle, or glass treatment anywhere in the agency site,
+  check whether it already exists there first.
+
 ## FEATURE SWITCHES AND SKINS (carried forward, still binding)
 
 - **Every new screen is skin-aware from its first commit.** Build it from the `x-nx.*` kit and

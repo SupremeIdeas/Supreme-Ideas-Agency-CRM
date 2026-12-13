@@ -873,6 +873,7 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/portfolio', PortfolioManager::class)->name('portfolio');
             Route::get('/agency-content', \App\Livewire\Admin\AgencyContentManager::class)->name('agency-content');
             Route::get('/agency-navigation', \App\Livewire\Admin\AgencyNavManager::class)->name('agency-navigation');
+            Route::get('/resource-library', \App\Livewire\Admin\ResourceLibraryManager::class)->name('resource-library');
             Route::get('/journey-studio', \App\Livewire\JourneyEngine\Studio::class)->name('journey-studio');
             Route::get('/social-hunt', SocialHunt::class)->name('social-hunt');
             Route::get('/brand-directory', BrandDirectory::class)->name('brand-directory');

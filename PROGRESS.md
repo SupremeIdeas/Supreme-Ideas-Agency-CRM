@@ -9,6 +9,47 @@
 
 ## NEXT
 
+0d. **Global Widget built + Apple HIG design discipline codified (owner request, 2026-12-13) — done.**
+   Owner's instruction from 0c (*"Make sure our global widget is editable for the resources
+   section when we are adding more resource like our brand books etc"*) is now fully shipped:
+   - **`App\Models\AgencyResource`** (migration `2027_03_06_100000_create_agency_resources_table`,
+     fields: title, description, image, `link_type` enum(url/file) + `link_url`/`file_path`,
+     sort_order, published) — same CRUD shape as `Portfolio`. Admin screen
+     **`App\Livewire\Admin\ResourceLibraryManager`** at `/{adminPath}/resource-library` (nav entry
+     under More Apps, next to Portfolio/Agency Navigation): add a brand book, guide or swipe file
+     with a cover image and either a destination URL or an uploaded PDF, no code change needed.
+     Seeded with the one resource confirmed real from the owner's reference (the Growth Blueprint —
+     real cover image fetched from supremeideas.agency, real destination URL verified HTTP 200
+     before seeding). The reference material's other two "resources" were Unsplash stock photos
+     with dead `#` links — deliberately **not** seeded as fabricated content; add real ones via
+     admin instead.
+   - **The widget itself**: `resources/views/components/agency-widget.blade.php` (structure + the
+     ported JS engine) + `resources/css/agency-widget.css` (`#mms-*` classes, kept verbatim from the
+     owner's reference CSS), included once in `components/layouts/agency.blade.php` (agency-site
+     only, consistent with every other agency-scoped decision in this doc). Ships: the draggable
+     FAB hub (snap-to-nearest-edge on release), the Explorer modal (Hotlinks/Resources segmented
+     tabs — hotlinks content is `App\Support\AgencyHotlinks`, mapping the reference's 22 granular
+     sub-service cards down to this fork's actual 10 real service pages + On-Demand/Growth
+     Accelerator/FAQ, grouped into 7 categories, using the same real images already committed for
+     the mega-menu rather than fetching new ones — **deliberately not** fabricating hotlink cards to
+     pages that don't exist), and the full accessibility engine (content adjustments: font-size
+     slider, highlight titles/links, dyslexia font, font weight/letter-spacing/line-height/align-left;
+     color profiles: dark-contrast/high-sat/low-sat/monochrome/high-contrast via a CSS filter
+     combiner on `<html>`; navigation: reading guide, pause animations, big cursor) — state persists
+     to `localStorage`, applies live via `data-a11y-*` attributes on `<html>`. Theme toggle in the
+     hub uses the same `documentElement.classList`/`localStorage('theme')` mechanism as the rest of
+     the site (not a parallel `body.dark-mode` system like the raw reference used). Verified with
+     Playwright: desktop+mobile, light+dark, hub expand/drag, both Explorer tabs, the a11y panel's
+     "Highlight Titles"/"Dyslexia Friendly" toggles actually changing the live page — all confirmed
+     working; one malformed SVG path in the cookie-preferences icon (copy-paste error, not from the
+     reference) caught via browser console errors during the same pass and fixed.
+   - **New standing rule**: `CLAUDE.md`'s "APPLE HIG DESIGN DISCIPLINE" section (owner: *"fold in
+     Apple's design rules... make sure a lot of our UI/UX have more design rules"*) — concrete,
+     checkable rules (one named motion curve, glass-as-accent-not-wallpaper, native-feeling controls
+     with a 44×44px minimum tap target, one system font stack, color-is-never-the-only-signal,
+     accessibility-day-one for new interactive surfaces), with the Global Widget named as the
+     reference implementation to check before inventing a new pattern elsewhere in the agency site.
+
 0c. **Real brand colors corrected + 10 service pages shipped (owner correction, 2026-12-13) —
    done; Global Widget with an admin-editable Resources section is the next build.**
    Owner sent the real homepage's own HTML/CSS (`Home_Page_supreme_ideas_1.pdf`) and a "Global
@@ -54,16 +95,11 @@
      our-work) confirm the real brand now renders correctly. **The one real pricing table seen live
      on `/digital-marketing`** ($2,000/$4,000/$7,500+ tiers) was deliberately **not** reproduced —
      still flagged below pending owner confirmation it's real, current pricing.
-   - **Owner's next instruction, not yet started**: *"Make sure our global widget is editable for
-     the resources section when we are adding more resource like our brand books etc."* The Global
-     Widget itself (floating FAB hub bottom-left, a hotlinks carousel modal, a "Resources Digital
-     Library" grid modal, a dedicated accessibility modal with font/contrast/dyslexia/navigation
-     controls — full CSS read from `Global_Widget_For_evrrything_1.pdf`, Apple-HIG-styled,
-     `#mms-*` class prefix, glassmorphism) **has not been built in this fork at all yet** — it was
-     only reviewed as reference material. Owner confirmed (AskUserQuestion): build the full widget,
-     with its Resources section backed by an admin-editable model from the very first commit (same
-     CRUD pattern as `Portfolio`/`AgencyNavLink` — never hardcoded Blade) so adding a new resource
-     (a brand book PDF, etc.) is an admin action, not a code change. This is the next task.
+   - **Owner's next instruction — now done, see 0d above**: *"Make sure our global widget is
+     editable for the resources section when we are adding more resource like our brand books
+     etc."* The Global Widget (floating FAB hub, hotlinks carousel, Resources Digital Library grid,
+     accessibility modal) is now built in full, with Resources backed by an admin-editable model
+     from its first commit.
 
 0b. **Full page-by-page live-site review (owner correction, 2026-12-13) — review done, rebuild not started.**
    Owner pushed back after 0a shipped: "I mean see each page of supremeideas.agency before making
