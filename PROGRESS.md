@@ -9,6 +9,73 @@
 
 ## NEXT
 
+0b. **Full page-by-page live-site review (owner correction, 2026-12-13) — review done, rebuild not started.**
+   Owner pushed back after 0a shipped: "I mean see each page of supremeideas.agency before making
+   sure you rebuild in this project" — the 6-main-page review from 0a wasn't enough; every real
+   page had to be seen first. Did that: ran `live-discover.js`-style link discovery from the real
+   site's home/our-work/talk-to-us/about-us to get the full real URL set (45 pages), then
+   incremental-scroll Playwright-captured (not fullPage — see 0a's scroll-reveal lesson) every
+   service page and portfolio case study, and extracted real `innerText` (not screenshots — far
+   cheaper and more accurate for pure text) for every policy/legal/misc page. Screenshots/text in
+   `/tmp/.../scratchpad/agency-site/live-screenshots/` and `.../live-text/` (session-local scratch,
+   not committed — re-run discovery if a future session needs these again).
+
+   **What this surfaced — all of it is new scope, none of it built here yet:**
+   - **10 real, fully bespoke service detail pages don't exist in our fork at all**:
+     `/web-design`, `/authentic-branding`, `/digital-marketing`, `/social-media-management`,
+     `/content-creation`, `/video-creation`, `/business-planning`, `/ai-integration`,
+     `/managed-website-hosting`, `/growth-overview`. They share one skeleton (hero → client-logo
+     strip → "manifesto" statement section with mid-sentence scroll-highlighted text → problem/
+     solution two-column → a unique differentiator layout per service — seen: a 2×2 dark feature-
+     card grid, a 4-phase numbered process, an "onboarding loop" with stat badges — → a specs/
+     pricing section → filtered case-studies → an 8-question FAQ accordion → CTA → the shared
+     "Welcome to the Future" footer block) but each one's hero headline, accent color, imagery and
+     differentiator section is genuinely bespoke copy, not a swapped template, so this is 10 real
+     builds, not one build × 10 data rows. **At least one page (`/digital-marketing`) has an
+     actual 3-tier pricing table** (Launchpad/Pilot $2,000 → Accelerator/Scaling $4,000 → Full
+     Engine/Domination $7,500+, with a feature-comparison grid) — check whether that's real,
+     live pricing the owner wants reproduced, or illustrative copy, before building it verbatim.
+   - **14 real policy/governance pages exist, not the 8 named in this file's own "Public Site"
+     section**: the original 8 (Terms, Privacy, Cookie, Cancellation/Refund, Disclaimer, Security,
+     IP/DMCA, Acceptable Use) plus 6 more under a different "numbered-section" visual template —
+     Corrections Policy, Diversity Policy, Staffing/Diversity Report, Ethics Policy, Feedback
+     Policy, Publishing Principles. Full real text for all 14 was extracted (`live-text/*.txt`) —
+     this is the live site's actual source, which this file's own rule says is an acceptable basis
+     ("the live site's actual source, not an invented rewrite") — use it verbatim/adapted when
+     these get built, don't re-fabricate. The agency's real voice across all of them is a
+     distinctive "chaotic good" / blunt-honest brand voice (e.g. Terms' "Dumb Idea Clause", the
+     Refund Policy's "60-Day Hug", Security's "Ancient Green" protocols) — worth preserving, not
+     flattening into generic legal boilerplate.
+   - **`/general-faq` (linked from the mega-menu/footer) actually 404s on the real site itself** —
+     `/frequently-asked-question` is the real FAQ page (a topic-grouped knowledge base: Website
+     Design, Content Creation, Authentic Branding, Video Creation, Digital Marketing, Business
+     Planning, Social Media, ~7-12 questions each). Don't build a page for `/general-faq`'s
+     content — it isn't real content, just a dead link on the source site too. The real site's
+     actual 404 page is itself well-designed (branded, with "Explore Our Work"/"Contact Support"
+     recovery CTAs) — our fork's 404 handling hasn't been compared against it yet.
+   - **`/career`, `/become-a-partner`, `/affiliate-program`, `/ownership-funding`,
+     `/client-and-customer-stories` all have substantial real bespoke copy** (not stubs) — e.g.
+     Affiliate is a real "profit-sharing ecosystem" page with two named partner tracks, not a
+     simple referral-code page. These currently fall through our generic `/resources/{slug}`
+     coming-soon route; real content exists to replace that.
+   - **Portfolio case-study pages**: spot-checked `/bright-creative`, `/whyte-nation`, `/sparkin`,
+     `/the-essential-farm`, `/essential-image` against our existing `portfolio-show.blade.php` —
+     the challenge/strategy/outcome/device-frame-mockup/prev-next structure already matches well.
+     Gap found: each real case study gets its own accent color and a bespoke isometric-illustration
+     motif per section (not a generic icon) — ours is currently one shared visual treatment for
+     every project. Nice-to-have, not a structural miss.
+   - **The real site has a full accessibility widget** (font size/weight, letter/line spacing,
+     dyslexia-friendly mode, color profiles — dark/high-contrast/monochrome/low-saturation,
+     reading guide, pause-animations, big cursor) — nothing like this exists in our fork.
+   - **Not captured**: the 2 real blog posts (`/membership-mastery-...`, `/surprise-delight-...`)
+     — full-page screenshot timed out on both (likely long lazy-loaded pages); re-run with the
+     `extract-text.cjs` script (innerText, not screenshot) if blog content is needed next.
+   **Not started**: none of the above has been built yet — this entry is the review-complete
+   checkpoint the owner asked for. Next action is to prioritize with the owner which of these
+   (service pages + pricing table question, 14 policy pages using the real extracted text,
+   career/partner/affiliate pages, accessibility widget, per-case-study accent colors) to build
+   first, given the "no time" pressure also on record to finish the Phase 6+ blueprints.
+
 0a. **Agency site UI/UX redesign pass (owner request, 2026-12-13) — in progress.** Owner asked
    for a genuine Playwright view of every page (ours, the real live site, and a Webflow
    portfolio-template reference) before touching anything, then to pull real UI/UX patterns
