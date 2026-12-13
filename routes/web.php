@@ -75,6 +75,7 @@ use App\Livewire\Admin\HomeMedia;
 use App\Livewire\Admin\Incidents;
 use App\Livewire\Admin\Integrations;
 use App\Livewire\Admin\JourneyGoals;
+use App\Livewire\Admin\PortfolioManager;
 use App\Livewire\Admin\KycReview;
 use App\Livewire\Admin\LegalEditor;
 use App\Livewire\Admin\Maintenance;
@@ -187,7 +188,11 @@ Route::post('/locale', LocaleController::class)->middleware('throttle:30,1')->na
 // already depends on them; only the views and content change.
 Route::get('/', fn () => view('agency.home'))->name('home');
 Route::get('/about', fn () => view('agency.about'))->name('about');
-Route::get('/our-work', fn () => view('agency.our-work'))->name('agency.our-work');
+Route::get('/our-work', fn () => view('agency.our-work', [
+    'portfolios' => \App\Models\Portfolio::published()->ordered()->get(),
+]))->name('agency.our-work');
+Route::get('/our-work/{slug}', \App\Http\Controllers\PortfolioShowController::class)
+    ->where('slug', '[a-z0-9-]+')->name('agency.portfolio.show');
 Route::get('/on-demand', fn () => view('agency.on-demand'))->name('agency.on-demand');
 Route::get('/mid-year-growth-accelerator', fn () => view('agency.growth-accelerator'))->name('agency.growth-accelerator');
 Route::get('/resources/{slug}', fn (string $slug) => view('agency.coming-soon', ['slug' => $slug]))
@@ -854,6 +859,7 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/announcements', Announcements::class)->name('announcements');
             Route::get('/credits', Credits::class)->name('credits');
             Route::get('/journey-goals', JourneyGoals::class)->name('journey-goals');
+            Route::get('/portfolio', PortfolioManager::class)->name('portfolio');
             Route::get('/journey-studio', \App\Livewire\JourneyEngine\Studio::class)->name('journey-studio');
             Route::get('/social-hunt', SocialHunt::class)->name('social-hunt');
             Route::get('/brand-directory', BrandDirectory::class)->name('brand-directory');

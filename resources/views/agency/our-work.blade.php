@@ -1,21 +1,15 @@
 @php
-    $cases = [
-        ['id' => 'essential-farm', 'title' => 'Essential Farm', 'tags' => 'WebApp, Branding', 'desc' => 'A clear digital brand for an agricultural business.'],
-        ['id' => 'whyte-nation', 'title' => 'Whyte Nation', 'tags' => 'Website, Branding', 'desc' => 'An artist brand hub built for a growing fanbase.'],
-        ['id' => 'afo-market', 'title' => 'Afo Market', 'tags' => 'Website, Branding', 'desc' => 'A digital trade platform concept.'],
-        ['id' => 'st-omenka', 'title' => 'St Omenka', 'tags' => 'Website, Branding', 'desc' => 'A print and art brand site.'],
-        ['id' => 'sparkin', 'title' => 'Sparkin', 'tags' => 'Website, Branding', 'desc' => 'A launch-ready brand with a growth stack behind it.'],
-        ['id' => 'bright-creative', 'title' => 'Bright Creative', 'tags' => 'Website, Branding', 'desc' => 'A full brand ecosystem, built end to end.'],
-        ['id' => 'essential-image', 'title' => 'Essential Image', 'tags' => 'Website, Branding', 'desc' => 'Partner-agency development support.'],
-        ['id' => 'promxy-demure-store', 'title' => 'Promxy Demure Store', 'tags' => null, 'desc' => 'A jewelry platform built for direct sales.'],
-    ];
+    $allTags = $portfolios->flatMap(fn ($p) => $p->tags ?? [])->unique()->values();
 @endphp
 <x-layouts.agency title="Our Work" description="Strategy, creativity and execution across web design, branding, marketing and video.">
 
-    <section class="bg-navy py-20 text-white">
-        <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
-            <h1 class="text-4xl font-black sm:text-5xl">Our Work Speaks for Itself</h1>
-            <p class="mt-4 text-slate-300">Strategy, creativity and execution across web design, branding, marketing and video.</p>
+    <section class="relative overflow-hidden bg-navy py-24 text-white">
+        <div class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
+        <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+            <span class="inline-flex rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">Our Work</span>
+            <h1 class="mt-5 text-4xl font-black leading-tight sm:text-6xl">Our Work Speaks for Itself</h1>
+            <p class="mt-4 text-slate-300">Strategy, creativity and execution across web design, branding, marketing and video — real projects, built end to end.</p>
             <div class="mt-8 flex flex-wrap justify-center gap-3">
                 <a href="{{ route('about') }}" class="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-white/40">About Us</a>
                 <a href="{{ route('agency.talk-to-us') }}" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-navy transition hover:brightness-110">Talk To Us</a>
@@ -23,28 +17,53 @@
         </div>
     </section>
 
-    <section class="bg-white py-16 dark:bg-[#0A1420]">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="flex flex-wrap gap-3">
-                <span class="inline-flex items-center gap-2 rounded-full border border-slate-200/70 px-4 py-2 text-sm font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300"><img src="{{ asset('images/agency/shared/menu-website-dev.webp') }}" class="h-5 w-5 rounded object-cover" alt="">Website</span>
-                <span class="inline-flex items-center gap-2 rounded-full border border-slate-200/70 px-4 py-2 text-sm font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300"><img src="{{ asset('images/agency/shared/menu-branding.webp') }}" class="h-5 w-5 rounded object-cover" alt="">Branding</span>
-            </div>
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($cases as $c)
-                    <div id="{{ $c['id'] }}" class="scroll-mt-24 rounded-2xl border border-slate-200/70 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/5">
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ $c['title'] }}</h3>
-                        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">{{ $c['desc'] }}</p>
-                        @if ($c['tags'])
-                            <p class="mt-3 text-xs font-bold uppercase tracking-wider text-primary">{{ $c['tags'] }}</p>
-                        @else
-                            <a href="{{ route('agency.talk-to-us') }}" class="mt-3 inline-block text-xs font-bold uppercase tracking-wider text-primary">Let's Start Yours →</a>
-                        @endif
-                    </div>
+    <section class="bg-white py-20 dark:bg-[#0A1420]" x-data="{ filter: 'all' }">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button type="button" @click="filter = 'all'"
+                        :class="filter === 'all' ? 'bg-primary text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'"
+                        class="rounded-full px-4 py-2 text-sm font-bold transition">All Work</button>
+                @foreach ($allTags as $tag)
+                    <button type="button" @click="filter = '{{ $tag }}'"
+                            :class="filter === '{{ $tag }}' ? 'bg-primary text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'"
+                            class="rounded-full px-4 py-2 text-sm font-bold transition">{{ $tag }}</button>
                 @endforeach
-                <div class="rounded-2xl border border-dashed border-slate-300 p-6 text-center dark:border-white/20">
-                    <h3 class="font-bold text-slate-400">Nexa Link</h3>
-                    <p class="mt-2 text-sm text-slate-400">Case study write-up coming soon.</p>
-                </div>
+            </div>
+
+            <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse ($portfolios as $i => $p)
+                    <a href="{{ route('agency.portfolio.show', $p->slug) }}" wire:navigate
+                       x-show="filter === 'all' || {{ \Illuminate\Support\Js::from($p->tags ?? []) }}.includes(filter)"
+                       x-data="{ shown: false }"
+                       x-init="const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { shown = true; io.disconnect(); } }, { threshold: 0.1 }); io.observe($el)"
+                       :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
+                       class="group relative block overflow-hidden rounded-3xl bg-slate-100 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20 dark:bg-white/5 {{ $i === 0 ? 'sm:col-span-2 lg:col-span-2' : '' }}">
+                        <div class="aspect-[4/3] {{ $i === 0 ? 'sm:aspect-[16/9]' : '' }} w-full overflow-hidden">
+                            @if ($p->cover_url)
+                                <img src="{{ $p->cover_url }}" alt="{{ $p->title }}" loading="lazy"
+                                     class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+                            @else
+                                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/20 to-navy/40 text-4xl font-black text-white/20">{{ $p->title }}</div>
+                            @endif
+                        </div>
+                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95"></div>
+                        <div class="absolute inset-x-0 bottom-0 translate-y-2 p-6 transition-transform duration-500 group-hover:translate-y-0">
+                            <div class="flex flex-wrap gap-1.5">
+                                @foreach (($p->tags ?? []) as $tag)<span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">{{ $tag }}</span>@endforeach
+                            </div>
+                            <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">{{ $p->title }}</h3>
+                            <p class="mt-1 max-w-md text-sm text-slate-300 opacity-0 transition-opacity delay-100 duration-500 group-hover:opacity-100">{{ $p->summary }}</p>
+                            <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-accent opacity-0 transition-opacity delay-150 duration-500 group-hover:opacity-100">View Case Study <x-icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                        </div>
+                    </a>
+                @empty
+                    <div class="col-span-full rounded-2xl border border-dashed border-slate-300 p-16 text-center text-slate-400 dark:border-white/20">No projects published yet.</div>
+                @endforelse
+            </div>
+
+            <div class="mt-16 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center dark:border-white/15 dark:bg-white/5">
+                <h3 class="font-bold text-slate-700 dark:text-slate-200">Nexa Link</h3>
+                <p class="mt-1 text-sm text-slate-400">Case study write-up coming soon.</p>
             </div>
         </div>
     </section>

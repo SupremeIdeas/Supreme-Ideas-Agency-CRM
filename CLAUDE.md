@@ -147,7 +147,7 @@ Same caution applies to any future reuse of a component whose docblock names wha
 - **`cohurt_groups.is_open` groups have no funding progress shown yet on purpose** — Phase 6
   supplies the real numbers. Don't add a progress bar before then.
 
-## PUBLIC SITE IS NOW THE REAL SUPREME IDEAS AGENCY SITE (owner request, 2026-12-13, in progress)
+## PUBLIC SITE IS NOW THE REAL SUPREME IDEAS AGENCY SITE (owner request, 2026-12-13, in progress — see Portfolio section below for the current state)
 
 `/`, `/about` and `/contact` serve `resources/views/agency/*` (a new `layouts.agency` shell),
 not NaaraSim's `marketing.home`/`marketing.about`/`marketing.contact` (SiteContent CMS,
@@ -174,13 +174,56 @@ etc. broke.
   Refund, Disclaimer, Security, IP/DMCA, Acceptable Use) are coming-soon stubs on purpose — get
   the owner's real policy text (or the live site's actual source, not an invented rewrite)
   before writing these for real.
-- **Service and case-study detail pages don't exist yet** — their mega-menu/footer links anchor
-  into Home's `#services` grid or Our Work's case cards instead of 404ing. Build the real detail
-  pages later; update those links to point at them once they exist.
+- **Service detail pages don't exist yet** — the mega-menu/footer "What We Do" links anchor into
+  Home's `#services` grid instead of 404ing. Case-study detail pages DO now exist — see Portfolio
+  below.
 - **Images are committed, resized/re-encoded WebP** under `public/images/agency/{shared,home,
-  about,on-demand,accelerator,work}/` — same "no live hotlinks" rule as `public/images/themes/`.
-  Pulled from `www.supremeideas.agency/wp-content/uploads/`; if more pages get built, keep the
-  same pipeline (curl → Pillow resize to ≤1280px wide → WebP q80 → commit).
+  about,on-demand,accelerator,work,portfolio}/` — same "no live hotlinks" rule as
+  `public/images/themes/`. Pulled from `www.supremeideas.agency/wp-content/uploads/`; if more
+  pages get built, keep the same pipeline (curl → Pillow resize ≤1600px wide → WebP q80-82 →
+  commit).
+
+### Portfolio (case studies) is admin-manageable (owner request, 2026-12-13, done)
+
+The "Our Work" page and its detail pages are now DB-driven, not hard-coded Blade — the owner's
+explicit instruction was "everything should be manageable in admin dashboard plus adding more
+portfolios too." `App\Models\Portfolio` (migration `2027_03_05_100000_create_portfolios_table`)
+holds `slug`, `title`, `client_name`, `tags` (json), `summary`, `challenge`/`strategy`/`outcome`,
+`cover_image`, `gallery` (json), `external_url`, `featured`, `sort_order`, `published`.
+
+- **`App\Livewire\Admin\PortfolioManager`** (`/{adminPath}/portfolio`, nav entry under the
+  Journey Goals group) is the full CRUD: create/edit/delete, cover + multi-image gallery upload
+  via `MediaStorage::storePublic()`, publish/unpublish, feature/unfeature, reorder via
+  `sort_order`. New projects appear on the live site immediately, no code change needed.
+- **Always render images through `Portfolio::resolveUrl()`/the `cover_url`/`gallery_urls`
+  accessors, never the raw `cover_image`/`gallery` column values.** Seeded rows store
+  app-relative paths (`images/agency/portfolio/...`); `MediaStorage::storePublic()` uploads
+  store full URLs. Rendering a raw column value directly breaks the seeded rows' images (404) —
+  this exact bug shipped once in the admin list/edit-form views and was caught by a Playwright
+  visual QA pass before commit, not by the curl smoke tests (which only check HTTP status, not
+  whether an `<img>` actually resolves). Any new view that shows a portfolio image must go
+  through the accessor/helper, not the model attribute.
+- `resources/views/agency/our-work.blade.php` is the showcase grid (Alpine category-pill filter,
+  asymmetric feature-card-first layout, hover-reveal gradient overlays, scroll-reveal via a raw
+  `IntersectionObserver` — this project has no Alpine Intersect plugin loaded, so never use
+  `x-intersect`) and `agency/portfolio-show.blade.php` is the per-project detail page
+  (`/our-work/{slug}`, `App\Http\Controllers\PortfolioShowController`, with prev/next case nav).
+  The Case Studies mega-menu column (`agency/partials/mega-menu-cs.blade.php`) links straight to
+  real `agency.portfolio.show` routes now, not anchors into the Our Work page.
+- **Still NOT admin-editable (explicitly deferred, not an oversight):** the mega-menu labels/
+  links, the footer's link columns, and the hero/section copy on the 6 static pages (Home, About,
+  Contact, On-Demand, Growth Accelerator, Talk To Us) are still hard-coded Blade — only the
+  Portfolio/case-study content is DB-driven so far. Making the rest of "everything" admin-editable
+  (most likely via a simple key-value `SiteContent`-style settings panel scoped to the agency
+  layout, not NaaraSim's eSIM-specific `SiteContent`/Section Builder) is the next increment of
+  this same owner instruction — do it as its own phase, don't assume it's covered.
+- **Use Playwright for a real visual check, not just curl/HTTP-status smoke tests**, whenever a
+  page layout or admin CRUD view changes — curl only proves the route didn't 500; it would never
+  have caught the broken cover-image path above. Screenshot at desktop + mobile; a `fullPage`
+  screenshot can show the brand preloader (`components/brand-preloader.blade.php`, `#nx-preloader`)
+  or the `x-splash` component still fading out if you screenshot immediately after `networkidle` —
+  wait for `#nx-preloader` to detach (and/or pre-seed `sessionStorage.naara_splash_shown`) before
+  judging a screenshot, that overlay is working as designed, not a bug.
 
 ## Tech stack (inherited from NaaraSim — do not substitute)
 

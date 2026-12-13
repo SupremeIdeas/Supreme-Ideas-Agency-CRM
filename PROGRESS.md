@@ -9,33 +9,34 @@
 
 ## NEXT
 
-0. **Agency public site rebuild (owner request, 2026-12-13) — Batch 1 done, more pages to go.**
+0. **Agency public site rebuild (owner request, 2026-12-13) — Batch 1 + Portfolio done, more to go.**
    Owner asked to pull the whole www.supremeideas.agency site (pages, mega menu, images, copy)
-   into this app as its public front end, in parallel with the Phase 6+ blueprint work below.
-   Built so far: a dedicated `layouts.agency` shell (NOT the eSIM-flavoured `layouts.marketing`
-   — that one's mega menu, Wizard widget and SiteContent CMS fields are all NaaraSim-specific
-   and don't fit a creative agency's site), the real 4-column mega menu + footer, and six real
-   pages with real scraped images (87 images, `public/images/agency/`): Home, About, Talk To Us
+   into this app as its public front end, then followed up: "everything should be manageable in
+   admin dashboard plus adding more portfolios too... jaw dropping interface... use Playwright to
+   see all pages as you are working." Built so far: a dedicated `layouts.agency` shell (NOT the
+   eSIM-flavoured `layouts.marketing`), the real 4-column mega menu + footer, six real pages with
+   real scraped images (87 images, `public/images/agency/`): Home, About, Talk To Us
    (`/`, `/about`, `/contact` — same route NAMES, new views), Our Work (`/our-work`), On Demand
    (`/on-demand`), Growth Accelerator (`/mid-year-growth-accelerator`). A generic
    `/resources/{slug}` "coming soon" route covers every mega-menu/footer link to a page not yet
-   built (8 legal policies, FAQ, Career, Blog, Affiliate, Become A Partner, Client Stories, the
-   "More" policy list) — no dead `#` links, no bare 404s, per this project's own no-dead-link
-   discipline. **Still to build**: the 8 individual service detail pages (currently anchor into
-   Home's `#services` grid instead), the 7 individual case-study detail pages (currently anchor
-   into Our Work's cards), and the 8 legal policy pages' real text (never fabricate legal
-   copy — get the real text from the owner or the live site's source before writing these for
-   real, don't invent Terms/Privacy/DMCA language). The contact form on `/contact` is
-   presentational only (disabled inputs, "coming soon" note) — no backend wired yet; build one
-   (a simple controller + mailable, or reuse an existing contact-form pattern if one exists in
-   this codebase) when the owner wants the form live. Image source: images were pulled directly
-   from `www.supremeideas.agency/wp-content/uploads/...`, resized to max 1280px wide and
-   re-encoded to WebP q80 (CLAUDE.md's "no live hotlinks, commit the asset" rule — same
-   convention as `public/images/themes/`), organized under `public/images/agency/{shared,home,
-   about,on-demand,accelerator,work}/`. The real site's body copy mostly came back paraphrased
-   (not verbatim) from the page-fetch tool, so page copy here is close-but-not-word-for-word to
-   the live site — fine for a "rebuild our own company's own site" task, just don't treat any
-   paragraph here as a verbatim legal quote of the original.
+   built. **Portfolio/case-studies are now fully admin-manageable** (`App\Models\Portfolio`,
+   `App\Livewire\Admin\PortfolioManager` CRUD at `/{adminPath}/portfolio`, real detail pages at
+   `/our-work/{slug}` via `PortfolioShowController`) — the owner can add/edit/publish/feature/
+   reorder projects with no code change, the "Our Work" grid was rebuilt as an asymmetric
+   feature-card layout with hover-reveal overlays, Alpine category filtering and scroll-reveal,
+   seeded with the real 8 case studies (Bright Creative, Sparkin, Essential Farm, Essential Image,
+   Whyte Nation, Afo Market, St Omenka, Promxy Demure Store) pulled from the live site. Verified
+   with a real Playwright pass (desktop+mobile, light+dark, logged-in admin screens, zero console
+   errors) — this caught and fixed one real bug: the admin list thumbnail and edit-form previews
+   rendered the raw `cover_image`/`gallery` column values instead of going through
+   `Portfolio::resolveUrl()`/the `cover_url`/`gallery_urls` accessors, 404ing every seeded (as
+   opposed to admin-uploaded) image; curl/HTTP-status smoke tests never would have caught this.
+   **Still to build**: the 8 individual service detail pages (currently anchor into Home's
+   `#services` grid instead), the 8 legal policy pages' real text (never fabricate legal copy),
+   and — the next increment of "everything should be manageable" — making the mega-menu labels/
+   links, footer columns, and hero/section copy on the 6 static pages admin-editable too (only
+   Portfolio content is DB-driven so far; see CLAUDE.md's Portfolio section for the deferral
+   note). The contact form on `/contact` is still presentational only, no backend wired yet.
 1. **Continue Phase 6 (Cohurt — Funding, Approval & License Issuance Loop)** —
    `docs/blueprint/SupremeIdeasCRM_Phase6_CohurtFundingLicensing.md`. Builds the funding math,
    admin approval, and license-key issuance directly on `cohurt_groups`/`cohurt_group_members`

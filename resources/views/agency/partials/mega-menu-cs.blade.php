@@ -1,13 +1,13 @@
 @php
     $work = route('agency.our-work');
     $items = [
-        ['label' => 'Bright Creative', 'href' => $work.'#bright-creative'],
-        ['label' => 'Sparkin', 'href' => $work.'#sparkin'],
+        ['label' => 'Bright Creative', 'href' => route('agency.portfolio.show', 'bright-creative')],
+        ['label' => 'Sparkin', 'href' => route('agency.portfolio.show', 'sparkin')],
         ['label' => 'Nexa Link', 'href' => null],
-        ['label' => 'Promxy Demure Store', 'href' => $work.'#promxy-demure-store'],
-        ['label' => 'Essential Farm', 'href' => $work.'#essential-farm'],
-        ['label' => 'Essential Image', 'href' => $work.'#essential-image'],
-        ['label' => 'Whyte Nation', 'href' => $work.'#whyte-nation'],
+        ['label' => 'Promxy Demure Store', 'href' => route('agency.portfolio.show', 'promxy-demure-store')],
+        ['label' => 'Essential Farm', 'href' => route('agency.portfolio.show', 'essential-farm')],
+        ['label' => 'Essential Image', 'href' => route('agency.portfolio.show', 'essential-image')],
+        ['label' => 'Whyte Nation', 'href' => route('agency.portfolio.show', 'whyte-nation')],
     ];
 @endphp
 
