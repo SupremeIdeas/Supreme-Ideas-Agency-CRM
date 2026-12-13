@@ -31,6 +31,38 @@
    rendered the raw `cover_image`/`gallery` column values instead of going through
    `Portfolio::resolveUrl()`/the `cover_url`/`gallery_urls` accessors, 404ing every seeded (as
    opposed to admin-uploaded) image; curl/HTTP-status smoke tests never would have caught this.
+   **Critical fix (2026-12-13): the compiled CSS was stale and every agency page was broken
+   for real first-time visitors.** This fork defaults every first-time visitor to dark mode
+   (owner decision, 2026-09-21 — no stored preference means dark, not `prefers-color-scheme`).
+   Several agency-page sections use arbitrary-value Tailwind classes like `dark:bg-[#0A1420]`
+   to flip their background for that mode. `public/build` had not been rebuilt since before
+   these specific classes were introduced, so they were silently absent from the shipped CSS —
+   `grep -c "0A1420" public/build/assets/*.css` returned 0. The practical effect: in dark mode
+   (i.e. for most real visitors), section backgrounds stayed stuck on their light-mode value
+   while the text inside correctly switched to its dark-mode (light-on-navy) color, producing
+   near-invisible pale-gray-on-white text across large parts of On-Demand, Growth Accelerator,
+   and the FAQ/pricing sections elsewhere. **This was not caught by curl smoke tests (HTTP 200
+   either way) or by the Playwright screenshots taken earlier this session** — every one of
+   those screenshots used a fresh browser context, which should ALSO default to dark mode, but
+   was visually misread as "light mode, just a bit low-contrast" rather than recognized as a
+   broken dark-mode render; only a targeted computed-style check (`getComputedStyle` on both
+   the text and its container, confirming the container background was literally `rgb(255,
+   255, 255)` while `dark` was present on `<html>`) made the real cause legible. Fixed by
+   `npm install && npm run build` and recommitting `public/build` (its own `.gitignore` comment
+   already says exactly this: "Rebuild + recommit after any front-end change"). **Lesson for
+   next time: after any Blade/CSS change, check `public/build`'s mtime against the changed
+   views, and verify a real page in genuine default (no forced theme, no forced viewport)
+   state — not just in whatever state happens to render during a quick spot-check.**
+   A second, false alarm from the same investigation: Our Work's case-study grid appeared to
+   only render 2 of 8 cards in a flat full-page screenshot — this turned out to be the page's
+   own working per-card `IntersectionObserver` reveal (`x-data="{ shown: false }"` in
+   `our-work.blade.php`) correctly waiting for a real scroll event that a single `networkidle`
+   + timeout screenshot never produced; a script doing genuine incremental `mouse.wheel`
+   scrolling confirmed all 8 cards reveal correctly. Not a bug — but a reminder that a
+   full-page Playwright screenshot can misrepresent scroll-reveal content either way (too
+   revealed via forced resize, or not revealed at all), so a real-scroll pass is the only way
+   to trust what a visitor actually sees.
+
    **The mega menu, footer, and hero copy on all 6 static pages are now admin-editable too**
    (owner request, 2026-12-13, done — see CLAUDE.md's "Site content and navigation are now
    admin-manageable" section for the full design). **Still to build**: the 8 individual service
