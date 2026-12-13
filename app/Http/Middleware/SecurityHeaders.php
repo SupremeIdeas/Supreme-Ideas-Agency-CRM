@@ -42,6 +42,7 @@ class SecurityHeaders
             $policy = $this->policyWithConvai($policy);
             $policy = $this->policyWithGoogleFonts($policy);
             $policy = $this->policyWithTrustpilot($policy);
+            $policy = $this->policyWithCookieYes($policy);
             // N2N brand-profile players (MASTER-ONLY): adds Spotify/SoundCloud frame-src only while N2N is on. Guarded so a stray copy is inert.
             if (class_exists(\App\Support\N2N\N2NEmbedCsp::class)) {
                 $policy = \App\Support\N2N\N2NEmbedCsp::apply($policy);
@@ -176,6 +177,40 @@ class SecurityHeaders
         foreach ($add as $name => $origins) {
             if (empty($present[$name]) && $origins !== []) {
                 $directives[] = $name." 'self' ".implode(' ', $origins);
+            }
+        }
+
+        return implode('; ', array_filter($directives));
+    }
+
+    /**
+     * CookieYes consent banner (public agency site): widen script-src/connect-src
+     * for its CDN origin only. Unconditional — see CookieYesWidget's docblock for
+     * why this one has no admin off-switch.
+     */
+    private function policyWithCookieYes(string $policy): string
+    {
+        $add = \App\Support\CookieYesWidget::CSP;
+        $directives = array_map('trim', explode(';', $policy));
+        $present = [];
+
+        foreach ($directives as $i => $directive) {
+            foreach ($add as $name => $origins) {
+                if (str_starts_with($directive, $name.' ')) {
+                    $present[$name] = true;
+                    foreach ($origins as $origin) {
+                        if (! str_contains($directive, $origin)) {
+                            $directive .= ' '.$origin;
+                        }
+                    }
+                    $directives[$i] = $directive;
+                }
+            }
+        }
+
+        foreach ($add as $name => $origins) {
+            if (empty($present[$name])) {
+                $directives[] = $name.' '.implode(' ', $origins);
             }
         }
 

@@ -7,6 +7,14 @@
      creative agency's own site. Reuses `x-layouts.app` for the generic HTML
      shell (fonts, dark mode, PWA, favicon) only. --}}
 @props(['title' => null, 'description' => null, 'ogImage' => null, 'subNav' => null])
+@push('head')
+    {{-- Real, live CookieYes consent banner — owner's own production client-data
+         id (confirmed on www.supremeideas.agency via its own script tags),
+         answers the "cookies by cookieyes if their infrastructure can be
+         integrated" request. CookieYes requires its script to load before any
+         other tracking script so it can gate consent-gated scripts. --}}
+    <script id="cookieyes" type="text/javascript" src="{{ \App\Support\CookieYesWidget::SCRIPT_URL }}"></script>
+@endpush
 <x-layouts.app :title="($title ? $title.' — ' : '').'Supreme Ideas Agency'" page-type="marketing" :description="$description" :og-image="$ogImage">
     <div class="min-h-screen bg-white text-slate-700 dark:bg-[#0A1420] dark:text-slate-300"
          x-data="{ open: false, subNavShown: false }"

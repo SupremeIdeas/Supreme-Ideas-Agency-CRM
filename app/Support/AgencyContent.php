@@ -92,6 +92,12 @@ class AgencyContent
             'footer.address_3' => ['label' => 'Address line 3', 'group' => 'Footer', 'type' => 'text', 'default' => '4th Floor Imperial House, 15 Kingsway, London, WC2B 6UN'],
             'footer.operator_line' => ['label' => 'Operator credit line', 'group' => 'Footer', 'type' => 'text', 'default' => 'Supreme Ideas is a Revolutionary Creative Agency operated by Frank Charles.'],
             'footer.copyright_suffix' => ['label' => 'Copyright line (after the year)', 'group' => 'Footer', 'type' => 'text', 'default' => 'Supreme Ideas Agency — All Rights Reserved.'],
+
+            // Footer — "Welcome to the Future" statement + "Start A Project" CTA
+            // (real site: both live inside the shared global footer template, not the homepage)
+            'footer.welcome_title' => ['label' => 'Welcome statement — heading', 'group' => 'Footer — Welcome/Start Project', 'type' => 'text', 'default' => 'Welcome to the Future with Supreme Ideas Agency!'],
+            'footer.welcome_body' => ['label' => 'Welcome statement — body', 'group' => 'Footer — Welcome/Start Project', 'type' => 'textarea', 'default' => "As businesses step into the dynamic world of digital transformation with Supreme Ideas Agency, they are not just adapting to change-they are leading it. Our expert team harnesses the power of cutting-edge technologies to revolutionize every aspect of your business, ensuring you not only thrive in today's digital landscape but also dominate your market."],
+            'footer.start_project_label' => ['label' => 'Start-a-project image alt text', 'group' => 'Footer — Welcome/Start Project', 'type' => 'text', 'default' => 'Click to start a project with Supreme Ideas Agency'],
         ];
     }
 

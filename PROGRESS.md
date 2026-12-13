@@ -9,6 +9,51 @@
 
 ## NEXT
 
+0f. **Shared footer rebuilt with the real 3D imagery + real CookieYes consent banner (owner
+   request, 2026-12-13) — done.** Owner: *"those footer 3d images that made our footer looks
+   superb... use playwrite snap that 3d selection, cut the image out were necessary and replug
+   the images in our new footer... match on both desktop, mobile, and tablets."* Playwright
+   couldn't reach the 43-page PDF's source files for the footer (it has none — see the 0e
+   correction above), but **can** reach `https://www.supremeideas.agency/` directly (confirmed
+   HTTP 200). Used that to extract the real footer DOM, copy, and asset URLs, downloaded and
+   visually confirmed 5 real images/video, converted/resized to WebP (committed under
+   `public/images/agency/footer/`), and rebuilt `agency/partials/footer.blade.php`:
+   - **"Welcome to the Future with Supreme Ideas Agency!"** statement section — real verbatim copy
+     (now `footer.welcome_title`/`footer.welcome_body` in `AgencyContent`), the real 3D blue
+     tunnel/portal illustration (`welcome-tunnel.webp`, from the live site's `.elementor-element-
+     cff439f`) bleeding behind the heading via a negative-margin overlap, and the real
+     door/businessman-walking-into-a-tech-world illustration (`welcome-door.webp`, from
+     `.elementor-element-123e00a` — NOT the rainbow ring, despite its misleading original filename
+     "footer-exploration") beneath the body copy.
+   - **"Start A Project" CTA** — the real image (`start-a-project.webp`, "Click To Start A Project"
+     baked into the pixels) wrapped in a real `<a href="{{ route('agency.talk-to-us') }}">`; the
+     live DOM has no link on this image at all (`startAProjectHref: null`), so this fixes a gap in
+     the original rather than just copying it.
+   - **Rainbow-ring 3D loop as the nav-columns footer's background** — the real `spifooter.mp4`
+     (1.3MB, confirmed small enough to commit directly per the project's video-size judgment call;
+     originally a GIF, per its own filename `-ezgif.com-gif-maker`) with a real poster frame
+     (`rainbow-ring-poster.webp`, from `spi-foo.jpg`), low-opacity + gradient-overlaid so the nav
+     link text stays readable — matches the real site's own `autoplay loop muted` background-video
+     treatment on that element (confirmed via DOM: `elementor-background-video-container`).
+   - Each new section pulled up as a `rounded-t-[30px] -mt-8` sheet over the one before it (existing
+     project convention for a dark/light seam), alternating dark→light→dark to match the real
+     site's own section backgrounds in this exact run (confirmed via scroll-position screenshots,
+     not the misleading full-page stitched capture from the prior session).
+   - **Real CookieYes consent banner wired in** (answers the separate "cookies by cookieyes if
+     their infrastructure can be integrated" ask from the same message) — found the owner's actual
+     live client-data script tag via `page.evaluate()` scanning `script[src]` for `/cookieyes|cky/i`
+     on the live site: `https://cdn-cookieyes.com/client_data/f237bef88a326ea2e5491fc6e3da8342/
+     script.js`. Pushed into `@stack('head')` from `components/layouts/agency.blade.php` (loads
+     before any other script, as CookieYes requires for consent-gating) — same `@push('head')` /
+     `x-layouts.app` pattern already used by `layouts/customer.blade.php` and others.
+   - **Deliberately skipped**: the real footer's "Sector Spotlight" blog-teaser block (2 real
+     thumbnail+title cards) — no blog/insights content model exists in this fork yet; building one
+     is a bigger decision than "replug 3 images," not raised by the owner's message, and left for a
+     future, explicitly-scoped pass rather than guessed at here.
+   - Not yet done: full desktop/tablet/mobile Playwright responsive verification of the rebuilt
+     footer against the real site's own breakpoint screenshots (`live-footer-desktop/tablet/
+     mobile.png` in this session's scratchpad) — do this next, before considering 0f fully closed.
+
 0e. **Homepage rebuilt to match the real reference exactly (owner request, repeated twice,
    2026-12-13) — done.** Owner: *"I gave you homepage I want you to make sure the homepage is
    exactly as is."* Read the FULL 43-page owner-supplied homepage HTML/CSS/JS export this time
@@ -64,11 +109,14 @@
      injection box, the closing CTA box) — previously these cards just linked out with no modal
      content at all. The 5th card ("Growth Accelerator") still has no modal by design, matching the
      reference — it links straight to the real Growth Accelerator page.
-   - **Removed two previously-fabricated sections**: a "Founder/mission" block and a separate
-     "Start A Project" closing banner. Neither exists anywhere in the real 43-page reference — the
-     real page ends right after the Growth Blueprint carousel's modal templates. Confirmed the
-     header's persistent "Talk To Us" CTA still gives visitors a path to contact, so nothing
-     functional was lost by removing them.
+   - **Initially removed, then correctly reinstated elsewhere**: a "Founder/mission" block and a
+     separate "Start A Project" closing banner — first believed fabricated (absent from the 43-page
+     PDF capture), then confirmed real via direct Playwright inspection of the live site: both
+     sections, plus the real nav-columns footer and a blog-teaser "Sector Spotlight" block, all live
+     inside Elementor's single global `<footer>` template (`elementor-101`), injected site-wide (same
+     content on `/` and `/about-us/`), not inside the homepage's own content area the PDF captured.
+     Re-added correctly in the **shared `footer.blade.php`** instead of back into this file — see the
+     footer rebuild entry below.
    - Verified via Playwright: desktop + mobile, light + dark, zero console errors; exercised the
      ecosystem nav (category + sub-item clicks), the cinematic video modal (confirmed it actually
      streams the real 55MB explainer video), the solution-section background video, and a premium

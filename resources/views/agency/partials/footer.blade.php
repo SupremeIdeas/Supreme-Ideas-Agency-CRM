@@ -5,8 +5,48 @@
     $resources = \App\Models\AgencyNavLink::group('legal')->published()->ordered()->get();
     $socials = \App\Models\AgencyNavLink::group('social')->published()->ordered()->get();
 @endphp
-<footer class="border-t border-white/10 bg-agency-ink text-slate-300">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+
+{{-- "Welcome to the Future" statement — real site keeps this inside the global
+     footer template (confirmed on both the homepage and /about-us/ live), with
+     the real 3D tunnel/portal graphic bleeding behind the heading and the real
+     door illustration beneath the body copy. Pulled up as a rounded "sheet"
+     over whatever section precedes the footer on any given page. --}}
+<section class="relative isolate -mt-8 overflow-hidden rounded-t-[30px] bg-agency-ink pb-14 pt-8 text-center sm:pb-20">
+    <img src="{{ asset('images/agency/footer/welcome-tunnel.webp') }}" alt=""
+         aria-hidden="true" class="pointer-events-none mx-auto block w-full max-w-xl select-none sm:max-w-2xl lg:max-w-3xl">
+    <div class="relative z-10 -mt-16 px-4 sm:-mt-24 sm:px-6 lg:-mt-32">
+        <h2 class="font-agency text-2xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">{{ \App\Support\AgencyContent::get('footer.welcome_title') }}</h2>
+        <p class="mx-auto mt-6 max-w-2xl text-sm text-slate-300 sm:text-base">{{ \App\Support\AgencyContent::get('footer.welcome_body') }}</p>
+        <img src="{{ asset('images/agency/footer/welcome-door.webp') }}" alt=""
+             class="mx-auto mt-10 w-40 sm:w-48 lg:w-56" loading="lazy" width="563" height="571">
+    </div>
+</section>
+
+{{-- "Start A Project" CTA — the real image itself carries the "Click To Start
+     A Project" copy baked in; the live DOM has no link wrapper on it, so this
+     wraps it in a real click target instead of leaving it inert. --}}
+<section class="relative isolate -mt-8 rounded-t-[30px] bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <a href="{{ route('agency.talk-to-us') }}"
+           class="group block overflow-hidden rounded-[28px] shadow-xl shadow-slate-900/10 transition hover:shadow-2xl hover:shadow-slate-900/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-agency-sky/40">
+            <img src="{{ asset('images/agency/footer/start-a-project.webp') }}"
+                 alt="{{ \App\Support\AgencyContent::get('footer.start_project_label') }}"
+                 class="w-full transition duration-500 group-hover:scale-[1.02]" loading="lazy" width="1000" height="653">
+        </a>
+    </div>
+</section>
+
+<footer class="relative isolate -mt-8 overflow-hidden rounded-t-[30px] border-t border-white/10 bg-agency-ink text-slate-300">
+    {{-- real rainbow-ring 3D loop, muted/behind the nav columns, same treatment
+         as the real live footer's own video background --}}
+    <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-25">
+        <video class="h-full w-full object-cover" autoplay loop muted playsinline preload="metadata"
+               poster="{{ asset('images/agency/footer/rainbow-ring-poster.webp') }}">
+            <source src="{{ asset('images/agency/footer/rainbow-ring.mp4') }}" type="video/mp4">
+        </video>
+    </div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-agency-ink/30 via-agency-ink/80 to-agency-ink"></div>
+    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div class="grid gap-10 md:grid-cols-5">
             <div class="md:col-span-2">
                 <img src="{{ asset('images/agency/shared/logo-landscape.webp') }}" alt="Supreme Ideas Agency" class="h-8 w-auto brightness-0 invert">
