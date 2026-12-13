@@ -54,7 +54,7 @@ class AgencyNavLinkSeeder extends Seeder
         foreach ([
             ['About Us', '/about', "See why we do what we do (and why we're better than the other guys).", 'images/agency/shared/menu-about-us.webp'],
             ['Blogs And Insights', '/resources/blog', null, 'images/agency/shared/menu-blogs.webp'],
-            ['FAQ', '/resources/faq', null, 'images/agency/shared/menu-faq.webp'],
+            ['FAQ', '/frequently-asked-question', null, 'images/agency/shared/menu-faq.webp'],
             ['Career', '/resources/career', 'Wanna join the chaotic good team? See open spots.', 'images/agency/shared/menu-careers.webp'],
         ] as $i => [$label, $href, $desc, $icon]) {
             $rows[] = ['group' => 'mega_agency', 'label' => $label, 'href' => $href, 'description' => $desc, 'icon' => $icon, 'sort_order' => $i + 1];
@@ -89,7 +89,7 @@ class AgencyNavLinkSeeder extends Seeder
             ['Contacts', '/talk-to-us'],
             ['Become A Partners', '/resources/become-a-partner'],
             ['Blog & Insights', '/resources/blog'],
-            ['FAQ', '/resources/general-faq'],
+            ['FAQ', '/frequently-asked-question'],
             ['Career', '/resources/career'],
             ['Client & Customer Story', '/resources/client-stories'],
             ['Affiliate program', '/resources/affiliate-program'],

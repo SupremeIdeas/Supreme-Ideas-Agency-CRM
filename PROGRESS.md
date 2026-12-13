@@ -9,6 +9,62 @@
 
 ## NEXT
 
+0h. **Real FAQ knowledge base built at /frequently-asked-question (owner request, 2026-12-13,
+   "please this our general FAQ in supremeideas.agency, I hope you know in this code base we
+   have the same UI/UX we can just swap context to supreme ideas own") — done.** The mega-menu/
+   footer's "FAQ House" hotlink already pointed at `url('/frequently-asked-question')`, but no
+   route existed for it — a plain 404. Fixed by scraping the real content and building a proper
+   admin-editable page, reusing this fork's own established FAQ accordion UI/UX (the same pattern
+   already used on each service-detail page) rather than NaaraSim's inherited, unrelated `/faq`
+   page (that one is master's own dedicated SaaS-app FAQ for eSIM/Numbers customers — correctly
+   left untouched; its `FaqCategory`/`FaqItem`/`FaqManager`/`FaqContent` stack is a different
+   feature for a different audience, not something to repurpose for the public marketing site).
+   - **Real content, not invented**: the live page's `/frequently-asked-question` embeds its own
+     92-question knowledge base as plain `<details>/<summary>` HTML inside an Elementor HTML
+     widget (confirmed via `curl` + direct HTML parsing, not DOM-click scraping) — 9 topics
+     (Website Design 12, Content Creation 11, Authentic Branding 12, Video Creation 12, Digital
+     Marketing 7, Business Planning 12, Social Media 12, AI Integration 8, Supreme Ideas On
+     Demand 6), each with a one-line blurb, each question/answer extracted verbatim with a
+     Python regex parser (not re-paraphrased) — same blunt "chaotic good" brand voice as the rest
+     of the site. A prior session's scrape of this same page (`live-text/frequently-asked-
+     question.txt`) had only captured the default-open "Website Design" tab's question titles
+     with no answers and no other topic — re-scraped properly this time by reading the page's
+     own embedded HTML source directly rather than relying on a DOM click-through capture.
+   - **Schema**: `AgencyFaqCategory` (slug/title/blurb/sort_order/published) +
+     `AgencyFaqItem` (question/answer/sort_order/published), deliberately separate tables from
+     the inherited `FaqCategory`/`FaqItem` (different feature, different audience — conflating
+     them would mean the public marketing site and the SaaS app's own in-product FAQ share one
+     admin screen and one content set, which is wrong). `AgencyFaqContent` is the cached read
+     path, same `Cache::rememberForever` + manual-flush-on-save convention as `FaqContent`.
+   - **Admin CRUD**: `Admin\AgencyFaqManager` (`/{adminPath}/agency-faq`, in the "More Apps" grid)
+     is a close adaptation of the proven two-panel `Admin\FaqManager` pattern (topics left,
+     questions right, swap-neighbour reordering) — answers render escaped plain text (`{{ }}`),
+     not raw HTML like the inherited FaqItem, since this content carries no admin-authored inline
+     markup by convention.
+   - **Public page** (`agency/faq.blade.php`, route name `agency.faq`) under `layouts.agency`
+     (NOT `layouts.marketing` — same "don't retrofit the eSIM-flavoured marketing layout for
+     agency content" rule this file already states): hero with a live search input, a topic
+     quick-jump pill row with per-topic counts, then one section per topic reusing the exact
+     accordion markup/Alpine pattern from `agency/services/show.blade.php`'s own FAQ block. Live
+     search is Alpine-only (`x-show` driven off a reactive `query`/`activeTopics` computed state
+     built from a flat search index passed via `Illuminate\Support\Js::from()`), deliberately
+     NOT vanilla JS + `DOMContentLoaded` — this site navigates via `wire:navigate`, and a plain
+     `<script>`+listener approach would silently stop re-binding after an in-app navigation to
+     this page; Alpine already re-initializes correctly on `livewire:navigated` the way every
+     other interactive piece on this site already relies on. Verified via Playwright (desktop +
+     mobile, light + dark): hero/pills/accordion render correctly, search live-narrows both the
+     pill row and the topic sections to only matching results, accordion open/close works, no
+     console/page errors beyond the already-documented harmless CookieYes domain-mismatch notice.
+   - **Fixed two already-broken nav links** while here: `AgencyNavLinkSeeder`'s `mega_agency` and
+     `footer_agency` FAQ rows pointed at `/resources/faq` and `/resources/general-faq` (both
+     coming-soon stubs) instead of the real page — both corrected to `/frequently-asked-question`
+     and re-seeded (the seeder's `updateOrCreate` fixes already-seeded rows too, not just fresh
+     installs).
+   - Migration/models/support class/seeder/admin CRUD/public page/routes/nav-entry/dead-link fix
+     all committed in this pass. Admin screen verified via the same credential-free `tinker`
+     method as the Services work above (admin login in this dev environment is still broken,
+     unrelated to this feature — see 0g's own note on that).
+
 0g. **"What We Do" services made admin-editable (owner request, 2026-12-13, "make the services
    admin-editable like we talked about") — done.** Replaced the hardcoded 499-line
    `App\Support\AgencyServices` catalog array (10 service-detail pages: web-design,

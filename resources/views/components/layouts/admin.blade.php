@@ -49,6 +49,7 @@
         $more[] = ['route' => 'admin.agency-content', 'label' => 'Agency Site Content', 'icon' => 'star'];
         $more[] = ['route' => 'admin.agency-navigation', 'label' => 'Agency Navigation', 'icon' => 'link'];
         $more[] = ['route' => 'admin.agency-services', 'label' => 'Agency Services', 'icon' => 'layers'];
+        $more[] = ['route' => 'admin.agency-faq', 'label' => 'Agency FAQ', 'icon' => 'help-circle'];
         $more[] = ['route' => 'admin.resource-library', 'label' => 'Resource Library', 'icon' => 'book'];
         $more[] = ['route' => 'admin.social-hunt', 'label' => 'Social Hunt', 'icon' => 'star'];
         $more[] = ['route' => 'admin.brand-directory', 'label' => 'Brand Directory', 'icon' => 'grid'];

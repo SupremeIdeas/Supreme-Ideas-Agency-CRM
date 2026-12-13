@@ -195,6 +195,12 @@ Route::get('/our-work/{slug}', \App\Http\Controllers\PortfolioShowController::cl
     ->where('slug', '[a-z0-9-]+')->name('agency.portfolio.show');
 Route::get('/on-demand', fn () => view('agency.on-demand'))->name('agency.on-demand');
 Route::get('/mid-year-growth-accelerator', fn () => view('agency.growth-accelerator'))->name('agency.growth-accelerator');
+// Real FAQ knowledge base (owner request, 2026-12-13: "please this our general FAQ in
+// supremeideas.agency") — 9 topics, 92 real Q&A (AgencyFaqCategory/AgencyFaqItem, seeded
+// by AgencyFaqSeeder). The mega-menu/footer "FAQ House" hotlink already points here.
+Route::get('/frequently-asked-question', fn () => view('agency.faq', [
+    'categories' => \App\Support\AgencyFaqContent::categories(),
+]))->name('agency.faq');
 // Real service-detail pages (owner correction, 2026-12-13: "see each page of
 // supremeideas.agency" surfaced these 10 real pages — see PROGRESS.md "0b").
 // DB-backed since (owner request, 2026-12-13: admin can add/remove a service):
@@ -875,6 +881,7 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/agency-content', \App\Livewire\Admin\AgencyContentManager::class)->name('agency-content');
             Route::get('/agency-navigation', \App\Livewire\Admin\AgencyNavManager::class)->name('agency-navigation');
             Route::get('/agency-services', \App\Livewire\Admin\AgencyServiceManager::class)->name('agency-services');
+            Route::get('/agency-faq', \App\Livewire\Admin\AgencyFaqManager::class)->name('agency-faq');
             Route::get('/resource-library', \App\Livewire\Admin\ResourceLibraryManager::class)->name('resource-library');
             Route::get('/journey-studio', \App\Livewire\JourneyEngine\Studio::class)->name('journey-studio');
             Route::get('/social-hunt', SocialHunt::class)->name('social-hunt');
