@@ -60,9 +60,42 @@
 }
 .dark .agency-btn-glass:hover { background: rgb(255 255 255 / 0.14); }
 
-/* Horizontal progress/accent bar — real site's .eco-progress-fill. */
+/* Horizontal / vertical progress-fill bar — real site's .eco-progress-fill
+   (horizontal) and .eco-progress-bar.vertical .eco-progress-fill (vertical,
+   same stops rotated 90deg). */
 .agency-progress-gradient {
     background: linear-gradient(90deg, var(--agency-sky), var(--agency-red), var(--agency-yellow));
+}
+.agency-progress-gradient-v {
+    background: linear-gradient(180deg, var(--agency-sky), var(--agency-red), var(--agency-yellow));
+}
+
+/* Hero CTA cross-fade — real site's .hero-cta-1/.hero-cta-2 + cta-swap-1/2
+   keyframes: two buttons share one slot and alternate every 4s, each only
+   clickable while visible. Respects reduced motion (HIG discipline, see
+   CLAUDE.md "Apple HIG Design Discipline"): both become static and visible,
+   no animation, stacked with a gap. */
+.agency-cta-swap-1 { animation: agency-cta-swap-1 4s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+.agency-cta-swap-2 { animation: agency-cta-swap-2 4s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes agency-cta-swap-1 {
+    0%, 45% { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    50%, 95% { opacity: 0; transform: translateY(-6px) scale(0.97); pointer-events: none; }
+    100% { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+}
+@keyframes agency-cta-swap-2 {
+    0%, 45% { opacity: 0; transform: translateY(6px) scale(0.97); pointer-events: none; }
+    50%, 95% { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    100% { opacity: 0; transform: translateY(6px) scale(0.97); pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .agency-cta-swap-1, .agency-cta-swap-2 {
+        animation: none; opacity: 1; pointer-events: auto; position: static !important;
+    }
+    .agency-cta-swap-container { display: flex; flex-direction: column; gap: 0.5rem; position: static !important; min-height: 0 !important; }
+}
+html[data-a11y-pause="true"] .agency-cta-swap-1,
+html[data-a11y-pause="true"] .agency-cta-swap-2 {
+    animation: none !important; opacity: 1 !important; pointer-events: auto !important; position: static !important;
 }
 
 /* Card-background gradient washes — real site's .bg-navysky / .bg-blackyellow

@@ -30,13 +30,25 @@ class AgencyContent
     public static function fields(): array
     {
         return [
-            // Home — hero
-            'home.hero.eyebrow' => ['label' => 'Eyebrow badge', 'group' => 'Home — Hero', 'type' => 'text', 'default' => 'Build Your Brand'],
-            'home.hero.title' => ['label' => 'Headline', 'group' => 'Home — Hero', 'type' => 'text', 'default' => 'Be Seen. Be Understood. Be Chosen.'],
-            'home.hero.subtitle' => ['label' => 'Subheadline', 'group' => 'Home — Hero', 'type' => 'text', 'default' => "Your Brand Isn't Weak — It's Not Translating."],
-            'home.hero.body' => ['label' => 'Body paragraph', 'group' => 'Home — Hero', 'type' => 'textarea', 'default' => "Most businesses don't lose customers because their product is weak. They lose them because their website, brand and marketing never add up to one clear story — so visitors leave confused instead of convinced. We fix that in under 72 hours of strategic transformation."],
+            // Home — hero (real site, owner-supplied source: the H1 is a literal
+            // two-part split — a gradient-text word and a solid-black word, not
+            // one freeform headline — so those are two separate fields below.)
+            'home.hero.title_gradient' => ['label' => 'Headline — gradient word(s)', 'group' => 'Home — Hero', 'type' => 'text', 'default' => 'Build Your'],
+            'home.hero.title_solid' => ['label' => 'Headline — solid word(s)', 'group' => 'Home — Hero', 'type' => 'text', 'default' => 'Brand'],
+            'home.hero.subtag' => ['label' => 'Sub-tag line (between gradient bars)', 'group' => 'Home — Hero', 'type' => 'text', 'default' => 'Be Seen. Be Understood. Be Chosen.'],
+            'home.hero.secondary_title_line1' => ['label' => 'Secondary title — line 1 (plain)', 'group' => 'Home — Hero', 'type' => 'text', 'default' => "Your Brand Isn't Weak —"],
+            'home.hero.secondary_title_line2' => ['label' => 'Secondary title — line 2 (gradient)', 'group' => 'Home — Hero', 'type' => 'text', 'default' => "It's Not Translating."],
+            'home.hero.body' => ['label' => 'Body paragraph', 'group' => 'Home — Hero', 'type' => 'textarea', 'default' => "Most businesses don't fail because they lack value — they fail because their value isn't communicated clearly, instantly, and convincingly online. If people have to think too hard, you've already lost them."],
             'home.hero.cta_primary_label' => ['label' => 'Primary button label', 'group' => 'Home — Hero', 'type' => 'text', 'default' => 'Growth Overview'],
             'home.hero.cta_secondary_label' => ['label' => 'Secondary button label', 'group' => 'Home — Hero', 'type' => 'text', 'default' => 'Apply Now'],
+
+            // Home — cinematic (video trigger) section
+            'home.cinematic.title' => ['label' => 'Heading', 'group' => 'Home — Cinematic', 'type' => 'textarea', 'default' => "This might look familiar…\ntwo different struggles…\nsame problem underneath.\nnow watch what changes."],
+
+            // Home — solution statement ("Websites Are Just the Surface")
+            'home.solution.title' => ['label' => 'Heading', 'group' => 'Home — Solution', 'type' => 'text', 'default' => 'Websites Are Just the Surface. We Build What Actually Grows the Business.'],
+            'home.solution.body1' => ['label' => 'Paragraph 1', 'group' => 'Home — Solution', 'type' => 'textarea', 'default' => 'At Supreme Ideas Agency, everything we design is built around one goal — turning attention into revenue.'],
+            'home.solution.body2' => ['label' => 'Paragraph 2', 'group' => 'Home — Solution', 'type' => 'textarea', 'default' => 'Your website, branding, and marketing are no longer separate tools… they become one connected system.'],
 
             // About — hero
             'about.hero.eyebrow' => ['label' => 'Eyebrow badge', 'group' => 'About — Hero', 'type' => 'text', 'default' => 'Supreme Ideas Agency — Est. 2019'],

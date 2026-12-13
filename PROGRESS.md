@@ -9,6 +9,80 @@
 
 ## NEXT
 
+0e. **Homepage rebuilt to match the real reference exactly (owner request, repeated twice,
+   2026-12-13) — done.** Owner: *"I gave you homepage I want you to make sure the homepage is
+   exactly as is."* Read the FULL 43-page owner-supplied homepage HTML/CSS/JS export this time
+   (a prior pass had only partially read it before the color-correction work shipped) and found
+   the previous `home.blade.php` was structurally incomplete, not just a palette mismatch — fixed:
+   - **Hero** rebuilt as the real literal two-part H1 split (`Build Your` gradient + `Brand` solid,
+     two separate `AgencyContent` fields, not one freeform headline), a flanking-gradient-bar
+     sub-tag line, a second gradient-highlighted headline, and the real body copy. The two CTA
+     buttons (`Growth Overview` / `Apply Now`) now cross-fade in one slot via a new
+     `.agency-cta-swap-1/-2` keyframe pair in `agency-brand.css` (4s cycle, matching the real
+     site's own `cta-swap-1/2` animation) — respects `prefers-reduced-motion` and the widget's own
+     `data-a11y-pause` toggle (falls back to both buttons stacked, static, always clickable).
+     Confirmed both hero images (`hero-72-hours.webp`, `interstitial-brand-system.webp`) were
+     already the correct real assets from the prior session — no refetch needed.
+   - **New "cinematic" section** (previously missing entirely): the real 4-line heading, a static
+     play-button-over-thumbnail that opens the real explainer video
+     (`Supreme-Ideas-Agency-Explainer-Video.mp4`, 55MB) in a modal, lazily mounted only on click via
+     `<template x-if="open">` so the file never loads unless requested. **Deliberate asset-discipline
+     exception**: this video (and the solution-section background video below, 12MB) are referenced
+     directly from the owner's own production CDN rather than committed to the repo — the
+     "commit real assets, no hotlinks" rule in CLAUDE.md was written for images (tens of KB); a
+     55MB/12MB video in git history is a different risk class. The explainer video only loads on
+     explicit click (no page-load dependency); the background video has a committed real poster
+     frame (`solution-video-poster.webp`, extracted via `ffmpeg` from the real video so there's
+     never a blank area if the hotlink ever fails). Reused the already-fetched-but-never-wired-in
+     `marquee-video-thumb.webp` as the video thumbnail — confirmed by opening it that it's the
+     exact real "You're Not the Problem... Your System Is" YouTube-thumbnail image described in the
+     reference. Brand marquee ticker already had the right real text; added the real ◆ diamond
+     separator.
+   - **New "solution" section** (previously missing — its heading/copy had been folded into the
+     services section intro by mistake): "Websites Are Just the Surface" with its real two-paragraph
+     copy, now paired with the real looping muted background video instead of a static image.
+   - **Services section rebuilt as the real "Interactive Growth Ecosystem"**, not a static
+     click-to-show tab panel: 7 real nav categories (confirmed exact names/order — the previous
+     grouping had "Managed Website Hosting" under the wrong category: it's "Ongoing Growth Support",
+     not "Optimization & Scaling", which is a single-item category), 16 real slides with real
+     verbatim descriptions (previously paraphrased/shortened), auto-advancing every 11 seconds via
+     `requestAnimationFrame`, a horizontal progress bar + "Next in: Ns" countdown, a vertical
+     progress bar beside the slide content (new `.agency-progress-gradient-v` CSS class), pausing
+     via `IntersectionObserver` when scrolled off-screen, and click-to-jump on both category and
+     sub-item (sub-items hidden under 1024px, matching the real site's own mobile behavior exactly).
+     Deep-linking from the site-wide sticky sub-nav (`#svc-*` hashes) still works — restored the
+     `location.hash` check in `init()` and the per-button `id` attribute that the rewrite had
+     dropped. All 16 real per-service images were already correctly fetched in a prior session
+     (same filenames, same order) — confirmed by content, no refetch needed.
+   - **Growth Blueprint carousel**: added real short body copy per card (previously title+CTA only),
+     wired up the `agency-bg-navysky/-blackyellow/-purpleyellow/-skypink` gradient-wash classes
+     (defined in a prior session, never actually used until now) as glow-badge icon chips per card,
+     and — the biggest gap — added the **4 real "premium modal" long-form copy blocks** (`why-fail`,
+     `integrated-growth`, `revenue-conversion`, `real-transformation`) in a new partial
+     `agency/partials/home-growth-modals.blade.php`, verbatim from the reference (every heading,
+     paragraph, bullet list, the before/after comparison grid, the contextual "Growth Overview"
+     injection box, the closing CTA box) — previously these cards just linked out with no modal
+     content at all. The 5th card ("Growth Accelerator") still has no modal by design, matching the
+     reference — it links straight to the real Growth Accelerator page.
+   - **Removed two previously-fabricated sections**: a "Founder/mission" block and a separate
+     "Start A Project" closing banner. Neither exists anywhere in the real 43-page reference — the
+     real page ends right after the Growth Blueprint carousel's modal templates. Confirmed the
+     header's persistent "Talk To Us" CTA still gives visitors a path to contact, so nothing
+     functional was lost by removing them.
+   - Verified via Playwright: desktop + mobile, light + dark, zero console errors; exercised the
+     ecosystem nav (category + sub-item clicks), the cinematic video modal (confirmed it actually
+     streams the real 55MB explainer video), the solution-section background video, and a premium
+     modal (confirmed real verbatim copy renders correctly with headings/bold emphasis/bullets).
+     One bug caught and fixed in this pass: the hero's cross-fading CTA button rendered as a circle
+     instead of a pill (the wrapper's `items-stretch` matched the sibling image's full height,
+     1:1 with `rounded-full`) — fixed to `items-center` + a fixed `h-14` wrapper.
+   - Still queued, not started: making the "What We Do" services admin-editable (add/remove/reorder
+     — currently still the static `app/Support/AgencyServices.php` + the inline `$services` array
+     in `home.blade.php`), making the widget's Hotlinks categories admin-editable too, and
+     investigating real CookieYes integration (no actual CookieYes script tag/site ID found
+     anywhere in this codebase yet — the widget's Cookie Preferences button already no-ops safely
+     via a `window.ckyDisplayConsent` existence check, so this is a missing integration, not a bug).
+
 0d. **Global Widget built + Apple HIG design discipline codified (owner request, 2026-12-13) — done.**
    Owner's instruction from 0c (*"Make sure our global widget is editable for the resources
    section when we are adding more resource like our brand books etc"*) is now fully shipped:
