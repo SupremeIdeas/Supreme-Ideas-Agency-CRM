@@ -43,6 +43,11 @@
 /* Theme Toggle Studio presets (brand-aware, compiled — never inline). */
 @import './theme-toggle.css';
 
+/* Supreme Ideas Agency public-site brand (owner correction, 2026-12-13) —
+   scoped to resources/views/agency/**, see the file for why this is separate
+   from --brand-primary/--brand-accent/--brand-navy above. */
+@import './agency-brand.css';
+
 /* Country flags — self-hosted SVG set (flag-icons, MIT), bundled at build so
    no CDN is touched. Used via `fi fi-ng` classes (Module 27.5). */
 @import 'flag-icons/css/flag-icons.min.css';

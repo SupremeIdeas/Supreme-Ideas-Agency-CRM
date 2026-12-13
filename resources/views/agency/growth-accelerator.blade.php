@@ -28,16 +28,16 @@
 @endphp
 <x-layouts.agency title="Mid-Year Growth Accelerator" description="The complete digital engine your business needs to scale. Turn your online presence into a scalable client and customer-generation system.">
 
-    <section class="bg-navy py-20 text-white">
+    <section class="bg-agency-ink py-20 text-white">
         <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
             <h1 class="text-4xl font-black leading-tight sm:text-5xl">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.title') }}</h1>
             <p class="mt-4 text-lg text-slate-300">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.body') }}</p>
             <div class="mt-8 grid grid-cols-3 gap-6">
-                <div><p class="text-3xl font-black text-accent">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat1_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat1_label') }}</p></div>
-                <div><p class="text-3xl font-black text-accent">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat2_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat2_label') }}</p></div>
-                <div><p class="text-3xl font-black text-accent">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat3_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat3_label') }}</p></div>
+                <div><p class="agency-gradient-text text-3xl font-black">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat1_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat1_label') }}</p></div>
+                <div><p class="agency-gradient-text text-3xl font-black">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat2_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat2_label') }}</p></div>
+                <div><p class="agency-gradient-text text-3xl font-black">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat3_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat3_label') }}</p></div>
             </div>
-            <a href="#apply" class="mt-8 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-navy transition hover:brightness-110">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.cta_label') }}</a>
+            <a href="#apply" class="agency-btn-glow mt-8 inline-flex rounded-full px-7 py-3.5 text-sm font-bold transition hover:-translate-y-0.5">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.cta_label') }}</a>
         </div>
     </section>
 
@@ -65,7 +65,7 @@
                 @foreach ($architecture as $a)<div class="rounded-lg border border-slate-200/70 px-4 py-3 text-sm font-semibold text-slate-700 dark:border-white/10 dark:text-slate-200">{{ $a }}</div>@endforeach
             </div>
             <p class="mt-6 text-center font-bold text-slate-800 dark:text-white">Build your synchronized growth engine.</p>
-            <div class="mt-4 text-center"><a href="#apply" class="inline-flex rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-primary-dark">Apply for Accelerator</a></div>
+            <div class="mt-4 text-center"><a href="#apply" class="agency-btn-glow inline-flex rounded-full px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5">Apply for Accelerator</a></div>
         </div>
     </section>
 
@@ -75,7 +75,7 @@
             <div class="mt-8 flex flex-wrap justify-center gap-3">
                 @foreach ($roadmap as $i => $r)<span class="rounded-full border border-slate-200/70 px-4 py-2 text-sm font-semibold text-slate-700 dark:border-white/10 dark:text-slate-200">{{ $i + 1 }}. {{ $r }}</span>@endforeach
             </div>
-            <div class="mt-6 text-center"><a href="#apply" class="inline-flex rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-primary-dark">Start Your Acceleration</a></div>
+            <div class="mt-6 text-center"><a href="#apply" class="agency-btn-glow inline-flex rounded-full px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5">Start Your Acceleration</a></div>
         </div>
     </section>
 
@@ -96,7 +96,7 @@
                 @foreach ($cases as $c)
                     <a href="{{ $c['url'] }}" target="_blank" rel="noopener" class="overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-50 transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/5">
                         <img src="{{ asset('images/agency/accelerator/'.$c['img'].'.webp') }}" alt="{{ $c['name'] }} Proof Thumbnail" class="h-32 w-full object-cover">
-                        <div class="p-4"><p class="text-xs font-bold text-primary">Case {{ $c['n'] }}</p><h3 class="font-bold text-slate-900 dark:text-white">{{ $c['name'] }}</h3>@if($c['stat'])<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ $c['stat'] }}</p>@endif</div>
+                        <div class="p-4"><p class="text-xs font-bold text-agency-sky">Case {{ $c['n'] }}</p><h3 class="font-bold text-slate-900 dark:text-white">{{ $c['name'] }}</h3>@if($c['stat'])<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ $c['stat'] }}</p>@endif</div>
                     </a>
                 @endforeach
             </div>
@@ -115,7 +115,7 @@
                     <div class="rounded-lg bg-white p-3 text-center text-xs font-bold text-slate-600 dark:bg-[#0A1420] dark:text-slate-300">{{ $v }}</div>
                 @endforeach
             </div>
-            <p class="mt-6 text-center text-xs font-bold uppercase tracking-wider text-accent-dark">Strategic Initiative — Limited Access Growth Engineering</p>
+            <p class="mt-6 text-center text-xs font-bold uppercase tracking-wider text-agency-blue">Strategic Initiative — Limited Access Growth Engineering</p>
         </div>
     </section>
 
@@ -126,7 +126,7 @@
                 @foreach ($steps as $i => $s)
                     <div class="overflow-hidden rounded-2xl border border-slate-200/70 dark:border-white/10">
                         <img src="{{ asset('images/agency/accelerator/'.$s['img'].'.webp') }}" alt="{{ $s['title'] }}" class="h-28 w-full object-cover">
-                        <div class="p-4"><p class="text-xs font-bold text-primary">Step {{ $i + 1 }}</p><p class="text-sm font-bold text-slate-900 dark:text-white">{{ $s['title'] }}</p>
+                        <div class="p-4"><p class="text-xs font-bold text-agency-sky">Step {{ $i + 1 }}</p><p class="text-sm font-bold text-slate-900 dark:text-white">{{ $s['title'] }}</p>
                         @if ($i === 1)<ul class="mt-2 space-y-1 text-xs text-slate-500 dark:text-slate-400"><li>Review the application and business model</li><li>Confirm slot availability</li><li>Check the project fits the infrastructure</li></ul>@endif
                         </div>
                     </div>
@@ -162,8 +162,8 @@
         </div>
     </section>
 
-    <section id="apply" class="scroll-mt-20 bg-navy py-20 text-center text-white">
+    <section id="apply" class="scroll-mt-20 bg-agency-ink py-20 text-center text-white">
         <h2 class="text-3xl font-black">Apply For The Growth Accelerator</h2>
-        <a href="{{ route('agency.talk-to-us') }}" class="mt-6 inline-flex rounded-full bg-accent px-8 py-4 text-sm font-bold text-navy transition hover:brightness-110">Start Your Application</a>
+        <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow mt-6 inline-flex rounded-full px-8 py-4 text-sm font-bold transition hover:-translate-y-0.5">Start Your Application</a>
     </section>
 </x-layouts.agency>

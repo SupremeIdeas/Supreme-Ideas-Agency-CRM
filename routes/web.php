@@ -195,6 +195,17 @@ Route::get('/our-work/{slug}', \App\Http\Controllers\PortfolioShowController::cl
     ->where('slug', '[a-z0-9-]+')->name('agency.portfolio.show');
 Route::get('/on-demand', fn () => view('agency.on-demand'))->name('agency.on-demand');
 Route::get('/mid-year-growth-accelerator', fn () => view('agency.growth-accelerator'))->name('agency.growth-accelerator');
+// Real service-detail pages (owner correction, 2026-12-13: "see each page of
+// supremeideas.agency" surfaced these 10 real pages — see PROGRESS.md "0b").
+// Must be registered before the /resources/{slug} catch-all below.
+foreach (['web-design', 'authentic-branding', 'digital-marketing', 'social-media-management',
+    'content-creation', 'video-creation', 'business-planning', 'ai-integration',
+    'managed-website-hosting', 'growth-overview'] as $serviceSlug) {
+    Route::get('/'.$serviceSlug, fn () => view('agency.services.show', [
+        'slug' => $serviceSlug,
+        'service' => \App\Support\AgencyServices::find($serviceSlug),
+    ]))->name('agency.service.'.$serviceSlug);
+}
 Route::get('/resources/{slug}', fn (string $slug) => view('agency.coming-soon', ['slug' => $slug]))
     ->where('slug', '[a-z0-9-]+')->name('agency.coming-soon');
 Route::get('/how-it-works', fn () => view('marketing.how-it-works', ['sections' => SiteContent::page('how-it-works')]))->name('how-it-works');

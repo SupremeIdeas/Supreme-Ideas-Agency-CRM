@@ -35,6 +35,24 @@ export default {
                 },
                 navy: 'rgb(var(--brand-navy) / <alpha-value>)',       // Midnight Navy
                 action: 'rgb(var(--brand-action) / <alpha-value>)',   // Coral Red
+                // Supreme Ideas Agency's OWN real public-site brand (owner
+                // correction, 2026-12-13, sourced directly from the live
+                // www.supremeideas.agency homepage HTML/CSS — not the
+                // NaaraSim-inherited primary/accent/navy above). Fixed hex,
+                // not CSS-var-driven: this is the agency's literal brand,
+                // used only in resources/views/agency/** — never apply it
+                // to the rest of the platform (auth, admin, the 40 theme
+                // presets, NaaraSim's own marketing pages), which stay on
+                // the whitelabelable primary/accent/navy tokens above.
+                agency: {
+                    ink: '#1d1d1f',      // near-black body/heading text
+                    inkSoft: '#6e6e73',  // secondary/muted text
+                    sky: '#0ea5e9',
+                    yellow: '#facc15',
+                    red: '#ef4444',
+                    green: '#10b981',
+                    blue: '#3b82f6',
+                },
                 success: '#16A34A',
                 warning: '#D97706',
                 danger: '#DC2626',

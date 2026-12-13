@@ -1,0 +1,80 @@
+/* Supreme Ideas Agency — real public-site brand treatment (owner correction,
+   2026-12-13: "I sent you the main code for the global widget and for the
+   homepage so that you won't do nonsense on the homepage... now you will
+   change the brand to match the colors from the home html"). Every rule here
+   is scoped to resources/views/agency/** via the classes below — it must
+   never leak into the rest of the platform (auth, admin, the 40 theme
+   presets, NaaraSim's own marketing pages), which keep the whitelabelable
+   --brand-primary/--brand-accent/--brand-navy tokens in app.css untouched.
+
+   Source of truth: the real www.supremeideas.agency homepage's own
+   stylesheet (owner-supplied HTML/CSS export), an Apple-HIG-inspired system —
+   white surfaces, near-black text, a five-colour gradient accent. */
+
+:root {
+    --agency-ink: #1d1d1f;
+    --agency-ink-soft: #6e6e73;
+    --agency-sky: #0ea5e9;
+    --agency-yellow: #facc15;
+    --agency-red: #ef4444;
+    --agency-green: #10b981;
+    --agency-blue: #3b82f6;
+}
+
+/* Signature rainbow gradient-text headline treatment (real site:
+   .text-gradient-hero). Used on the one or two words per headline that
+   should pop — never the whole headline, which stays --agency-ink. */
+.agency-gradient-text {
+    background: linear-gradient(90deg, var(--agency-red), var(--agency-yellow), var(--agency-green), var(--agency-sky), var(--agency-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Primary CTA — real site's .btn-glow (sky -> blue gradient, white text). */
+.agency-btn-glow {
+    background: linear-gradient(135deg, var(--agency-sky) 0%, var(--agency-blue) 100%);
+    color: #fff;
+    box-shadow: 0 12px 28px -10px rgb(14 165 233 / 0.55);
+}
+.agency-btn-glow:hover { box-shadow: 0 16px 34px -10px rgb(14 165 233 / 0.65); }
+
+/* Dark-surface CTA variant — real site's .btn-glow.dark. */
+.agency-btn-glow-dark {
+    background: var(--agency-ink);
+    color: #fff;
+}
+
+/* Secondary/glass CTA — real site's .btn-glass. */
+.agency-btn-glass {
+    background: rgb(255 255 255 / 0.55);
+    border: 1px solid rgb(0 0 0 / 0.12);
+    color: var(--agency-ink);
+    backdrop-filter: blur(8px);
+}
+.agency-btn-glass:hover { background: rgb(255 255 255 / 0.8); }
+.dark .agency-btn-glass {
+    background: rgb(255 255 255 / 0.08);
+    border-color: rgb(255 255 255 / 0.16);
+    color: #fff;
+}
+.dark .agency-btn-glass:hover { background: rgb(255 255 255 / 0.14); }
+
+/* Horizontal progress/accent bar — real site's .eco-progress-fill. */
+.agency-progress-gradient {
+    background: linear-gradient(90deg, var(--agency-sky), var(--agency-red), var(--agency-yellow));
+}
+
+/* Card-background gradient washes — real site's .bg-navysky / .bg-blackyellow
+   / .bg-purpleyellow / .bg-skypink, used behind feature cards & CTA bands. */
+.agency-bg-navysky   { background: linear-gradient(to top, var(--agency-sky) 0%, #1e3a8a 100%); }
+.agency-bg-blackyellow { background: linear-gradient(to top, var(--agency-yellow) 0%, #111827 100%); }
+.agency-bg-purpleyellow { background: linear-gradient(to top, var(--agency-yellow) 0%, #9333ea 100%); }
+.agency-bg-skypink { background: linear-gradient(to top, #ec4899 0%, var(--agency-sky) 100%); }
+
+/* Heading display face — the custom "AgencyCustom" webfont on the real site;
+   self-hosted "Supreme Display" is this fork's own shipped equivalent
+   (resources/css/app.css @font-face). Apply to hero/section titles only. */
+.font-agency {
+    font-family: 'Supreme Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}

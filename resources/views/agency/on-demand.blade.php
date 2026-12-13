@@ -21,7 +21,7 @@
 @endphp
 <x-layouts.agency title="On Demand" description="Your creative partner, on demand. An integrated team of designers, developers and storytellers.">
 
-    <section class="bg-navy py-20 text-white">
+    <section class="bg-agency-ink py-20 text-white">
         <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
             <div>
                 <h1 class="text-4xl font-black leading-tight sm:text-5xl">{{ \App\Support\AgencyContent::get('on_demand.hero.title') }}</h1>
@@ -69,9 +69,9 @@
                 @foreach ($plans as $p)
                     <div class="rounded-2xl border border-slate-200/70 p-6 text-center dark:border-white/10">
                         <h3 class="font-bold text-slate-900 dark:text-white">{{ $p['title'] }}</h3>
-                        <p class="mt-2 text-3xl font-black text-primary">{{ $p['price'] }}</p>
-                        <span class="mt-2 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">{{ $p['tag'] }}</span>
-                        <a href="{{ route('agency.talk-to-us') }}" class="mt-5 block rounded-full bg-primary py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark">Explore Partnership</a>
+                        <p class="mt-2 text-3xl font-black text-agency-sky">{{ $p['price'] }}</p>
+                        <span class="mt-2 inline-block rounded-full bg-agency-ink px-3 py-1 text-xs font-bold text-white dark:bg-white dark:text-agency-ink">{{ $p['tag'] }}</span>
+                        <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow mt-5 block rounded-full py-2.5 text-sm font-bold transition hover:-translate-y-0.5">Explore Partnership</a>
                     </div>
                 @endforeach
             </div>
@@ -84,7 +84,7 @@
             <div class="mt-10 grid gap-8 sm:grid-cols-3">
                 @foreach ($toolkit as $col => $items)
                     <div>
-                        <h3 class="font-bold text-primary">{{ $col }}</h3>
+                        <h3 class="font-bold text-agency-sky">{{ $col }}</h3>
                         <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
                             @foreach ($items as $i)<li>{{ $i }}</li>@endforeach
                         </ul>
@@ -94,9 +94,9 @@
         </div>
     </section>
 
-    <section class="bg-navy py-16 text-center text-white">
+    <section class="bg-agency-ink py-16 text-center text-white">
         <h2 class="text-2xl font-bold">Let's Make Your Work Beautiful.</h2>
-        <a href="{{ route('agency.talk-to-us') }}" class="mt-6 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-navy transition hover:brightness-110">Explore Partnership</a>
+        <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow mt-6 inline-flex rounded-full px-7 py-3.5 text-sm font-bold transition hover:-translate-y-0.5">Explore Partnership</a>
     </section>
 
     <section class="bg-white py-16 dark:bg-[#0A1420]">
@@ -120,11 +120,11 @@
         <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Ready to Transform Your Brand?</h2>
             <ul class="mx-auto mt-5 flex max-w-md flex-col gap-2 text-left text-sm text-slate-500 dark:text-slate-400">
-                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-primary" /> Real-time project tracking</li>
-                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-primary" /> Personalized dashboard access</li>
-                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-primary" /> Full transparency &amp; collaboration</li>
+                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-agency-sky" /> Real-time project tracking</li>
+                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-agency-sky" /> Personalized dashboard access</li>
+                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-agency-sky" /> Full transparency &amp; collaboration</li>
             </ul>
-            <a href="{{ route('agency.talk-to-us') }}" class="mt-6 inline-flex rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white transition hover:bg-primary-dark">Start A Project</a>
+            <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow mt-6 inline-flex rounded-full px-7 py-3.5 text-sm font-bold transition hover:-translate-y-0.5">Start A Project</a>
         </div>
     </section>
 </x-layouts.agency>

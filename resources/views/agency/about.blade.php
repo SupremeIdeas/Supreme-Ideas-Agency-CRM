@@ -32,19 +32,19 @@
 @endphp
 <x-layouts.agency title="About Us" description="Supreme Ideas Agency — Est. 2019. A global creative agency founded in Onitsha, focused on clarity and growth." :sub-nav="$subNav">
 
-    <section class="bg-navy py-20 text-white">
+    <section class="bg-agency-ink py-20 text-white">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <span class="inline-flex rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">{{ \App\Support\AgencyContent::get('about.hero.eyebrow') }}</span>
-            <h1 class="mt-5 max-w-2xl text-4xl font-black leading-tight sm:text-5xl">{{ \App\Support\AgencyContent::get('about.hero.title') }}</h1>
+            <span class="inline-flex rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-agency-ink">{{ \App\Support\AgencyContent::get('about.hero.eyebrow') }}</span>
+            <h1 class="font-agency mt-5 max-w-2xl text-4xl font-black leading-tight sm:text-5xl">{{ \App\Support\AgencyContent::get('about.hero.title') }}</h1>
             <p class="mt-4 max-w-xl text-slate-300">{{ \App\Support\AgencyContent::get('about.hero.body') }}</p>
             <div class="mt-8 grid max-w-xl grid-cols-4 gap-4 text-center">
-                <div><p class="text-2xl font-black text-accent">{{ \App\Support\AgencyContent::get('about.hero.stat1_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat1_label') }}</p></div>
-                <div><p class="text-2xl font-black text-accent">{{ \App\Support\AgencyContent::get('about.hero.stat2_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat2_label') }}</p></div>
-                <div><p class="text-2xl font-black text-accent">{{ \App\Support\AgencyContent::get('about.hero.stat3_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat3_label') }}</p></div>
-                <div><p class="text-2xl font-black text-accent">{{ \App\Support\AgencyContent::get('about.hero.stat4_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat4_label') }}</p></div>
+                <div><p class="agency-gradient-text text-2xl font-black">{{ \App\Support\AgencyContent::get('about.hero.stat1_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat1_label') }}</p></div>
+                <div><p class="agency-gradient-text text-2xl font-black">{{ \App\Support\AgencyContent::get('about.hero.stat2_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat2_label') }}</p></div>
+                <div><p class="agency-gradient-text text-2xl font-black">{{ \App\Support\AgencyContent::get('about.hero.stat3_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat3_label') }}</p></div>
+                <div><p class="agency-gradient-text text-2xl font-black">{{ \App\Support\AgencyContent::get('about.hero.stat4_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat4_label') }}</p></div>
             </div>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ route('agency.talk-to-us') }}" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-navy transition hover:brightness-110">{{ \App\Support\AgencyContent::get('about.hero.cta_primary_label') }}</a>
+                <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow rounded-full px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5">{{ \App\Support\AgencyContent::get('about.hero.cta_primary_label') }}</a>
                 <a href="{{ route('agency.our-work') }}" class="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-white/40">{{ \App\Support\AgencyContent::get('about.hero.cta_secondary_label') }}</a>
             </div>
         </div>
@@ -71,7 +71,7 @@
             <div>
                 <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Built from a belief that clarity wins.</h2>
                 <p class="mt-4 text-slate-500 dark:text-slate-400">Supreme Ideas started as a one-person operation in Onitsha. The belief hasn't changed since: a business that communicates clearly outperforms one with a bigger budget and a confusing story.</p>
-                <span class="mt-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold text-primary">● Actively working — Onitsha · London · Global</span>
+                <span class="mt-4 inline-flex items-center gap-2 rounded-full bg-agency-ink px-4 py-1.5 text-xs font-bold text-white dark:bg-white dark:text-agency-ink">● Actively working — Onitsha · London · Global</span>
             </div>
             <img src="{{ asset('images/agency/about/hero-team-1.webp') }}" alt="Supreme Ideas Agency team" class="rounded-2xl">
         </div>
@@ -110,7 +110,7 @@
             <h2 class="text-center text-2xl font-bold text-slate-900 dark:text-white">We don't pick favourites.</h2>
             <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
                 @foreach ($industries as $i => $name)
-                    <div class="rounded-xl border border-slate-200/70 p-4 text-sm font-semibold text-slate-700 dark:border-white/10 dark:text-slate-300"><span class="text-primary">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span> {{ $name }}</div>
+                    <div class="rounded-xl border border-slate-200/70 p-4 text-sm font-semibold text-slate-700 dark:border-white/10 dark:text-slate-300"><span class="text-agency-sky">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span> {{ $name }}</div>
                 @endforeach
             </div>
         </div>
@@ -120,13 +120,13 @@
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Six phases. Zero exceptions.</h2>
-                <a href="{{ route('agency.coming-soon', 'guides') }}" class="text-sm font-bold text-primary">See full details →</a>
+                <a href="{{ route('agency.coming-soon', 'guides') }}" class="text-sm font-bold text-agency-sky">See full details →</a>
             </div>
             <div class="mt-10 grid gap-5 sm:grid-cols-3 lg:grid-cols-6">
                 @foreach ($process as $i => $p)
                     <div class="overflow-hidden rounded-2xl border border-slate-200/70 bg-white dark:border-white/10 dark:bg-[#0A1420]">
                         <img src="{{ asset('images/agency/about/'.$p['img'].'.webp') }}" alt="{{ $p['title'] }}" class="h-24 w-full object-cover">
-                        <div class="p-3"><p class="text-xs font-bold text-primary">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</p><p class="text-sm font-bold text-slate-900 dark:text-white">{{ $p['title'] }}</p></div>
+                        <div class="p-3"><p class="text-xs font-bold text-agency-sky">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</p><p class="text-sm font-bold text-slate-900 dark:text-white">{{ $p['title'] }}</p></div>
                     </div>
                 @endforeach
             </div>
@@ -138,8 +138,8 @@
             <img src="{{ asset('images/agency/about/ceo-frank-charles.webp') }}" alt="Frank Charles Ebubedike — CEO of Supreme Ideas Agency" class="rounded-2xl">
             <div>
                 <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Frank Charles Ebubedike</h2>
-                <p class="text-sm font-semibold text-primary">Founder &amp; Chief Executive Officer</p>
-                <blockquote class="mt-4 border-l-4 border-primary pl-4 italic text-slate-600 dark:text-slate-300">"The most powerful force in business is not a clever tactic — it is a genuine connection."</blockquote>
+                <p class="text-sm font-semibold text-agency-sky">Founder &amp; Chief Executive Officer</p>
+                <blockquote class="mt-4 border-l-4 border-agency-sky pl-4 italic text-slate-600 dark:text-slate-300">"The most powerful force in business is not a clever tactic — it is a genuine connection."</blockquote>
                 <p class="mt-4 text-sm font-bold text-slate-400">7+ Years Building Brands</p>
             </div>
         </div>
@@ -164,18 +164,18 @@
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">We're not just local. We're everywhere.</h2>
             <img src="{{ asset('images/agency/about/global-footprint-map.webp') }}" alt="Global presence map" class="mx-auto mt-6 max-w-2xl">
             <div class="mt-4 flex flex-wrap justify-center gap-2 text-sm">
-                @foreach ($countries as $c)<span class="rounded-full bg-primary/10 px-3 py-1 font-semibold text-primary">{{ $c }}</span>@endforeach
+                @foreach ($countries as $c)<span class="rounded-full bg-agency-ink px-3 py-1 font-semibold text-white dark:bg-white dark:text-agency-ink">{{ $c }}</span>@endforeach
             </div>
-            <a href="{{ route('agency.talk-to-us') }}" class="mt-6 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition hover:bg-primary-dark">Work with us</a>
+            <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow mt-6 inline-flex rounded-full px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5">Work with us</a>
         </div>
     </section>
 
-    <section class="bg-navy py-16 text-center text-white">
+    <section class="bg-agency-ink py-16 text-center text-white">
         <div class="mx-auto max-w-2xl px-4 sm:px-6">
             <h2 class="text-3xl font-bold">Ready to begin.</h2>
             <p class="mt-3 text-slate-300">Your brand deserves better than average.</p>
             <div class="mt-6 flex flex-wrap justify-center gap-3">
-                <a href="{{ route('agency.growth-accelerator') }}" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-navy transition hover:brightness-110">Apply for the Accelerator</a>
+                <a href="{{ route('agency.growth-accelerator') }}" class="agency-btn-glow rounded-full px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5">Apply for the Accelerator</a>
                 <a href="{{ route('agency.talk-to-us') }}" class="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-white/40">Just talk to us</a>
             </div>
         </div>

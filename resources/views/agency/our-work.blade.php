@@ -3,16 +3,16 @@
 @endphp
 <x-layouts.agency title="Our Work" description="Strategy, creativity and execution across web design, branding, marketing and video.">
 
-    <section class="relative overflow-hidden bg-navy py-24 text-white">
-        <div class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
+    <section class="relative overflow-hidden bg-agency-ink py-24 text-white">
+        <div class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-agency-sky/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-agency-yellow/10 blur-3xl"></div>
         <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-            <span class="inline-flex rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">Our Work</span>
+            <span class="inline-flex rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-agency-ink">Our Work</span>
             <h1 class="mt-5 text-4xl font-black leading-tight sm:text-6xl">Our Work Speaks for Itself</h1>
             <p class="mt-4 text-slate-300">Strategy, creativity and execution across web design, branding, marketing and video — real projects, built end to end.</p>
             <div class="mt-8 flex flex-wrap justify-center gap-3">
                 <a href="{{ route('about') }}" class="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-white/40">About Us</a>
-                <a href="{{ route('agency.talk-to-us') }}" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-navy transition hover:brightness-110">Talk To Us</a>
+                <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow rounded-full px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5">Talk To Us</a>
             </div>
         </div>
     </section>
@@ -21,11 +21,11 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="flex flex-wrap items-center justify-center gap-2.5">
                 <button type="button" @click="filter = 'all'"
-                        :class="filter === 'all' ? 'bg-primary text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'"
+                        :class="filter === 'all' ? 'bg-agency-sky text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'"
                         class="rounded-full px-4 py-2 text-sm font-bold transition">All Work</button>
                 @foreach ($allTags as $tag)
                     <button type="button" @click="filter = '{{ $tag }}'"
-                            :class="filter === '{{ $tag }}' ? 'bg-primary text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'"
+                            :class="filter === '{{ $tag }}' ? 'bg-agency-sky text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'"
                             class="rounded-full px-4 py-2 text-sm font-bold transition">{{ $tag }}</button>
                 @endforeach
             </div>
@@ -87,7 +87,7 @@
             </div>
 
             <div class="mt-10 flex justify-center">
-                <a href="{{ route('agency.talk-to-us') }}" class="inline-flex rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white transition hover:bg-primary-dark">Let's Start Yours</a>
+                <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow inline-flex rounded-full px-7 py-3.5 text-sm font-bold transition hover:-translate-y-0.5">Let's Start Yours</a>
             </div>
 
             <div class="mt-16 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center dark:border-white/15 dark:bg-white/5">
@@ -101,12 +101,12 @@
         <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Ready to Transform Your Brand?</h2>
             <ul class="mx-auto mt-5 flex max-w-md flex-col gap-2 text-left text-sm text-slate-500 dark:text-slate-400">
-                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-primary" /> Real-time project tracking</li>
-                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-primary" /> Personalized dashboard access</li>
-                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-primary" /> Full transparency &amp; collaboration</li>
+                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-agency-sky" /> Real-time project tracking</li>
+                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-agency-sky" /> Personalized dashboard access</li>
+                <li class="flex items-center gap-2"><x-icon name="check-circle" class="h-4 w-4 text-agency-sky" /> Full transparency &amp; collaboration</li>
             </ul>
             <p class="mt-4 font-semibold text-slate-700 dark:text-slate-200">Let's build something extraordinary — together.</p>
-            <a href="{{ route('agency.talk-to-us') }}" class="mt-6 inline-flex rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white transition hover:bg-primary-dark">Start A Project</a>
+            <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow mt-6 inline-flex rounded-full px-7 py-3.5 text-sm font-bold transition hover:-translate-y-0.5">Start A Project</a>
         </div>
     </section>
 </x-layouts.agency>

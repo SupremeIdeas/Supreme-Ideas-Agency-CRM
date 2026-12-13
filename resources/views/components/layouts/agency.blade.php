@@ -21,7 +21,7 @@
                 <div class="hidden items-center gap-1 lg:flex">
                     @foreach (['What We Do' => 'wwd', 'Case Studies' => 'cs', 'Resources' => 'res', 'Agency' => 'ag'] as $label => $key)
                         <div class="relative" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false">
-                            <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-primary dark:text-slate-200 dark:hover:bg-white/5">
+                            <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-agency-sky dark:text-slate-200 dark:hover:bg-white/5">
                                 {{ $label }}
                                 <x-icon name="chevron-right" class="h-3.5 w-3.5 rotate-90 transition hover:rotate-[270deg]" />
                             </button>
@@ -35,7 +35,7 @@
 
                 <div class="flex items-center gap-2">
                     <x-theme-toggle />
-                    <a href="{{ route('agency.talk-to-us') }}" wire:navigate class="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark sm:inline-flex">Talk To Us</a>
+                    <a href="{{ route('agency.talk-to-us') }}" wire:navigate class="agency-btn-glow hidden rounded-full px-5 py-2.5 text-sm font-bold transition hover:-translate-y-0.5 sm:inline-flex">Talk To Us</a>
                     <button type="button" @click="open = !open" :aria-expanded="open" aria-label="Open menu"
                             class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 lg:hidden dark:border-white/10 dark:text-slate-200">
                         <span class="relative block h-3.5 w-5" aria-hidden="true">
@@ -68,7 +68,7 @@
                 <nav class="mx-auto flex max-w-7xl items-center gap-2 whitespace-nowrap px-4 py-2.5 text-xs font-bold uppercase tracking-wider sm:px-6">
                     @foreach ($subNav as $i => $item)
                         @if ($i > 0)<span class="text-slate-300 dark:text-slate-600">&middot;</span>@endif
-                        <a href="{{ $item['href'] }}" class="shrink-0 text-slate-500 transition hover:text-primary dark:text-slate-400 dark:hover:text-accent">{{ $item['label'] }}</a>
+                        <a href="{{ $item['href'] }}" class="shrink-0 text-slate-500 transition hover:text-agency-sky dark:text-slate-400 dark:hover:text-agency-sky">{{ $item['label'] }}</a>
                     @endforeach
                 </nav>
             </div>

@@ -22,7 +22,7 @@
                     <span class="block px-2 py-2 font-medium text-slate-400">{{ $item['label'] }}</span>
                 @endif
             @endforeach
-            <a href="{{ $work }}" class="block rounded-lg px-2 py-2 font-bold text-primary">More Case Studies →</a>
+            <a href="{{ $work }}" class="block rounded-lg px-2 py-2 font-bold text-agency-sky">More Case Studies →</a>
         </div>
     </div>
 @else
@@ -30,11 +30,11 @@
     <div class="grid grid-cols-2 gap-1">
         @foreach ($items as $item)
             @if ($item['href'])
-                <a href="{{ $item['href'] }}" class="rounded-lg px-2 py-2 text-sm font-semibold text-slate-700 transition hover:bg-primary/5 hover:text-primary dark:text-slate-200 dark:hover:bg-white/5">{{ $item['label'] }}</a>
+                <a href="{{ $item['href'] }}" class="rounded-lg px-2 py-2 text-sm font-semibold text-slate-700 transition hover:bg-agency-sky/5 hover:text-agency-sky dark:text-slate-200 dark:hover:bg-white/5">{{ $item['label'] }}</a>
             @else
                 <span class="rounded-lg px-2 py-2 text-sm font-semibold text-slate-400">{{ $item['label'] }}</span>
             @endif
         @endforeach
     </div>
-    <a href="{{ $work }}" class="mt-3 inline-flex items-center gap-1 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white transition hover:bg-primary-dark">More Case Studies <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a>
+    <a href="{{ $work }}" class="mt-3 inline-flex items-center gap-1 rounded-full bg-agency-sky px-4 py-2 text-xs font-bold text-white transition hover:bg-agency-blue">More Case Studies <x-icon name="arrow-right" class="h-3.5 w-3.5" /></a>
 @endif

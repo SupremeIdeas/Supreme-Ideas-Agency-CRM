@@ -90,7 +90,10 @@ class BrandSettings
         'gift_dark' => '/brand/naara-gift-dark.png',
         'agency_light' => '/brand/supreme-ideas-light.png',
         'agency_dark' => '/brand/supreme-ideas-dark.png',
-        'favicon' => '/brand/naarasim-favicon.png',
+        // This fork is Supreme Ideas Agency's own CRM, so the site-wide favicon
+        // is the real Supreme Ideas icon (imported from supremeideas.agency,
+        // 2026-12-13 owner correction) — not the NaaraSim sim-card mark.
+        'favicon' => '/brand/supreme-ideas-favicon.png',
     ];
 
     /** @return array<string, string> */

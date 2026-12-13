@@ -15,10 +15,10 @@
     <p class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Legal</p>
     <div class="grid grid-cols-1 gap-0.5">
         @foreach ($legal as $item)
-            <a href="{{ $item->href }}" class="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-primary/5 hover:text-primary dark:text-slate-300 dark:hover:bg-white/5">{{ $item->label }}</a>
+            <a href="{{ $item->href }}" class="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-agency-sky/5 hover:text-agency-sky dark:text-slate-300 dark:hover:bg-white/5">{{ $item->label }}</a>
         @endforeach
     </div>
-    <a href="{{ route('agency.growth-accelerator') }}" class="mt-3 flex items-center gap-3 rounded-xl border border-accent/20 bg-accent/5 px-3 py-3 transition hover:bg-accent/10 dark:border-white/10 dark:bg-white/5">
+    <a href="{{ route('agency.growth-accelerator') }}" class="mt-3 flex items-center gap-3 rounded-xl border border-agency-yellow/30 bg-agency-yellow/10 px-3 py-3 transition hover:bg-agency-yellow/15 dark:border-white/10 dark:bg-white/5">
         <img src="{{ asset('images/agency/shared/menu-promo-accelerator.webp') }}" alt="" class="h-12 w-16 shrink-0 rounded-lg object-cover">
         <span class="min-w-0">
             <span class="block text-sm font-bold text-slate-900 dark:text-slate-100">Apply For The Growth Accelerator</span>

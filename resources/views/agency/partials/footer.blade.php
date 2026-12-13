@@ -5,7 +5,7 @@
     $resources = \App\Models\AgencyNavLink::group('legal')->published()->ordered()->get();
     $socials = \App\Models\AgencyNavLink::group('social')->published()->ordered()->get();
 @endphp
-<footer class="border-t border-white/10 bg-navy text-slate-300">
+<footer class="border-t border-white/10 bg-agency-ink text-slate-300">
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div class="grid gap-10 md:grid-cols-5">
             <div class="md:col-span-2">
@@ -19,27 +19,27 @@
                 <div class="mt-5 flex gap-2">
                     @foreach ($socials as $s)
                         <a href="{{ $s->href }}" target="_blank" rel="noopener" aria-label="{{ $s->label }}"
-                           class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-primary hover:text-primary"><x-icon name="{{ $s->icon }}" class="h-4 w-4" /></a>
+                           class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:border-agency-sky hover:text-agency-sky"><x-icon name="{{ $s->icon }}" class="h-4 w-4" /></a>
                     @endforeach
                 </div>
             </div>
             <div>
                 <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">Agency</p>
                 <ul class="space-y-2 text-sm">
-                    @foreach ($agencyCol as $l)<li><a href="{{ $l->href }}" class="text-slate-400 transition hover:text-primary">{{ $l->label }}</a></li>@endforeach
+                    @foreach ($agencyCol as $l)<li><a href="{{ $l->href }}" class="text-slate-400 transition hover:text-agency-sky">{{ $l->label }}</a></li>@endforeach
                 </ul>
             </div>
             <div>
                 <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">What We Do</p>
                 <ul class="space-y-2 text-sm">
-                    @foreach ($whatWeDo as $l)<li><a href="{{ $l->href }}" class="text-slate-400 transition hover:text-primary">{{ $l->label }}</a></li>@endforeach
-                    <li><a href="{{ $whatWeDoOnDemand['href'] }}" class="text-slate-400 transition hover:text-primary">{{ $whatWeDoOnDemand['label'] }}</a></li>
+                    @foreach ($whatWeDo as $l)<li><a href="{{ $l->href }}" class="text-slate-400 transition hover:text-agency-sky">{{ $l->label }}</a></li>@endforeach
+                    <li><a href="{{ $whatWeDoOnDemand['href'] }}" class="text-slate-400 transition hover:text-agency-sky">{{ $whatWeDoOnDemand['label'] }}</a></li>
                 </ul>
             </div>
             <div>
                 <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">Resources</p>
                 <ul class="space-y-2 text-sm">
-                    @foreach ($resources as $l)<li><a href="{{ $l->href }}" class="text-slate-400 transition hover:text-primary">{{ $l->label }}</a></li>@endforeach
+                    @foreach ($resources as $l)<li><a href="{{ $l->href }}" class="text-slate-400 transition hover:text-agency-sky">{{ $l->label }}</a></li>@endforeach
                 </ul>
             </div>
         </div>
