@@ -17,6 +17,16 @@
         ['id' => 'svc-growth-retainer', 'img' => 'svc-growth-retainer', 'title' => 'Growth Retainer & Optimization', 'desc' => 'Ongoing optimization once the core infrastructure is live.'],
         ['id' => 'svc-managed-hosting', 'img' => 'svc-managed-hosting', 'title' => 'Managed Website Hosting', 'desc' => 'Reliable, managed hosting, partnered with Hostinger.'],
     ];
+    $serviceGroups = [
+        'Brand Strategy' => ['svc-brand-identity'],
+        'Digital Presence' => ['svc-website-design', 'svc-funnels'],
+        'Marketing & Growth' => ['svc-full-funnel-marketing', 'svc-paid-advertising', 'svc-social-media'],
+        'Content & Creative' => ['svc-content-creation', 'svc-sales-video', 'svc-brand-design-systems'],
+        'Systems & Automation' => ['svc-ai-agent-dev', 'svc-workflow-automation', 'svc-analytics-tracking'],
+        'Optimization & Scaling' => ['svc-conversion-optimization', 'svc-managed-hosting'],
+        'Ongoing Growth Support' => ['svc-on-demand', 'svc-growth-retainer'],
+    ];
+    $servicesById = collect($services)->keyBy('id');
     $blueprint = [
         ['img' => 'blueprint-why-fail', 'title' => 'Why Businesses Fail Online', 'cta' => 'Explore Insights', 'href' => route('agency.coming-soon', 'guides')],
         ['img' => 'blueprint-how-it-works', 'title' => 'How Integrated Growth Works', 'cta' => 'View Framework', 'href' => route('agency.on-demand')],
@@ -64,26 +74,66 @@
     </section>
     <style>@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }</style>
 
-    {{-- Services intro + grid --}}
-    <section id="services" class="scroll-mt-20 bg-white py-20 dark:bg-[#0A1420]">
+    {{-- Services intro + sidebar/detail showcase --}}
+    <section id="services" class="scroll-mt-20 bg-white py-20 dark:bg-[#0A1420]"
+              x-data="{
+                  ids: {{ \Illuminate\Support\Js::from(array_column($services, 'id')) }},
+                  active: '{{ $services[0]['id'] }}',
+                  init() {
+                      const h = location.hash.replace('#', '');
+                      if (h && this.ids.includes(h)) this.active = h;
+                  }
+              }">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="mx-auto max-w-2xl text-center">
                 <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Websites Are Just the Surface. We Build What Actually Grows the Business.</h2>
                 <p class="mt-4 text-slate-500 dark:text-slate-400">Everything we design is built around one goal — turning attention into revenue. Website, branding and marketing aren't separate projects here; they're one connected system.</p>
             </div>
-            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($services as $s)
-                    <div id="{{ $s['id'] }}" class="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/5">
-                        <img src="{{ asset('images/agency/home/'.$s['img'].'.webp') }}" alt="{{ $s['title'] }}" class="h-36 w-full object-cover">
-                        <div class="p-4">
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">{{ $s['title'] }}</h3>
-                            <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{{ $s['desc'] }}</p>
+
+            <div class="mt-14 overflow-hidden rounded-3xl bg-navy text-white lg:grid lg:grid-cols-[300px_1fr]">
+                {{-- sidebar (desktop) --}}
+                <div class="hidden border-r border-white/10 p-6 lg:block">
+                    @foreach ($serviceGroups as $group => $ids)
+                        <p class="mb-2 {{ $loop->first ? '' : 'mt-6' }} text-[11px] font-bold uppercase tracking-wider text-slate-400">{{ $group }}</p>
+                        <div class="flex flex-col">
+                            @foreach ($ids as $id)
+                                @php($s = $servicesById[$id])
+                                <button type="button" id="{{ $s['id'] }}" @click="active = '{{ $s['id'] }}'"
+                                        :class="active === '{{ $s['id'] }}' ? 'border-accent text-white' : 'border-transparent text-slate-400 hover:text-slate-200'"
+                                        class="scroll-mt-24 border-l-2 py-2 pl-4 text-left text-sm font-semibold transition">{{ $s['title'] }}</button>
+                            @endforeach
                         </div>
-                    </div>
-                @endforeach
-            </div>
-            <div class="mt-10 text-center">
-                <a href="{{ route('agency.coming-soon', 'guides') }}" class="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white transition hover:bg-primary-dark">Explore Our Growth Overview <x-icon name="arrow-right" class="h-4 w-4" /></a>
+                    @endforeach
+                </div>
+
+                {{-- tab strip (mobile) --}}
+                <div class="flex gap-2 overflow-x-auto border-b border-white/10 p-4 lg:hidden">
+                    @foreach ($services as $s)
+                        <button type="button" @click="active = '{{ $s['id'] }}'"
+                                :class="active === '{{ $s['id'] }}' ? 'bg-accent text-navy' : 'bg-white/10 text-slate-300'"
+                                class="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition">{{ $s['title'] }}</button>
+                    @endforeach
+                </div>
+
+                {{-- detail panel — fixed min-height + absolute-stacked panels so the
+                     container's height never depends on Alpine having mounted yet
+                     (keeps a mega-menu #svc-* anchor landing stable, not shifting
+                     once JS reveals the matching panel) --}}
+                <div class="relative min-h-[460px] sm:min-h-[420px]">
+                    @foreach ($services as $s)
+                        <div x-show="active === '{{ $s['id'] }}'" x-cloak x-transition.opacity.duration.300ms
+                             class="absolute inset-0 grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-2">
+                            <div>
+                                <h3 class="text-2xl font-black sm:text-3xl">{{ $s['title'] }}</h3>
+                                <p class="mt-4 max-w-md text-slate-300">{{ $s['desc'] }}</p>
+                                <a href="{{ route('agency.coming-soon', 'guides') }}" class="mt-6 inline-flex rounded-full bg-accent px-6 py-3 text-xs font-bold uppercase tracking-wide text-navy transition hover:brightness-110">Explore Our Growth Overview</a>
+                            </div>
+                            <div class="overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10">
+                                <img src="{{ asset('images/agency/home/'.$s['img'].'.webp') }}" alt="{{ $s['title'] }}" class="h-64 w-full object-cover sm:h-80" loading="lazy">
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>
