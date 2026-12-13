@@ -9,7 +9,34 @@
 
 ## NEXT
 
-1. **Start Phase 6 (Cohurt — Funding, Approval & License Issuance Loop)** —
+0. **Agency public site rebuild (owner request, 2026-12-13) — Batch 1 done, more pages to go.**
+   Owner asked to pull the whole www.supremeideas.agency site (pages, mega menu, images, copy)
+   into this app as its public front end, in parallel with the Phase 6+ blueprint work below.
+   Built so far: a dedicated `layouts.agency` shell (NOT the eSIM-flavoured `layouts.marketing`
+   — that one's mega menu, Wizard widget and SiteContent CMS fields are all NaaraSim-specific
+   and don't fit a creative agency's site), the real 4-column mega menu + footer, and six real
+   pages with real scraped images (87 images, `public/images/agency/`): Home, About, Talk To Us
+   (`/`, `/about`, `/contact` — same route NAMES, new views), Our Work (`/our-work`), On Demand
+   (`/on-demand`), Growth Accelerator (`/mid-year-growth-accelerator`). A generic
+   `/resources/{slug}` "coming soon" route covers every mega-menu/footer link to a page not yet
+   built (8 legal policies, FAQ, Career, Blog, Affiliate, Become A Partner, Client Stories, the
+   "More" policy list) — no dead `#` links, no bare 404s, per this project's own no-dead-link
+   discipline. **Still to build**: the 8 individual service detail pages (currently anchor into
+   Home's `#services` grid instead), the 7 individual case-study detail pages (currently anchor
+   into Our Work's cards), and the 8 legal policy pages' real text (never fabricate legal
+   copy — get the real text from the owner or the live site's source before writing these for
+   real, don't invent Terms/Privacy/DMCA language). The contact form on `/contact` is
+   presentational only (disabled inputs, "coming soon" note) — no backend wired yet; build one
+   (a simple controller + mailable, or reuse an existing contact-form pattern if one exists in
+   this codebase) when the owner wants the form live. Image source: images were pulled directly
+   from `www.supremeideas.agency/wp-content/uploads/...`, resized to max 1280px wide and
+   re-encoded to WebP q80 (CLAUDE.md's "no live hotlinks, commit the asset" rule — same
+   convention as `public/images/themes/`), organized under `public/images/agency/{shared,home,
+   about,on-demand,accelerator,work}/`. The real site's body copy mostly came back paraphrased
+   (not verbatim) from the page-fetch tool, so page copy here is close-but-not-word-for-word to
+   the live site — fine for a "rebuild our own company's own site" task, just don't treat any
+   paragraph here as a verbatim legal quote of the original.
+1. **Continue Phase 6 (Cohurt — Funding, Approval & License Issuance Loop)** —
    `docs/blueprint/SupremeIdeasCRM_Phase6_CohurtFundingLicensing.md`. Builds the funding math,
    admin approval, and license-key issuance directly on `cohurt_groups`/`cohurt_group_members`
    (Phase 5). Phase 5 deliberately left the chat header's funding progress hidden rather than

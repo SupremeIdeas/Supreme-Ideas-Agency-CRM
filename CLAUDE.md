@@ -147,6 +147,41 @@ Same caution applies to any future reuse of a component whose docblock names wha
 - **`cohurt_groups.is_open` groups have no funding progress shown yet on purpose** — Phase 6
   supplies the real numbers. Don't add a progress bar before then.
 
+## PUBLIC SITE IS NOW THE REAL SUPREME IDEAS AGENCY SITE (owner request, 2026-12-13, in progress)
+
+`/`, `/about` and `/contact` serve `resources/views/agency/*` (a new `layouts.agency` shell),
+not NaaraSim's `marketing.home`/`marketing.about`/`marketing.contact` (SiteContent CMS,
+eSIM-flavoured mega menu, Wizard widget). Route **names** (`home`/`about`/`contact`) are
+unchanged on purpose — only the views moved — so nothing elsewhere that calls `route('home')`
+etc. broke.
+
+- **Don't retrofit `layouts.marketing` for agency content.** It's deeply eSIM/Numbers-specific
+  (Wizard widget, Naara-chat/brain/white-label mega-menu entries, convai support widget,
+  SiteContent's `PAGES` constant, the 40-theme `ThemePreset` section-swap system). None of that
+  applies to a creative agency's own site. `layouts.agency` only reuses the generic outer shell
+  (`x-layouts.app` — doctype, fonts, dark mode, PWA/favicon) and writes its own header/mega-menu/
+  footer from scratch.
+- **Real scraped content, not CMS-editable.** Unlike the rest of the marketing site, agency
+  pages are plain static Blade (hard-coded copy + `public/images/agency/*` assets) — not wired
+  into `SiteContent`/the admin Pages editor/Section Builder. If this ever needs admin editing,
+  that's a deliberate follow-up decision, not an oversight.
+- **`/resources/{slug}` is the catch-all "coming soon" route** for every mega-menu/footer link
+  to a page not yet built (legal policies, FAQ, Career, Blog, Affiliate, Become A Partner,
+  Client Stories, the "More" policy list). Add a real page and drop its slug from that route
+  when it's built — don't leave both a real route and the coming-soon fallback registered for
+  the same slug.
+- **Never fabricate legal policy text.** The 8 legal/policy pages (Terms, Privacy, Cookie,
+  Refund, Disclaimer, Security, IP/DMCA, Acceptable Use) are coming-soon stubs on purpose — get
+  the owner's real policy text (or the live site's actual source, not an invented rewrite)
+  before writing these for real.
+- **Service and case-study detail pages don't exist yet** — their mega-menu/footer links anchor
+  into Home's `#services` grid or Our Work's case cards instead of 404ing. Build the real detail
+  pages later; update those links to point at them once they exist.
+- **Images are committed, resized/re-encoded WebP** under `public/images/agency/{shared,home,
+  about,on-demand,accelerator,work}/` — same "no live hotlinks" rule as `public/images/themes/`.
+  Pulled from `www.supremeideas.agency/wp-content/uploads/`; if more pages get built, keep the
+  same pipeline (curl → Pillow resize to ≤1280px wide → WebP q80 → commit).
+
 ## Tech stack (inherited from NaaraSim — do not substitute)
 
 - **Laravel 12** (PHP 8.2+), TALL stack: **Livewire 3** + **Alpine.js 3** + **Tailwind 3.4** (`darkMode: 'class'`)

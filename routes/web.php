@@ -180,8 +180,18 @@ use Illuminate\Support\Facades\Route;
 // Language switcher (header chip + marketing nav): guests and members.
 Route::post('/locale', LocaleController::class)->middleware('throttle:30,1')->name('locale.switch');
 
-Route::get('/', fn () => view('marketing.home', ['sections' => SiteContent::page('home')]))->name('home');
-Route::get('/about', fn () => view('marketing.about', ['sections' => SiteContent::page('about')]))->name('about');
+// Supreme Ideas Agency site rebuild (owner request, 2026-12-13): '/', '/about'
+// and '/contact' now serve the agency's own rebuilt site (resources/views/agency/*)
+// instead of NaaraSim's eSIM-flavoured SiteContent CMS pages. The route NAMES
+// stay the same ('home'/'about'/'contact') since other code (redirects, nav)
+// already depends on them; only the views and content change.
+Route::get('/', fn () => view('agency.home'))->name('home');
+Route::get('/about', fn () => view('agency.about'))->name('about');
+Route::get('/our-work', fn () => view('agency.our-work'))->name('agency.our-work');
+Route::get('/on-demand', fn () => view('agency.on-demand'))->name('agency.on-demand');
+Route::get('/mid-year-growth-accelerator', fn () => view('agency.growth-accelerator'))->name('agency.growth-accelerator');
+Route::get('/resources/{slug}', fn (string $slug) => view('agency.coming-soon', ['slug' => $slug]))
+    ->where('slug', '[a-z0-9-]+')->name('agency.coming-soon');
 Route::get('/how-it-works', fn () => view('marketing.how-it-works', ['sections' => SiteContent::page('how-it-works')]))->name('how-it-works');
 Route::get('/products', fn () => view('marketing.products', ['extra' => SiteContent::page('products')]))->name('products');
 // Icon packs: one canonical SVG set recoloured per pack (see App\Support\IconPacks\IconPacks).
@@ -215,7 +225,8 @@ if (class_exists(\App\Http\Controllers\WlFunnelStartController::class)) {
     Route::get('/white-label/start', [\App\Http\Controllers\WlFunnelStartController::class, 'start'])->middleware('throttle:30,1')->name('wl-funnel.start');
 }
 }
-Route::get('/contact', fn () => view('marketing.contact', ['sections' => SiteContent::page('contact')]))->name('contact');
+Route::get('/contact', fn () => view('agency.contact'))->name('contact');
+Route::get('/talk-to-us', fn () => view('agency.contact'))->name('agency.talk-to-us');
 
 // Supreme Ideas CRM Phase 5 §2 — Cohurt invite link. Deliberately NOT behind
 // auth: a guest clicking it gets parked (session) and sent to register;
