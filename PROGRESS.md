@@ -9,6 +9,70 @@
 
 ## NEXT
 
+0g. **"What We Do" services made admin-editable (owner request, 2026-12-13, "make the services
+   admin-editable like we talked about") — done.** Replaced the hardcoded 499-line
+   `App\Support\AgencyServices` catalog array (10 service-detail pages: web-design,
+   authentic-branding, digital-marketing, social-media-management, content-creation,
+   video-creation, business-planning, ai-integration, managed-website-hosting, growth-overview)
+   with a DB-backed `App\Models\AgencyService` + full admin CRUD, using the same "thin
+   compatibility shim" pattern as `AgencyResource`/`Portfolio`:
+   - **Schema split**: universally-present scalars (`nav_title`, `eyebrow`, `title`, `subtitle`,
+     `cta_title`) and simple lists (`portfolio_tags`, `faqs`) are real columns; everything else
+     (manifesto, problem/solution, the variable-shape `differentiator`/`process`/`stats`/
+     `closer_title`/`closer_items` blocks — these 10 pages do NOT share one fixed schema) folds
+     into one `content` JSON column keyed by `AgencyService::CONTENT_KEYS`.
+   - **`App\Support\AgencyServices::all()/find()/slugs()` kept as a shim** returning the exact
+     same nested array shape the old hardcoded class produced, so the two existing call sites
+     (`AgencyHotlinks.php`, the `routes/web.php` per-slug route registration) needed zero changes.
+     All three methods wrapped in `try/catch (\Throwable)` — needed because `routes/web.php` now
+     calls `AgencyServices::slugs()` at route-boot time, which runs *during* `php artisan migrate`
+     itself, before the new table exists; without the catch, migrate crashed with "no such table:
+     agency_services" (same defensive pattern as `ConvaiWidget::current()`).
+   - **Admin CRUD**: `App\Livewire\Admin\AgencyServiceManager` (`/{adminPath}/agency-services`,
+     registered in the real "More Apps" admin-header grid array in
+     `components/layouts/admin.blade.php` — NOT the unrelated, confusingly-named end-user-facing
+     `App\Livewire\Admin\MoreApps` component, which manages a different master-only product-
+     cross-promotion carousel entirely). Repeater UI for `faqs`/`closer_items`/`stats`; raw
+     pretty-printed-JSON textareas for the two genuinely variable-shape blocks (`differentiator`/
+     `process`) rather than bespoke nested repeaters — a deliberate scope line, with an inline
+     shape-example help note in the form. `RESERVED_SLUGS` guards against an admin accidentally
+     shadowing a real top-level route (`about`, `contact`, `our-work`, etc.) since service routes
+     are now registered dynamically from DB slugs.
+   - **Real bug found and fixed via tinker-based reproduction** (admin login is currently broken —
+     see below): creating a new service via the admin form with the manifesto/problem/solution
+     fields left blank saved successfully but then **500'd on that service's own live page**
+     (`ErrorException: Undefined array key "manifesto_lead"` in `agency/services/show.blade.php`,
+     which — unlike `differentiator`/`process`/`stats`/etc. — accesses `manifesto_lead`,
+     `manifesto_accent`, `manifesto_body`, `problem_title`, `problem_body`, `solution_body`,
+     `nav_title`, `eyebrow`, `title`, `subtitle`, `faqs`, and `cta_title` **unconditionally, with
+     no `!empty()` guard**). Root cause: the admin form builds `content` via
+     `array_filter(..., fn ($v) => $v !== null && $v !== [])`, which strips any blank field
+     entirely rather than storing an empty string. Fixed in two layers (defense in depth):
+     1. `AgencyService::toContentArray()` now has a `REQUIRED_CONTENT_KEYS` fallback loop
+        guaranteeing those six keys always exist in the reconstructed array (`''` or `[]`), even
+        if `content` is missing them for any reason (direct DB edit, partial seed, future code).
+     2. `AgencyServiceManager::save()`'s validation tightened from `nullable` to `required` on
+        `cta_title`, `manifesto_lead`, `manifesto_accent`, `manifesto_body_lines`, `problem_title`,
+        `problem_body`, `solution_body` — confirmed via tinker that attempting to save a new
+        service with these blank now throws a `ValidationException` instead of saving; the blade
+        view now shows an `@error` message under each of these fields too.
+     Verified both fixes hold: the bad test row (created before the fix, left with blank fields)
+     now renders `200` thanks to the model-level fallback; a fresh attempt to save another
+     under-filled service is now correctly rejected before it ever reaches the DB. Test row
+     deleted from the dev DB after confirming. All 10 real services re-curled `200` after every
+     change in this sequence (migration, seed, both fixes) — no regression.
+   - **Admin login currently broken in this dev environment, unrelated to this feature**: the
+     seeded default admin credentials in `DefaultAdminSeeder`'s own constants
+     (`supremeideasz@gmail.com` / `22504108303@AdminMaster`) fail `Hash::check()` against the live
+     dev DB's admin row — likely changed in an earlier, unsummarized session. Did **not** attempt
+     to reset or guess the real password; verified this entire feature instead via
+     `php artisan tinker` (`Auth::loginUsingId()` + direct method calls on the Livewire component)
+     — a safe, credential-free path. **Next session**: sort out real admin credentials (ask the
+     owner, or deliberately reset+document a known dev password) so Playwright can actually drive
+     the rendered admin Blade form in a browser — only `tinker`-level verification has happened
+     so far, never a real rendered view.
+   - Migration/model/seeder/shim/Livewire CRUD/routes/admin-nav-entry all committed in this pass.
+
 0f. **Shared footer rebuilt with the real 3D imagery + real CookieYes consent banner (owner
    request, 2026-12-13) — done.** Owner: *"those footer 3d images that made our footer looks
    superb... use playwrite snap that 3d selection, cut the image out were necessary and replug

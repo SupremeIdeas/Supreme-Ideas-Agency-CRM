@@ -197,10 +197,11 @@ Route::get('/on-demand', fn () => view('agency.on-demand'))->name('agency.on-dem
 Route::get('/mid-year-growth-accelerator', fn () => view('agency.growth-accelerator'))->name('agency.growth-accelerator');
 // Real service-detail pages (owner correction, 2026-12-13: "see each page of
 // supremeideas.agency" surfaced these 10 real pages — see PROGRESS.md "0b").
-// Must be registered before the /resources/{slug} catch-all below.
-foreach (['web-design', 'authentic-branding', 'digital-marketing', 'social-media-management',
-    'content-creation', 'video-creation', 'business-planning', 'ai-integration',
-    'managed-website-hosting', 'growth-overview'] as $serviceSlug) {
+// DB-backed since (owner request, 2026-12-13: admin can add/remove a service):
+// slugs come from AgencyService rows, not a fixed array, so a newly-added
+// service gets a live route with no code change. Must be registered before
+// the /resources/{slug} catch-all below.
+foreach (\App\Support\AgencyServices::slugs() as $serviceSlug) {
     Route::get('/'.$serviceSlug, fn () => view('agency.services.show', [
         'slug' => $serviceSlug,
         'service' => \App\Support\AgencyServices::find($serviceSlug),
@@ -873,6 +874,7 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/portfolio', PortfolioManager::class)->name('portfolio');
             Route::get('/agency-content', \App\Livewire\Admin\AgencyContentManager::class)->name('agency-content');
             Route::get('/agency-navigation', \App\Livewire\Admin\AgencyNavManager::class)->name('agency-navigation');
+            Route::get('/agency-services', \App\Livewire\Admin\AgencyServiceManager::class)->name('agency-services');
             Route::get('/resource-library', \App\Livewire\Admin\ResourceLibraryManager::class)->name('resource-library');
             Route::get('/journey-studio', \App\Livewire\JourneyEngine\Studio::class)->name('journey-studio');
             Route::get('/social-hunt', SocialHunt::class)->name('social-hunt');
