@@ -346,3 +346,18 @@ function initFaqPage() {
 
 document.addEventListener('DOMContentLoaded', initFaqPage);
 document.addEventListener('livewire:navigated', initFaqPage);
+
+// --- Agency /frequently-asked-question page: search, topic switch, scrubber (lazy) ---
+let _agencyFaqPageDestroy = null;
+function initAgencyFaqPage() {
+    if (_agencyFaqPageDestroy) { _agencyFaqPageDestroy(); _agencyFaqPageDestroy = null; }
+    const root = document.querySelector('[data-agency-faq-page]');
+    if (!root) return;
+
+    import('./agency-faq-page.js')
+        .then(({ mountAgencyFaqPage }) => { _agencyFaqPageDestroy = mountAgencyFaqPage(root); })
+        .catch(() => { /* bundle failure → first topic still renders via CSS default */ });
+}
+
+document.addEventListener('DOMContentLoaded', initAgencyFaqPage);
+document.addEventListener('livewire:navigated', initAgencyFaqPage);

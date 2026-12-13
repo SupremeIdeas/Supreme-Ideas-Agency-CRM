@@ -2259,7 +2259,7 @@
     "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-CnwaLu0x.css",
+    "file": "assets/app-CTtKOqUG.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -2267,6 +2267,12 @@
     "file": "assets/brain-DUS3sT82.css",
     "src": "resources/css/brain.css",
     "isEntry": true
+  },
+  "resources/js/agency-faq-page.js": {
+    "file": "assets/agency-faq-page-Cc-jM92l.js",
+    "name": "agency-faq-page",
+    "src": "resources/js/agency-faq-page.js",
+    "isDynamicEntry": true
   },
   "resources/js/animations/gift-preloader.json": {
     "file": "assets/gift-preloader-DJ_1phcE.js",
@@ -2311,7 +2317,7 @@
     "isDynamicEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-DLTzKUe2.js",
+    "file": "assets/app-Cy2CMQZZ.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -2341,7 +2347,8 @@
       "resources/js/manifesto.js",
       "resources/js/pill-physics.js",
       "resources/js/bento-diagnosis.js",
-      "resources/js/faq-page.js"
+      "resources/js/faq-page.js",
+      "resources/js/agency-faq-page.js"
     ]
   },
   "resources/js/bento-diagnosis.js": {

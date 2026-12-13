@@ -9,6 +9,57 @@
 
 ## NEXT
 
+0j. **Agency FAQ rebuilt with premium UI/UX to match the inherited /faq page (owner feedback,
+   2026-12-13, "this FAQ you did now is not having the fab features... check naara.app or the
+   GitHub repo you will see how premium the general FAQ UI/UX and behavior looks like") — done.**
+   The first build of `/frequently-asked-question` (0h, below) was functionally complete — real
+   92-question content, admin CRUD — but a plain Alpine accordion with pill filters, nowhere near
+   the inherited `/faq` page's (`resources/views/marketing/faq.blade.php` +
+   `resources/css/faq.css` + `resources/js/faq-page.js`, master's own dedicated SaaS-app FAQ) rich
+   interaction design. Read that page's actual CSS/JS directly (not guessed from memory) and
+   ported its full feature set, reskinned to Supreme Ideas Agency's own real brand tokens
+   (`--agency-ink`/sky/blue/yellow from `agency-brand.css`) instead of NaaraSim's teal/gold —
+   new, parallel files, the inherited page itself untouched (same "separate feature for a
+   different audience" discipline as 0h).
+   - **New files**: `resources/css/agency-faq.css` (scoped `.agency-faq-page`, `af-` prefixed
+     classes — glass hero-copy panel w/ pulsing badge dot, radial glow blooms, frosted stats
+     pill, sticky sidebar w/ active-link glow + quick-links, mobile floating "scrubber" rail,
+     solo-open accordion w/ left accent bar + rotating toggle, `<mark>` search highlighting,
+     floating back-to-top button, glowing gradient CTA — plus `prefers-reduced-motion` and
+     `data-a11y-pause` guards per the HIG motion-discipline rule); `resources/js/agency-faq-page.js`
+     (vanilla JS port of `faq-page.js`'s exact behavior: single-active-section switching with
+     smooth-scroll, live search that highlights matches in both question and answer while
+     preserving original un-highlighted HTML via `dataset.orig`, auto-opens a match longer than 3
+     chars, solo-open accordion that auto-scrolls an opened item into view if it's off-screen,
+     IntersectionObserver-driven mobile-scrubber show/hide between the hero and the CTA, and a
+     scroll-triggered back-to-top button) — mounted via the exact same lazy-import +
+     destroy-then-remount contract already used site-wide for `initFaqPage`/`initTimedTabSwitchers`
+     (`DOMContentLoaded` + `livewire:navigated`, so a Livewire SPA re-navigation gets a fresh,
+     non-duplicated set of listeners).
+   - **Content wiring, not new content**: reused the existing `AgencyFaqContent`/`AgencyFaqCategory`/
+     `AgencyFaqItem` stack untouched — this was a presentation-layer rebuild of
+     `resources/views/agency/faq.blade.php` only, no schema or admin-CRUD change needed.
+   - **Real cross-links, not generic filler**: each of the 9 topics gets a "See our X service"
+     button in its category header when a matching real service page exists — 8 of 9 topic slugs
+     map directly to a real `AgencyService` slug (`website-design→web-design`,
+     `social-media→social-media-management`, etc.), the 9th (`on-demand`) links to
+     `/on-demand`; guarded with `Route::has()` so a missing mapping degrades silently instead of a
+     broken link. The sidebar's "Explore" quick-links point to About/Our Work/Blog & Insights/Talk
+     To Us — this site's own equivalent of the inherited page's pricing/wallet/refund/status/
+     support list.
+   - **Verification**: `npm run build` clean, confirmed the lazy `agency-faq-page` JS chunk
+     actually split out; Playwright-driven real interaction tests (not just screenshots) across
+     desktop/mobile × light/dark confirmed: sidebar topic switch correctly swaps the active
+     section; solo-open accordion correctly closes a previously-open item when a second one opens;
+     search for "hosting" correctly narrows to 1 visible item with 3 `<mark>` highlights; the
+     back-to-top button appears past a 700px scroll threshold and scrolls to the top on click;
+     zero console/page errors in any of the 4 configurations. Full regression curl across
+     home/about/our-work/on-demand/growth-accelerator/FAQ/blog-insights/talk-to-us confirmed no
+     breakage from the `app.js`/`app.css` changes (both are shared, global files touched by this
+     work). `/faq` (the inherited master-only page) correctly still 404s in this dev fork — that
+     is pre-existing, deliberate `FeatureEntitlements::isMaster()` gating per CLAUDE.md's standing
+     rule, not a regression from this change.
+
 0i. **Real blog/articles built at /blog-insights — 29 real posts (owner request, 2026-12-13,
    "make sure all our blog and articles are exactly context") — done.** The user explicitly
    chose "Full match" scope via a clarifying question: crawl the live site's full blog archive,

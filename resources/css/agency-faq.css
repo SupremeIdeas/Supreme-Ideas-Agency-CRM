@@ -1,0 +1,353 @@
+/* ================================================
+   AGENCY FAQ PAGE — /frequently-asked-question premium design
+   (owner feedback, 2026-12-13: "check naara.app... how premium the
+   general FAQ UI/UX and behavior looks like" — this ports the inherited
+   /faq page's interaction design: glass hero, sticky sidebar, mobile
+   topic scrubber, solo-open accordion, live search with highlighting,
+   floating back-to-top, glowing gradient CTA — reskinned to Supreme
+   Ideas Agency's own real brand tokens (--agency-ink/sky/blue/yellow,
+   agency-brand.css) instead of NaaraSim's teal/gold. Scoped under
+   .agency-faq-page so nothing here touches the inherited, unrelated
+   NaaraSim /faq page (resources/css/faq.css) or any other page.
+   Dark mode follows the site convention (html.dark). ================= */
+.agency-faq-page {
+    --af-ink: #1d1d1f;
+    --af-ink-2: #2a2a2e;
+    --af-sky: #0ea5e9;
+    --af-sky-deep: #0c4a6e;
+    --af-blue: #3b82f6;
+    --af-yellow: #facc15;
+    --af-amber: #eab308;
+
+    --af-grad-hero: linear-gradient(135deg, #1d1d1f 0%, #0c4a6e 55%, #0ea5e9 100%);
+    --af-grad-text: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 60%, #facc15 100%);
+    --af-grad-btn: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+    --af-grad-accent: linear-gradient(90deg, #0ea5e9, #3b82f6, #facc15);
+
+    --af-sky-5: rgba(14,165,233,0.05);
+    --af-sky-8: rgba(14,165,233,0.08);
+    --af-sky-12: rgba(14,165,233,0.12);
+    --af-border: rgba(14,165,233,0.16);
+    --af-border-2: rgba(14,165,233,0.08);
+
+    --af-white: #ffffff;
+    --af-off: #F5F9FC;
+    --af-muted: #5b6066;
+    --af-muted-2: #8a9099;
+    --af-dark-text: #1d1d1f;
+    --af-body-text: #33363b;
+
+    --af-r-sm: 12px;
+    --af-r-md: 18px;
+    --af-r-lg: 26px;
+    --af-r-xl: 36px;
+
+    background: var(--af-white);
+    color: var(--af-body-text);
+    line-height: 1.65;
+}
+
+.agency-faq-page .af-grad-text {
+    background: var(--af-grad-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ---- HERO ---- */
+.agency-faq-page .af-hero {
+    position: relative;
+    min-height: 68vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 6.5rem 1.5rem 4.5rem;
+    overflow: hidden; text-align: center;
+    background: var(--af-grad-hero);
+}
+.agency-faq-page .af-hero-glow {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 80%; height: 50%;
+    background: radial-gradient(ellipse at center bottom, rgba(14,165,233,0.22), transparent 70%);
+    pointer-events: none;
+}
+.agency-faq-page .af-hero-glow-gold {
+    position: absolute; top: -10%; right: -5%; width: 45%; height: 45%;
+    background: radial-gradient(ellipse, rgba(250,204,21,0.18), transparent 65%);
+    pointer-events: none;
+}
+.agency-faq-page .af-hero-content {
+    position: relative; z-index: 10; max-width: 54rem; width: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: 1.25rem;
+}
+/* Frosted glass panel behind the title/description — Apple HIG materials
+   rule: a deliberate accent on floating/overlay chrome, not page wallpaper. */
+.agency-faq-page .af-hero-copy {
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    padding: 1.75rem 2rem; border-radius: 28px; max-width: 44rem;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 20px 50px -24px rgba(0,0,0,0.5);
+}
+.agency-faq-page .af-badge {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    padding: 0.4rem 1.1rem; border-radius: 999px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #fff;
+}
+.agency-faq-page .af-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--af-sky), var(--af-yellow));
+    box-shadow: 0 0 8px rgba(14,165,233,0.8);
+    animation: afDotPulse 2.2s ease infinite;
+}
+@keyframes afDotPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.75); } }
+html[data-a11y-pause="true"] .agency-faq-page .af-badge-dot { animation: none; }
+.agency-faq-page .af-hero-title {
+    font-family: 'Supreme Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em;
+    color: #fff;
+}
+.agency-faq-page .af-hero-rule { width: 3rem; height: 2px; border: none; background: var(--af-grad-accent); border-radius: 2px; }
+.agency-faq-page .af-hero-desc { font-size: 1rem; color: rgba(255,255,255,0.82); max-width: 36rem; line-height: 1.8; }
+.agency-faq-page .af-hero-stats {
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+    padding: 0.55rem 1.4rem; border-radius: 999px;
+    background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.agency-faq-page .af-stat { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; color: #fff; }
+.agency-faq-page .af-stat-icon {
+    width: 1.75rem; height: 1.75rem; border-radius: 50%;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center; color: #fff;
+}
+.agency-faq-page .af-stat strong { color: var(--af-yellow); font-weight: 700; }
+.agency-faq-page .af-stat-divider { width: 1px; height: 1.75rem; background: rgba(255,255,255,0.2); }
+
+.agency-faq-page .af-search-wrap { width: 100%; max-width: 40rem; }
+.agency-faq-page .af-search-inner {
+    display: flex; align-items: center; background: var(--af-white);
+    border: 1.5px solid var(--af-border); border-radius: 999px;
+    padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+.agency-faq-page .af-search-inner svg { width: 1rem; height: 1rem; color: var(--af-muted-2); flex-shrink: 0; margin-right: 0.6rem; }
+.agency-faq-page .af-search-inner input {
+    flex: 1; background: transparent; border: none; outline: none;
+    font-size: 0.9rem; color: var(--af-dark-text); padding: 0.6rem 0;
+}
+.agency-faq-page .af-search-inner input::placeholder { color: var(--af-muted-2); }
+.agency-faq-page .af-search-btn {
+    flex-shrink: 0; padding: 0.6rem 1.3rem; background: var(--af-grad-btn); color: #fff;
+    font-weight: 700; font-size: 0.8rem; border-radius: 999px;
+}
+
+/* ---- OVERLAP / LAYOUT ---- */
+.agency-faq-page .af-overlap {
+    position: relative; z-index: 20; margin-top: -3rem;
+    background: var(--af-white);
+    border-top-left-radius: 30px; border-top-right-radius: 30px;
+    padding-top: 3rem;
+}
+.agency-faq-page .af-layout { display: flex; flex-direction: column; max-width: 84rem; margin: 0 auto; padding: 0 1.5rem; gap: 2rem; }
+@media (min-width: 1024px) {
+    .agency-faq-page .af-layout { flex-direction: row; gap: 3rem; align-items: flex-start; }
+    .agency-faq-page .af-sidebar { position: sticky; top: 132px; width: 260px; flex-shrink: 0; z-index: 10; }
+    .agency-faq-page .af-sidebar-nav { max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: none; }
+    .agency-faq-page .af-sidebar-nav::-webkit-scrollbar { display: none; }
+    .agency-faq-page .af-main { flex-grow: 1; min-width: 0; }
+}
+@media (max-width: 1023px) { .agency-faq-page .af-sidebar { display: none; } .agency-faq-page .af-layout { padding-right: 4.2rem; } }
+
+.agency-faq-page .af-sidebar-nav {
+    position: relative; overflow: hidden;
+    background: var(--af-off); border: 1px solid var(--af-border-2); border-radius: var(--af-r-lg);
+    padding: 1.5rem 1.1rem; display: flex; flex-direction: column; gap: 0.3rem;
+}
+.agency-faq-page .af-sidebar-nav::before {
+    content: ''; position: absolute; top: -60px; right: -60px; width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(14,165,233,0.16), transparent 70%);
+    filter: blur(20px); pointer-events: none;
+}
+.agency-faq-page .af-nav-title { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--af-sky); padding: 0 0.7rem; margin-bottom: 0.75rem; }
+.agency-faq-page .af-sidebar-link {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.6rem 0.7rem; border-radius: var(--af-r-sm);
+    color: var(--af-muted); font-size: 0.85rem; font-weight: 500; border: 1px solid transparent;
+}
+.agency-faq-page .af-sidebar-link:hover { color: var(--af-sky-deep); background: var(--af-sky-5); }
+.agency-faq-page .af-sidebar-link.active { color: var(--af-dark-text); background: var(--af-sky-12); border-color: var(--af-border); font-weight: 600; }
+.agency-faq-page .af-sidebar-link .chip { font-size: 0.66rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 999px; background: rgba(14,165,233,0.08); color: var(--af-muted); }
+.agency-faq-page .af-sidebar-link.active .chip { background: var(--af-grad-btn); color: #fff; }
+.agency-faq-page .af-sidebar-services { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--af-border-2); }
+.agency-faq-page .af-sidebar-services p { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--af-muted-2); padding: 0 0.7rem; margin-bottom: 0.6rem; }
+.agency-faq-page .af-service-link { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.7rem; border-radius: var(--af-r-sm); color: var(--af-muted); font-size: 0.8rem; font-weight: 500; }
+.agency-faq-page .af-service-link::before { content: '→'; font-size: 0.75rem; color: var(--af-sky); }
+.agency-faq-page .af-service-link:hover { color: var(--af-sky-deep); background: var(--af-sky-5); }
+
+/* ---- MOBILE SCRUBBER ---- */
+.agency-faq-page .af-scrubber { display: none; }
+@media (max-width: 1023px) {
+    .agency-faq-page .af-scrubber {
+        display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+        position: fixed; right: 0; top: 50%; transform: translateY(-50%) translateX(110%);
+        opacity: 0; pointer-events: none; transition: transform 0.55s cubic-bezier(0.32,0.72,0,1), opacity 0.45s ease;
+        z-index: 45; background: var(--af-white); border: 1px solid var(--af-border); border-right: none;
+        border-radius: 22px 0 0 22px; padding: 0.7rem 0.4rem 0.5rem;
+        box-shadow: -6px 0 24px rgba(0,0,0,0.12);
+    }
+    .agency-faq-page .af-scrubber.is-visible { transform: translateY(-50%) translateX(0); opacity: 1; pointer-events: auto; }
+    .agency-faq-page .scrubf-hint {
+        writing-mode: vertical-rl; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--af-muted-2); line-height: 1; padding-bottom: 0.15rem;
+    }
+    .agency-faq-page .scrubf-track {
+        display: flex; flex-direction: column; gap: 0.5rem; align-items: center;
+        height: min(21rem, 46vh); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+        -webkit-overflow-scrolling: touch; scroll-snap-type: y proximity; scrollbar-width: none; padding: 0.4rem 0.1rem;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 0.9rem, #000 calc(100% - 0.9rem), transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 0.9rem, #000 calc(100% - 0.9rem), transparent 100%);
+    }
+    .agency-faq-page .scrubf-track::-webkit-scrollbar { display: none; }
+    .agency-faq-page .scrubf-node {
+        flex: 0 0 auto; scroll-snap-align: center;
+        width: 3rem; height: 3rem; border-radius: 50%; background: var(--af-off);
+        border: 1.5px solid var(--af-border-2); display: flex; align-items: center; justify-content: center;
+        font-size: 0.6rem; font-weight: 700; color: var(--af-muted); text-align: center; line-height: 1.1; overflow: hidden;
+    }
+    .agency-faq-page .scrubf-node.active { background: var(--af-grad-btn); color: #fff; border-color: transparent; box-shadow: 0 0 0 3px rgba(14,165,233,0.28); }
+}
+
+/* ---- CATEGORY SECTIONS ---- */
+.agency-faq-page .af-section { display: none; padding: 1.25rem 0 3.5rem; }
+.agency-faq-page .af-section.active-section { display: block; animation: afSecIn 0.4s cubic-bezier(0.32,0.72,0,1) forwards; }
+@keyframes afSecIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+html[data-a11y-pause="true"] .agency-faq-page .af-section.active-section { animation: none; }
+.agency-faq-page .af-cat-header { margin-bottom: 2rem; }
+.agency-faq-page .af-cat-eyebrow { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--af-sky-deep); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.agency-faq-page .af-cat-eyebrow::before { content: ''; display: inline-block; width: 1.5rem; height: 2px; background: var(--af-grad-accent); border-radius: 2px; }
+.agency-faq-page .af-cat-header h2 { font-family: 'Supreme Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: var(--af-dark-text); margin-bottom: 0.7rem; }
+.agency-faq-page .af-cat-header p { font-size: 0.92rem; font-weight: 400; color: var(--af-muted); max-width: 34rem; line-height: 1.7; }
+.agency-faq-page .af-service-tag {
+    display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.1rem; padding: 0.7rem 1.4rem;
+    border-radius: 999px; background: var(--af-grad-btn); border: none;
+    font-size: 0.78rem; font-weight: 700; color: #fff;
+    box-shadow: 0 10px 26px -10px rgba(14,165,233,0.55);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.agency-faq-page .af-service-tag:hover {
+    background: linear-gradient(135deg, var(--af-sky), var(--af-yellow));
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px -10px rgba(14,165,233,0.6);
+}
+.agency-faq-page .af-service-tag svg { width: 0.8rem; height: 0.8rem; }
+
+/* ---- ACCORDION ---- */
+.agency-faq-page .af-accordion { display: flex; flex-direction: column; gap: 0.65rem; }
+.agency-faq-page .af-faq-item { position: relative; background: var(--af-white); border-radius: var(--af-r-md); border: 1.5px solid var(--af-border-2); overflow: hidden; }
+.agency-faq-page .af-faq-item:hover { border-color: var(--af-border); }
+.agency-faq-page .af-faq-item[open] { background: linear-gradient(135deg, rgba(14,165,233,0.06), rgba(250,204,21,0.03)); border-color: rgba(14,165,233,0.3); }
+.agency-faq-page .af-faq-item[open]::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--af-grad-btn); }
+.agency-faq-page .af-faq-summary { padding: 1.2rem 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1.1rem; cursor: pointer; list-style: none; min-height: 44px; }
+.agency-faq-page .af-faq-summary::-webkit-details-marker { display: none; }
+.agency-faq-page .af-faq-q { font-size: 0.94rem; font-weight: 600; color: var(--af-dark-text); line-height: 1.4; }
+.agency-faq-page .af-faq-item[open] .af-faq-q { color: var(--af-sky-deep); }
+.agency-faq-page .af-toggle { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--af-off); border: 1.5px solid var(--af-border-2); display: flex; align-items: center; justify-content: center; position: relative; transition: all 0.3s cubic-bezier(0.32,0.72,0,1); }
+.agency-faq-page .af-toggle::before, .agency-faq-page .af-toggle::after { content: ''; position: absolute; background: var(--af-muted); border-radius: 2px; }
+.agency-faq-page .af-toggle::before { width: 10px; height: 1.5px; }
+.agency-faq-page .af-toggle::after { width: 1.5px; height: 10px; }
+.agency-faq-page .af-faq-item[open] .af-toggle { background: var(--af-grad-btn); border-color: transparent; transform: rotate(45deg); }
+.agency-faq-page .af-faq-item[open] .af-toggle::before, .agency-faq-page .af-faq-item[open] .af-toggle::after { background: #fff; }
+.agency-faq-page .af-faq-answer { padding: 0 1.4rem 1.4rem; font-size: 0.89rem; font-weight: 400; color: var(--af-muted); line-height: 1.78; }
+.agency-faq-page .af-faq-answer strong { color: var(--af-sky-deep); font-weight: 600; }
+.agency-faq-page .af-faq-answer a { color: var(--af-sky-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+mark.af-mark { background: rgba(250,204,21,0.4); color: var(--af-sky-deep); padding: 0 0.1rem; border-radius: 2px; }
+
+.agency-faq-page .af-empty { display: none; text-align: center; padding: 4rem 1.5rem; }
+.agency-faq-page .af-empty h3 { font-size: 1.4rem; font-weight: 700; color: var(--af-dark-text); margin-bottom: 0.6rem; }
+.agency-faq-page .af-empty p { color: var(--af-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+/* ---- CTA ---- */
+.agency-faq-page .af-cta-section {
+    background: linear-gradient(135deg, #1d1d1f 0%, #0c4a6e 40%, #0ea5e9 75%, #3b82f6 100%);
+    border-radius: var(--af-r-xl); padding: 4rem 2rem; margin: 3rem 1.5rem 6rem; text-align: center; position: relative; overflow: hidden;
+}
+.agency-faq-page .af-cta-section::before {
+    content: ''; position: absolute; top: -30%; left: 50%; transform: translateX(-50%);
+    width: 60%; height: 60%; background: radial-gradient(ellipse, rgba(14,165,233,0.26), transparent 65%);
+    pointer-events: none;
+}
+.agency-faq-page .af-cta-section::after {
+    content: ''; position: absolute; bottom: -20%; right: -10%; width: 40%; height: 80%;
+    background: radial-gradient(ellipse, rgba(250,204,21,0.16), transparent 60%);
+    pointer-events: none;
+}
+.agency-faq-page .af-cta-content { position: relative; z-index: 1; max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+.agency-faq-page .af-cta-eyebrow { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--af-yellow); }
+.agency-faq-page .af-cta-title { font-family: 'Supreme Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: clamp(1.7rem, 4vw, 2.7rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; color: #fff; }
+.agency-faq-page .af-cta-desc { font-size: 0.92rem; font-weight: 400; color: rgba(255,255,255,0.72); max-width: 30rem; line-height: 1.7; }
+.agency-faq-page .af-cta-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center; margin-top: 0.4rem; }
+.agency-faq-page .af-cta-btn-main { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 2rem; background: linear-gradient(135deg, var(--af-yellow), var(--af-amber)); color: var(--af-ink); font-weight: 800; font-size: 0.88rem; border-radius: 999px; }
+.agency-faq-page .af-cta-btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.88rem 1.8rem; background: rgba(255,255,255,0.1); color: #fff; font-weight: 600; font-size: 0.86rem; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 999px; }
+
+/* ---- BACK TO TOP ---- */
+.agency-faq-page .af-btt {
+    position: fixed; bottom: -70px; right: 1.5rem; z-index: 45;
+    width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--af-grad-btn); color: #fff;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.32,0.72,0,1); box-shadow: 0 8px 20px rgba(14,165,233,0.35);
+}
+.agency-faq-page .af-btt.show { bottom: 1.5rem; opacity: 1; pointer-events: auto; }
+
+/* ---- DARK MODE (site convention: html.dark) ---- */
+html.dark .agency-faq-page {
+    --af-white: #0f1115; --af-off: #15171d; --af-muted: #a8adb5; --af-muted-2: #7d828b;
+    --af-dark-text: #f3f4f6; --af-body-text: #cfd3da; --af-border: rgba(14,165,233,.22); --af-border-2: rgba(14,165,233,.1);
+    --af-sky-5: rgba(14,165,233,.07); --af-sky-8: rgba(14,165,233,.1); --af-sky-12: rgba(14,165,233,.16);
+}
+html.dark .agency-faq-page .af-faq-item,
+html.dark .agency-faq-page .af-sidebar-nav,
+html.dark .agency-faq-page .af-scrubber,
+html.dark .agency-faq-page .af-empty {
+    background: rgba(255,255,255,0.035);
+    border-color: rgba(14,165,233,0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 20px 40px -20px rgba(0,0,0,0.55);
+    backdrop-filter: blur(20px);
+}
+html.dark .agency-faq-page .af-faq-item:hover { border-color: rgba(14,165,233,0.35); }
+html.dark .agency-faq-page .af-faq-item[open] {
+    background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(250,204,21,0.05));
+    border-color: rgba(14,165,233,0.42);
+}
+html.dark .agency-faq-page .af-overlap { background: #0f1115; }
+html.dark .agency-faq-page .scrubf-node {
+    background: rgba(255,255,255,0.04); border-color: rgba(14,165,233,0.2);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+html.dark .agency-faq-page .scrubf-node.active { background: var(--af-grad-btn); color: #fff; border-color: transparent; box-shadow: 0 0 0 3px rgba(14,165,233,0.3); }
+html.dark .agency-faq-page .af-toggle { background: rgba(255,255,255,0.06); border-color: rgba(14,165,233,0.18); }
+html.dark .agency-faq-page .af-sidebar-link:hover { color: #eaf6ff; background: rgba(14,165,233,0.09); }
+html.dark .agency-faq-page .af-sidebar-link.active {
+    color: #eaf6ff;
+    background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(250,204,21,0.08));
+    border-color: rgba(14,165,233,0.32);
+}
+html.dark .agency-faq-page .af-search-inner {
+    background: rgba(255,255,255,0.04); border-color: rgba(14,165,233,0.24);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px rgba(0,0,0,0.35);
+}
+html.dark .agency-faq-page .af-search-inner input { color: var(--af-dark-text); }
+
+@media (max-width: 768px) {
+    .agency-faq-page .af-faq-summary { padding: 1.05rem 1.1rem; }
+    .agency-faq-page .af-faq-answer { padding: 0 1.1rem 1.2rem; }
+    .agency-faq-page .af-cta-section { padding: 3rem 1.25rem; margin: 2rem 1rem 4.5rem; }
+    .agency-faq-page .af-hero { min-height: 62vh; padding: 5.5rem 1.25rem 3.5rem; }
+    .agency-faq-page .af-hero-copy { padding: 1.35rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .agency-faq-page .af-badge-dot { animation: none; }
+    .agency-faq-page .af-section.active-section { animation: none; }
+    .agency-faq-page .af-scrubber, .agency-faq-page .af-btt, .agency-faq-page .af-toggle { transition: none; }
+}
