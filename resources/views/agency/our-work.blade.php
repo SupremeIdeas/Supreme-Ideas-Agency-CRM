@@ -30,35 +30,64 @@
                 @endforeach
             </div>
 
-            <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            @php
+                $workGradients = [
+                    'from-sky-600 to-blue-800',
+                    'from-blue-700 to-indigo-800',
+                    'from-indigo-600 to-purple-700',
+                    'from-purple-600 to-fuchsia-700',
+                    'from-fuchsia-600 to-pink-600',
+                    'from-pink-600 to-rose-600',
+                    'from-rose-600 to-orange-600',
+                    'from-orange-500 to-amber-600',
+                ];
+                $workTagIcons = [
+                    'website' => 'code', 'webapp' => 'code', 'web app' => 'code',
+                    'branding' => 'palette', 'brand identity' => 'palette',
+                    'marketing' => 'trending-up', 'digital marketing' => 'trending-up',
+                    'video' => 'film', 'video production' => 'film',
+                    'mobile product' => 'smartphone', 'mobile' => 'smartphone',
+                ];
+            @endphp
+            <div class="mt-12 grid gap-7 sm:grid-cols-2">
                 @forelse ($portfolios as $i => $p)
                     <a href="{{ route('agency.portfolio.show', $p->slug) }}" wire:navigate
                        x-show="filter === 'all' || {{ \Illuminate\Support\Js::from($p->tags ?? []) }}.includes(filter)"
                        x-data="{ shown: false }"
                        x-init="const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { shown = true; io.disconnect(); } }, { threshold: 0.1 }); io.observe($el)"
                        :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
-                       class="group relative block overflow-hidden rounded-3xl bg-slate-100 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20 dark:bg-white/5 {{ $i === 0 ? 'sm:col-span-2 lg:col-span-2' : '' }}">
-                        <div class="aspect-[4/3] {{ $i === 0 ? 'sm:aspect-[16/9]' : '' }} w-full overflow-hidden">
-                            @if ($p->cover_url)
-                                <img src="{{ $p->cover_url }}" alt="{{ $p->title }}" loading="lazy"
-                                     class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                            @else
-                                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/20 to-navy/40 text-4xl font-black text-white/20">{{ $p->title }}</div>
-                            @endif
-                        </div>
-                        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95"></div>
-                        <div class="absolute inset-x-0 bottom-0 translate-y-2 p-6 transition-transform duration-500 group-hover:translate-y-0">
-                            <div class="flex flex-wrap gap-1.5">
-                                @foreach (($p->tags ?? []) as $tag)<span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">{{ $tag }}</span>@endforeach
+                       class="group block rounded-[2rem] bg-gradient-to-br {{ $workGradients[$i % count($workGradients)] }} p-5 shadow-lg transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl sm:p-7">
+                        <div class="overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-black/5">
+                            <div class="aspect-[16/10] w-full overflow-hidden">
+                                @if ($p->cover_url)
+                                    <img src="{{ $p->cover_url }}" alt="{{ $p->title }}" loading="lazy"
+                                         class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                                @else
+                                    <div class="flex h-full w-full items-center justify-center bg-slate-100 text-2xl font-black text-slate-300">{{ $p->title }}</div>
+                                @endif
                             </div>
-                            <h3 class="mt-2 text-xl font-bold text-white sm:text-2xl">{{ $p->title }}</h3>
-                            <p class="mt-1 max-w-md text-sm text-slate-300 opacity-0 transition-opacity delay-100 duration-500 group-hover:opacity-100">{{ $p->summary }}</p>
-                            <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-accent opacity-0 transition-opacity delay-150 duration-500 group-hover:opacity-100">View Case Study <x-icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-4">
+                            @foreach (($p->tags ?? []) as $tag)
+                                <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-slate-900">
+                                    <x-icon name="{{ $workTagIcons[\Illuminate\Support\Str::lower($tag)] ?? 'sparkles' }}" class="h-3.5 w-3.5" />
+                                    {{ $tag }}
+                                </span>
+                            @endforeach
+                        </div>
+                        <div class="px-1 pb-1 pt-4 sm:px-2">
+                            <h3 class="text-xl font-black text-white sm:text-2xl">{{ $p->title }}</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-white/80">{{ $p->summary }}</p>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white">View Case Study <x-icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                         </div>
                     </a>
                 @empty
                     <div class="col-span-full rounded-2xl border border-dashed border-slate-300 p-16 text-center text-slate-400 dark:border-white/20">No projects published yet.</div>
                 @endforelse
+            </div>
+
+            <div class="mt-10 flex justify-center">
+                <a href="{{ route('agency.talk-to-us') }}" class="inline-flex rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-white transition hover:bg-primary-dark">Let's Start Yours</a>
             </div>
 
             <div class="mt-16 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center dark:border-white/15 dark:bg-white/5">
