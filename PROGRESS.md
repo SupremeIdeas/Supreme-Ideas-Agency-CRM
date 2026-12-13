@@ -9,6 +9,50 @@
 
 ## NEXT
 
+0k. **FAQ hero redesigned off the dated gradient banner + dark-mode tokens aligned to the real
+   site's global dark surface (owner feedback, 2026-12-13, "find a better hero for our general FAQ
+   this one is too funny and old fashioned... take the bg gradient dark tokens for our dark mode so
+   our global dark mode won't be too funny") — done.** 0j's hero (below) used a loud three-stop
+   diagonal gradient (`#1d1d1f → #0c4a6e → #0ea5e9`) behind a frosted-glass copy panel — a dated
+   "2018 SaaS landing page" look the owner correctly flagged, and nothing like the flat, restrained
+   hero sections already live elsewhere on this same site.
+   - **New hero**: replaced the gradient banner with the real site's own established pattern —
+     `home.blade.php`'s white/`dark:bg-[#0A1420]` surface + two small blurred corner blooms, and
+     `about.blade.php`'s flat `bg-agency-ink` "always-dark" section for a hero that's dark
+     regardless of theme. Landed on the latter (flat `--af-ink`, same in light/dark) since the hero
+     carries the search bar and needs to read the same way in both themes; glow blooms shrunk from
+     giant half-hero ellipses to two small `blur(70px)` corner circles, same restrained scale as
+     Home's. Dropped the frosted-glass `af-hero-copy` wrapper entirely — text now sits directly on
+     the ink surface like About's, one less "glassmorphism" layer.
+   - **Pill Rule compliance caught in the same pass**: the hero's eyebrow badge (`af-badge`) was a
+     translucent `rgba(255,255,255,0.12)` glass chip — a direct violation of CLAUDE.md's standing
+     Pill Rule ("plain solid background, never glass... contrast is fixed, not inherited"). Fixed
+     to a solid white pill + `--af-ink` text, matching About's own real badge
+     (`bg-white ... text-agency-ink`). The hero-stats pill row lost its `backdrop-filter` for the
+     same reason (now a flat tinted/bordered strip).
+   - **Dark-mode token consistency**: this file's `html.dark` block invented its own near-black
+     scale (`#0f1115`/`#15171d`) instead of reusing `#0A1420` — the real site's actual global
+     dark-surface token, used 30+ times across every other agency view
+     (`dark:bg-[#0A1420]`). Replaced `--af-white`/`--af-off`/`.af-overlap`'s dark value with
+     `#0A1420`-derived tones so this page's dark mode reads as the same surface as every other page,
+     not a slightly-off shade that looks inconsistent when navigating between pages.
+   - **Search box made theme-independent**: since the hero is now a fixed ink surface in both
+     themes, the search input (which lives only inside the hero) was de-coupled from the page's
+     `--af-white`/`--af-dark-text` dark-mode variables (previously would have gone near-black-on-
+     near-black and vanished) and hardcoded to stay a white box with ink text regardless of theme —
+     removed its now-redundant `html.dark .af-search-inner` override entirely.
+   - **Verification**: `npm run build` clean. Playwright screenshots across desktop/mobile ×
+     light/dark (explicit `colorScheme` context option + pre-seeded `localStorage.theme`, not
+     relying on the environment's default `prefers-color-scheme`) confirmed: flat ink hero renders
+     identically in both themes, white badge/search legible in both, body/sidebar/accordion below
+     the hero correctly flips white (light) ↔ `#0A1420` (dark) and matches the rest of the site's
+     dark surfaces. A `fullPage` screenshot showed what looked like a duplicated hero further down
+     the page; confirmed via DOM query (exactly one `[placeholder*="knowledge base"]` element
+     exists) and a real scroll-to-that-position screenshot (showed the actual footer teaser
+     content, nothing hero-shaped) that this was a Playwright/Chromium `fullPage` + sticky-element
+     tile-stitching artifact, not a real duplication — pre-existing tooling quirk, not a regression.
+     No console/page errors beyond the known dev-environment CookieYes domain-mismatch notice.
+
 0j. **Agency FAQ rebuilt with premium UI/UX to match the inherited /faq page (owner feedback,
    2026-12-13, "this FAQ you did now is not having the fab features... check naara.app or the
    GitHub repo you will see how premium the general FAQ UI/UX and behavior looks like") — done.**

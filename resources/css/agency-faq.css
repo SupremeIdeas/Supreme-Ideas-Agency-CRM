@@ -19,7 +19,6 @@
     --af-yellow: #facc15;
     --af-amber: #eab308;
 
-    --af-grad-hero: linear-gradient(135deg, #1d1d1f 0%, #0c4a6e 55%, #0ea5e9 100%);
     --af-grad-text: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 60%, #facc15 100%);
     --af-grad-btn: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
     --af-grad-accent: linear-gradient(90deg, #0ea5e9, #3b82f6, #facc15);
@@ -54,50 +53,53 @@
     background-clip: text;
 }
 
-/* ---- HERO ---- */
+/* ---- HERO ----
+   Real-site pattern (home.blade.php / about.blade.php), not a gradient
+   banner: a flat --af-ink surface (identical in light/dark — this hero
+   is always "dark", like About's bg-agency-ink section) with two small,
+   soft corner blooms — never a loud diagonal three-stop gradient. */
 .agency-faq-page .af-hero {
     position: relative;
-    min-height: 68vh;
+    min-height: 56vh;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
     padding: 6.5rem 1.5rem 4.5rem;
     overflow: hidden; text-align: center;
-    background: var(--af-grad-hero);
+    background: var(--af-ink);
 }
 .agency-faq-page .af-hero-glow {
-    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 80%; height: 50%;
-    background: radial-gradient(ellipse at center bottom, rgba(14,165,233,0.22), transparent 70%);
+    position: absolute; top: -18%; right: -12%;
+    width: 26rem; height: 26rem; border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.26), transparent 70%);
+    filter: blur(70px);
     pointer-events: none;
 }
 .agency-faq-page .af-hero-glow-gold {
-    position: absolute; top: -10%; right: -5%; width: 45%; height: 45%;
-    background: radial-gradient(ellipse, rgba(250,204,21,0.18), transparent 65%);
+    position: absolute; bottom: -22%; left: -14%;
+    width: 22rem; height: 22rem; border-radius: 50%;
+    background: radial-gradient(circle, rgba(250,204,21,0.16), transparent 70%);
+    filter: blur(70px);
     pointer-events: none;
 }
 .agency-faq-page .af-hero-content {
     position: relative; z-index: 10; max-width: 54rem; width: 100%;
     display: flex; flex-direction: column; align-items: center; gap: 1.25rem;
 }
-/* Frosted glass panel behind the title/description — Apple HIG materials
-   rule: a deliberate accent on floating/overlay chrome, not page wallpaper. */
 .agency-faq-page .af-hero-copy {
-    display: flex; flex-direction: column; align-items: center; gap: 1rem;
-    padding: 1.75rem 2rem; border-radius: 28px; max-width: 44rem;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(18px) saturate(180%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 20px 50px -24px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+    max-width: 44rem;
 }
+/* Eyebrow pill — PILL RULE: plain solid background, never glass; on this
+   dark ink surface that's a white pill with dark ink text, fixed contrast. */
 .agency-faq-page .af-badge {
     display: inline-flex; align-items: center; gap: 0.55rem;
     padding: 0.4rem 1.1rem; border-radius: 999px;
-    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+    background: #ffffff;
     font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-    color: #fff;
+    color: var(--af-ink);
 }
 .agency-faq-page .af-badge-dot {
     width: 7px; height: 7px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--af-sky), var(--af-yellow));
-    box-shadow: 0 0 8px rgba(14,165,233,0.8);
+    background: linear-gradient(135deg, var(--af-sky), var(--af-amber));
     animation: afDotPulse 2.2s ease infinite;
 }
 @keyframes afDotPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.75); } }
@@ -112,8 +114,7 @@ html[data-a11y-pause="true"] .agency-faq-page .af-badge-dot { animation: none; }
 .agency-faq-page .af-hero-stats {
     display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
     padding: 0.55rem 1.4rem; border-radius: 999px;
-    background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
 }
 .agency-faq-page .af-stat { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; color: #fff; }
 .agency-faq-page .af-stat-icon {
@@ -124,19 +125,22 @@ html[data-a11y-pause="true"] .agency-faq-page .af-badge-dot { animation: none; }
 .agency-faq-page .af-stat strong { color: var(--af-yellow); font-weight: 700; }
 .agency-faq-page .af-stat-divider { width: 1px; height: 1.75rem; background: rgba(255,255,255,0.2); }
 
+/* Always-white, same as --af-white's light value: this box only ever sits
+   on the hero's fixed ink background, so it must not follow dark mode
+   (which would make it near-black on near-black and vanish). */
 .agency-faq-page .af-search-wrap { width: 100%; max-width: 40rem; }
 .agency-faq-page .af-search-inner {
-    display: flex; align-items: center; background: var(--af-white);
-    border: 1.5px solid var(--af-border); border-radius: 999px;
+    display: flex; align-items: center; background: #ffffff;
+    border: 1.5px solid rgba(14,165,233,0.16); border-radius: 999px;
     padding: 0.4rem 0.4rem 0.4rem 1.25rem;
     box-shadow: 0 8px 24px rgba(0,0,0,0.25);
 }
-.agency-faq-page .af-search-inner svg { width: 1rem; height: 1rem; color: var(--af-muted-2); flex-shrink: 0; margin-right: 0.6rem; }
+.agency-faq-page .af-search-inner svg { width: 1rem; height: 1rem; color: #8a9099; flex-shrink: 0; margin-right: 0.6rem; }
 .agency-faq-page .af-search-inner input {
     flex: 1; background: transparent; border: none; outline: none;
-    font-size: 0.9rem; color: var(--af-dark-text); padding: 0.6rem 0;
+    font-size: 0.9rem; color: var(--af-ink); padding: 0.6rem 0;
 }
-.agency-faq-page .af-search-inner input::placeholder { color: var(--af-muted-2); }
+.agency-faq-page .af-search-inner input::placeholder { color: #8a9099; }
 .agency-faq-page .af-search-btn {
     flex-shrink: 0; padding: 0.6rem 1.3rem; background: var(--af-grad-btn); color: #fff;
     font-weight: 700; font-size: 0.8rem; border-radius: 999px;
@@ -299,9 +303,13 @@ mark.af-mark { background: rgba(250,204,21,0.4); color: var(--af-sky-deep); padd
 }
 .agency-faq-page .af-btt.show { bottom: 1.5rem; opacity: 1; pointer-events: auto; }
 
-/* ---- DARK MODE (site convention: html.dark) ---- */
+/* ---- DARK MODE (site convention: html.dark) ----
+   #0A1420 is the real site's own global dark-surface token (home.blade.php's
+   dark:bg-[#0A1420], used 30+ times across the agency views) — reused here
+   instead of this file's own invented near-black so dark mode reads as one
+   consistent surface across pages, not a different shade per page. */
 html.dark .agency-faq-page {
-    --af-white: #0f1115; --af-off: #15171d; --af-muted: #a8adb5; --af-muted-2: #7d828b;
+    --af-white: #0A1420; --af-off: #0d1a2b; --af-muted: #a8adb5; --af-muted-2: #7d828b;
     --af-dark-text: #f3f4f6; --af-body-text: #cfd3da; --af-border: rgba(14,165,233,.22); --af-border-2: rgba(14,165,233,.1);
     --af-sky-5: rgba(14,165,233,.07); --af-sky-8: rgba(14,165,233,.1); --af-sky-12: rgba(14,165,233,.16);
 }
@@ -319,7 +327,7 @@ html.dark .agency-faq-page .af-faq-item[open] {
     background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(250,204,21,0.05));
     border-color: rgba(14,165,233,0.42);
 }
-html.dark .agency-faq-page .af-overlap { background: #0f1115; }
+html.dark .agency-faq-page .af-overlap { background: #0A1420; }
 html.dark .agency-faq-page .scrubf-node {
     background: rgba(255,255,255,0.04); border-color: rgba(14,165,233,0.2);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
@@ -332,18 +340,12 @@ html.dark .agency-faq-page .af-sidebar-link.active {
     background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(250,204,21,0.08));
     border-color: rgba(14,165,233,0.32);
 }
-html.dark .agency-faq-page .af-search-inner {
-    background: rgba(255,255,255,0.04); border-color: rgba(14,165,233,0.24);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px rgba(0,0,0,0.35);
-}
-html.dark .agency-faq-page .af-search-inner input { color: var(--af-dark-text); }
 
 @media (max-width: 768px) {
     .agency-faq-page .af-faq-summary { padding: 1.05rem 1.1rem; }
     .agency-faq-page .af-faq-answer { padding: 0 1.1rem 1.2rem; }
     .agency-faq-page .af-cta-section { padding: 3rem 1.25rem; margin: 2rem 1rem 4.5rem; }
-    .agency-faq-page .af-hero { min-height: 62vh; padding: 5.5rem 1.25rem 3.5rem; }
-    .agency-faq-page .af-hero-copy { padding: 1.35rem 1.5rem; }
+    .agency-faq-page .af-hero { min-height: auto; padding: 5.5rem 1.25rem 3.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
