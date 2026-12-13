@@ -9,6 +9,59 @@
 
 ## NEXT
 
+0a. **Agency site UI/UX redesign pass (owner request, 2026-12-13) — in progress.** Owner asked
+   for a genuine Playwright view of every page (ours, the real live site, and a Webflow
+   portfolio-template reference) before touching anything, then to pull real UI/UX patterns
+   from what was found. Did exactly that: incremental-scroll Playwright captures of our own
+   rebuild, the real `www.supremeideas.agency` (home, about-us, talk-to-us, on-demand,
+   mid-year-growth-accelerator, our-work), and the Webflow "Elvora" Portfolio & Agency template
+   (`elvora-ttm.webflow.io` — no specific Webflow URL was ever found in the conversation, so
+   this was used as a concrete stand-in; **still ask the owner for their actual reference URL
+   if they had one in mind** — it wasn't recovered after a context reset).
+   **Shipped from that research:**
+   - **Our Work grid rebuilt** to match the real site's actual pattern: gradient-wash cards
+     (blue→purple→pink→orange progression down the page) holding a white device-frame
+     screenshot, pill tags with icons, title + summary all visible by default — not the old
+     image-fills-card-with-hover-reveal-overlay design, which the real site doesn't use at all.
+   - **Home's 16-card flat service grid rebuilt** as a sticky grouped-category sidebar (7 groups)
+     + large detail panel that swaps per selection (Alpine), matching the real site's actual
+     layout. Kept every `#svc-*` anchor id (the mega menu deep-links to them) on the sidebar
+     buttons, and made the detail-panel column `position:absolute` with a fixed min-height so a
+     `#svc-*` deep link lands on the right spot instead of drifting once Alpine mounts — this
+     was a real bug during development (native hash-scroll fires before Alpine's x-cloak'd
+     panels un-collapse, landing on the wrong spot once JS reveals the matching one).
+   - **Found and fixed a genuine, site-wide, pre-existing bug** while investigating why the
+     header looked huge in every screenshot: `agency.blade.php`'s mega-menu chevron icon used
+     `<x-icon class="h-3.5 w-3.5 rotate-90 ..." :class="'hover:rotate-[270deg]'" />` — both a
+     static `class` AND a dynamic `:class` on the same `<x-icon>` component tag. Blade's own
+     colon-prefixed dynamic-prop binding (not Alpine's — this is a Blade component tag, so
+     Blade's compiler claims the colon first) evaluates `:class` as a raw PHP expression in the
+     *view's* scope and **wins over** the static `class=`, so the icon's sizing classes were
+     silently dropped and the SVG rendered at its browser-default replaced-element size
+     (~265×150px). That bloated the header to ~190px tall on every single agency page, and made
+     what should be a tiny dropdown chevron look like a giant ">" arrow between nav items
+     site-wide. Fixed by folding the hover state into one plain `class=` string (CSS `:hover`,
+     no dynamic binding needed) — header is back to a correct 64px everywhere. **Lesson: never
+     mix a static `class` attribute with a dynamic `:class`/`:foo` binding on the same
+     `<x-component>` tag — Blade's dynamic-prop colon syntax and Alpine's `:class` shorthand look
+     identical but are NOT the same mechanism, and Blade's wins on a component tag.**
+   - **Added the real site's secondary sticky sub-nav**: a dot-separated row of in-page
+     section jump-links that appears once scrolled past the hero. Wired into Home (service
+     categories) and About (Our Story/Principles/Our Process/Culture/Global Reach) via a new
+     `:sub-nav` prop on `<x-layouts.agency>` — pass an array of `['label' => ..., 'href' =>
+     '#anchor']` from any page to get one; omit it for pages that don't need it.
+   - **Growth Blueprint row** converted from a static 5-across grid to a real horizontal
+     scroll-snap carousel with round prev/next arrow buttons and a partial next card peeking at
+     the edge, matching the real site.
+   All four pushed and regression-screenshotted (desktop+mobile, every agency page) with no
+   issues found. **Not yet done from this same research pass** — lower priority, pick up next:
+   a scroll-progressive text-highlight treatment for "manifesto"-style body paragraphs (seen on
+   the real About page), and Growth Accelerator's live "recent activity" social-proof toast
+   widget (seen on the real site, nothing wired here). Home's `$services`/`$serviceGroups`/
+   `$blueprint` arrays live at the top of `resources/views/agency/home.blade.php` — not yet
+   admin-editable (same status as before this pass; `AgencyContent`/`AgencyNavLink` cover copy
+   and nav links, not these structured arrays).
+
 0. **Agency public site rebuild (owner request, 2026-12-13) — Batch 1 + Portfolio done, more to go.**
    Owner asked to pull the whole www.supremeideas.agency site (pages, mega menu, images, copy)
    into this app as its public front end, then followed up: "everything should be manageable in
