@@ -210,13 +210,52 @@ holds `slug`, `title`, `client_name`, `tags` (json), `summary`, `challenge`/`str
   (`/our-work/{slug}`, `App\Http\Controllers\PortfolioShowController`, with prev/next case nav).
   The Case Studies mega-menu column (`agency/partials/mega-menu-cs.blade.php`) links straight to
   real `agency.portfolio.show` routes now, not anchors into the Our Work page.
-- **Still NOT admin-editable (explicitly deferred, not an oversight):** the mega-menu labels/
-  links, the footer's link columns, and the hero/section copy on the 6 static pages (Home, About,
-  Contact, On-Demand, Growth Accelerator, Talk To Us) are still hard-coded Blade — only the
-  Portfolio/case-study content is DB-driven so far. Making the rest of "everything" admin-editable
-  (most likely via a simple key-value `SiteContent`-style settings panel scoped to the agency
-  layout, not NaaraSim's eSIM-specific `SiteContent`/Section Builder) is the next increment of
-  this same owner instruction — do it as its own phase, don't assume it's covered.
+### Site content and navigation are now admin-manageable (owner request, 2026-12-13, done)
+
+Following "everything should be manageable in admin dashboard," the mega menu, footer, and the
+hero section of all 6 static pages (Home, About, Contact/Talk-To-Us, On-Demand, Growth
+Accelerator) are now DB-driven, not hard-coded Blade. Two parallel systems, deliberately kept
+separate since they solve different shapes of content:
+
+- **`App\Support\AgencyContent`** — a key/value override store for freeform hero/footer *copy*
+  (strings): eyebrow/title/subtitle/body/CTA-label per page, plus the footer's
+  tagline/addresses/operator-line/copyright-suffix. A single `fields()` registry (key → label/
+  group/type/default) drives both the blade views (`AgencyContent::get($key)`) and the admin
+  form — one input per field, grouped by page, at `App\Livewire\Admin\AgencyContentManager`
+  (`/{adminPath}/agency-content`). An unedited install renders identically to before, since
+  every key has a hardcoded default; `agency_content_blocks` only stores overrides.
+  **Dot-notation trap (read before touching this component):** `wire:model="values.{{ $key }}"`
+  where `$key` itself contains dots (e.g. `home.hero.title`) makes Livewire bind to a *nested*
+  array path, not a flat array key — `$values['home']['hero']['title']`, not
+  `$values['home.hero.title']`. Built wrong once: inputs displayed the right text via their
+  `placeholder` attribute (which looks almost identical to a real filled value) while the real
+  bound `value` was empty, so any admin edit would be silently discarded on save — caught only
+  by a Playwright DOM check comparing `el.value` against the screenshot, not by the screenshot
+  alone. `mount()`/`save()` must build/read `$this->values` as a genuinely nested array via
+  `Illuminate\Support\Arr::set()`/`Arr::get()`, never index it with a dotted string.
+- **`App\Models\AgencyNavLink`** — one generic repeatable-link-list model/table (not one table
+  per column), with a `group` string column and a `GROUPS` const metadata map (label,
+  `has_description`, `icon_type`: image/sprite/none). Replaced the hardcoded PHP arrays in the
+  mega-menu partials and footer partial. Groups: `services` and `legal` are each **shared**
+  between the mega-menu and footer columns that already duplicated the same list on the live
+  site (edit once, both places update); `mega_agency`/`mega_communities`/`mega_more` are the
+  mega-menu "Agency" column's 3 sub-groups; `footer_agency` is the footer's own, separately
+  composed "Agency" column (kept distinct on purpose — its real content genuinely differs);
+  `social` is the footer's social icons (`icon_type: 'sprite'`, an icon-sprite name, not an
+  upload). Admin CRUD at `App\Livewire\Admin\AgencyNavManager` (`/{adminPath}/agency-navigation`,
+  group-tabbed). Seeded via `AgencyNavLinkSeeder` with the exact pre-existing hardcoded content,
+  so behavior is unchanged until an admin edits something.
+- **Deliberately still hard-coded, not an oversight:** the mega-menu's two promo banner cards
+  ("Supreme Ideas On Demand", "Apply For The Growth Accelerator") — unique card markup (image +
+  badge), not a plain link-list item, so not modeled as nav-link rows. The footer's own "What We
+  Do" column keeps an extra static "Supreme Ideas On Demand" line appended after its DB-driven
+  loop for the same reason. Body-section copy *below* each page's hero (not the hero itself) is
+  still hard-coded Blade — a further increment of this same instruction, not yet started; a
+  simple key-value settings panel (same shape as `AgencyContent`, not NaaraSim's eSIM-specific
+  `SiteContent`/Section Builder) is the likely approach when that's picked up.
+- Both admin screens live under "More Apps" in the admin header (top-right grid icon), same as
+  Portfolio — they do not appear in the primary left sidebar; that's existing behavior, not a
+  routing bug.
 - **Use Playwright for a real visual check, not just curl/HTTP-status smoke tests**, whenever a
   page layout or admin CRUD view changes — curl only proves the route didn't 500; it would never
   have caught the broken cover-image path above. Screenshot at desktop + mobile; a `fullPage`

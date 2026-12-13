@@ -24,8 +24,8 @@
     <section class="bg-navy py-20 text-white">
         <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
             <div>
-                <h1 class="text-4xl font-black leading-tight sm:text-5xl">Your Creative Partner, On Demand.</h1>
-                <p class="mt-4 text-slate-300">An integrated team of designers, developers and storytellers — embedded in your business on a flat monthly retainer.</p>
+                <h1 class="text-4xl font-black leading-tight sm:text-5xl">{{ \App\Support\AgencyContent::get('on_demand.hero.title') }}</h1>
+                <p class="mt-4 text-slate-300">{{ \App\Support\AgencyContent::get('on_demand.hero.body') }}</p>
             </div>
             <img src="{{ asset('images/agency/on-demand/hero-integration.webp') }}" alt="Integration not isolation" class="rounded-2xl">
         </div>

@@ -16,9 +16,9 @@
 
     <section class="bg-navy py-20 text-white">
         <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
-            <h1 class="text-4xl font-black sm:text-5xl">Ready to Transform Your Brand?</h1>
-            <p class="mt-4 text-slate-300">AI agents, infrastructure overhauls, and brand work all start here.</p>
-            <a href="#project-form" class="mt-8 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-navy transition hover:brightness-110">Start Your Project Onboarding</a>
+            <h1 class="text-4xl font-black sm:text-5xl">{{ \App\Support\AgencyContent::get('contact.hero.title') }}</h1>
+            <p class="mt-4 text-slate-300">{{ \App\Support\AgencyContent::get('contact.hero.body') }}</p>
+            <a href="#project-form" class="mt-8 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-navy transition hover:brightness-110">{{ \App\Support\AgencyContent::get('contact.hero.cta_label') }}</a>
         </div>
     </section>
 

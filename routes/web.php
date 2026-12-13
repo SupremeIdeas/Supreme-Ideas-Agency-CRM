@@ -860,6 +860,8 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/credits', Credits::class)->name('credits');
             Route::get('/journey-goals', JourneyGoals::class)->name('journey-goals');
             Route::get('/portfolio', PortfolioManager::class)->name('portfolio');
+            Route::get('/agency-content', \App\Livewire\Admin\AgencyContentManager::class)->name('agency-content');
+            Route::get('/agency-navigation', \App\Livewire\Admin\AgencyNavManager::class)->name('agency-navigation');
             Route::get('/journey-studio', \App\Livewire\JourneyEngine\Studio::class)->name('journey-studio');
             Route::get('/social-hunt', SocialHunt::class)->name('social-hunt');
             Route::get('/brand-directory', BrandDirectory::class)->name('brand-directory');

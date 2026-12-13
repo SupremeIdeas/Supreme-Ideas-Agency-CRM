@@ -31,12 +31,15 @@
    rendered the raw `cover_image`/`gallery` column values instead of going through
    `Portfolio::resolveUrl()`/the `cover_url`/`gallery_urls` accessors, 404ing every seeded (as
    opposed to admin-uploaded) image; curl/HTTP-status smoke tests never would have caught this.
-   **Still to build**: the 8 individual service detail pages (currently anchor into Home's
-   `#services` grid instead), the 8 legal policy pages' real text (never fabricate legal copy),
-   and — the next increment of "everything should be manageable" — making the mega-menu labels/
-   links, footer columns, and hero/section copy on the 6 static pages admin-editable too (only
-   Portfolio content is DB-driven so far; see CLAUDE.md's Portfolio section for the deferral
-   note). The contact form on `/contact` is still presentational only, no backend wired yet.
+   **The mega menu, footer, and hero copy on all 6 static pages are now admin-editable too**
+   (owner request, 2026-12-13, done — see CLAUDE.md's "Site content and navigation are now
+   admin-manageable" section for the full design). **Still to build**: the 8 individual service
+   detail pages (currently anchor into Home's `#services` grid instead), the 8 legal policy
+   pages' real text (never fabricate legal copy), and a key-value settings panel for the
+   remaining non-hero section copy on the 6 static pages (the hero is covered; body sections
+   below it are still hard-coded Blade — a further increment of the same owner instruction, not
+   yet started). The contact form on `/contact` is still presentational only, no backend wired
+   yet.
 1. **Continue Phase 6 (Cohurt — Funding, Approval & License Issuance Loop)** —
    `docs/blueprint/SupremeIdeasCRM_Phase6_CohurtFundingLicensing.md`. Builds the funding math,
    admin approval, and license-key issuance directly on `cohurt_groups`/`cohurt_group_members`
@@ -78,6 +81,29 @@
 
 ## DONE
 
+- **Agency site content + navigation made admin-editable (owner request, 2026-12-13).** Mega
+  menu, footer, and the hero section of all 6 static pages are now DB-driven, not hard-coded
+  Blade — the next increment after Portfolio of "everything should be manageable in admin
+  dashboard." Two new systems: `App\Support\AgencyContent` (key/value copy-override store with
+  a single `FIELDS` registry — hero eyebrow/title/subtitle/body/CTA labels per page, plus
+  footer tagline/addresses/operator line/copyright suffix; unedited install renders identically
+  since every key has a hardcoded default, only overrides live in `agency_content_blocks`) and
+  `App\Models\AgencyNavLink` (one generic repeatable-link-list model/table with a `group`
+  column and a `GROUPS` metadata map, replacing the hardcoded PHP arrays in the mega-menu
+  partials and footer partial). Admin screens: `AgencyContentManager`
+  (`/{adminPath}/agency-content`) and `AgencyNavManager` (`/{adminPath}/agency-navigation`,
+  group-tabbed CRUD), both under "More Apps" in the admin header like Portfolio. Seeded via
+  `AgencyNavLinkSeeder` with the exact pre-existing hardcoded content so behavior is unchanged
+  until an admin edits something. **Caught and fixed a real Livewire bug along the way**:
+  `wire:model="values.{{ $key }}"` where `$key` itself contains dots (e.g. `home.hero.title`)
+  binds Livewire to a *nested* array path, not a flat key — inputs displayed the right text via
+  their `placeholder` (which looks almost identical to a real value) while the actual bound
+  `value` was empty, so any admin edit would have been silently discarded on save. Fixed by
+  building `$this->values` as a genuinely nested array (`Arr::set`/`Arr::get`), not a flat one
+  keyed by dotted strings — this exact trap is documented in `AgencyContentManager`'s class
+  docblock as a standing warning. Verified with a full Playwright round-trip (edit a hero field
+  → save → confirm it's live on the public page → revert; add a nav link → confirm it appears
+  in the live footer), zero console errors.
 - **Phase 5: Cohurt — Groups & WhatsApp-style Collaboration Layer (2026-12-12).**
   - **This phase's own §0 already corrects an earlier phase's mistake** — Phase 1's blueprint
     named `app/Services/WhatsApp` as the reuse target for Cohurt's chat UI; Phase 5's §0 found

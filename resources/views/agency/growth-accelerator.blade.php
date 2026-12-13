@@ -30,14 +30,14 @@
 
     <section class="bg-navy py-20 text-white">
         <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-            <h1 class="text-4xl font-black leading-tight sm:text-5xl">The Complete Digital Engine Your Business Needs to Scale.</h1>
-            <p class="mt-4 text-lg text-slate-300">Turn your online presence into a scalable client and customer-generation system.</p>
+            <h1 class="text-4xl font-black leading-tight sm:text-5xl">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.title') }}</h1>
+            <p class="mt-4 text-lg text-slate-300">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.body') }}</p>
             <div class="mt-8 grid grid-cols-3 gap-6">
-                <div><p class="text-3xl font-black text-accent">3X</p><p class="text-xs text-slate-400">Sales Growth Achieved</p></div>
-                <div><p class="text-3xl font-black text-accent">211%</p><p class="text-xs text-slate-400">Average ROI</p></div>
-                <div><p class="text-3xl font-black text-accent">5X</p><p class="text-xs text-slate-400">Faster Acquisition</p></div>
+                <div><p class="text-3xl font-black text-accent">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat1_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat1_label') }}</p></div>
+                <div><p class="text-3xl font-black text-accent">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat2_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat2_label') }}</p></div>
+                <div><p class="text-3xl font-black text-accent">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat3_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.stat3_label') }}</p></div>
             </div>
-            <a href="#apply" class="mt-8 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-navy transition hover:brightness-110">Apply Now</a>
+            <a href="#apply" class="mt-8 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-navy transition hover:brightness-110">{{ \App\Support\AgencyContent::get('growth_accelerator.hero.cta_label') }}</a>
         </div>
     </section>
 

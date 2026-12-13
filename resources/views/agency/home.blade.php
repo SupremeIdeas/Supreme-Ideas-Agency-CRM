@@ -31,13 +31,13 @@
     <section class="relative overflow-hidden bg-navy text-white">
         <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
             <div>
-                <span class="inline-flex rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">Build Your Brand</span>
-                <h1 class="mt-5 text-4xl font-black leading-tight sm:text-5xl">Be Seen. Be Understood. Be Chosen.</h1>
-                <p class="mt-4 text-lg font-semibold text-slate-200">Your Brand Isn't Weak — It's Not Translating.</p>
-                <p class="mt-4 max-w-lg text-slate-400">Most businesses don't lose customers because their product is weak. They lose them because their website, brand and marketing never add up to one clear story — so visitors leave confused instead of convinced. We fix that in under 72 hours of strategic transformation.</p>
+                <span class="inline-flex rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">{{ \App\Support\AgencyContent::get('home.hero.eyebrow') }}</span>
+                <h1 class="mt-5 text-4xl font-black leading-tight sm:text-5xl">{{ \App\Support\AgencyContent::get('home.hero.title') }}</h1>
+                <p class="mt-4 text-lg font-semibold text-slate-200">{{ \App\Support\AgencyContent::get('home.hero.subtitle') }}</p>
+                <p class="mt-4 max-w-lg text-slate-400">{{ \App\Support\AgencyContent::get('home.hero.body') }}</p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('agency.coming-soon', 'guides') }}" class="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-white/40">Growth Overview</a>
-                    <a href="{{ route('agency.growth-accelerator') }}" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-navy transition hover:brightness-110">Apply Now</a>
+                    <a href="{{ route('agency.coming-soon', 'guides') }}" class="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-white/40">{{ \App\Support\AgencyContent::get('home.hero.cta_primary_label') }}</a>
+                    <a href="{{ route('agency.growth-accelerator') }}" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-navy transition hover:brightness-110">{{ \App\Support\AgencyContent::get('home.hero.cta_secondary_label') }}</a>
                 </div>
             </div>
             <img src="{{ asset('images/agency/home/hero-72-hours.webp') }}" alt="72 Hours of Strategic Transformation" class="w-full rounded-2xl">

@@ -27,18 +27,18 @@
 
     <section class="bg-navy py-20 text-white">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <span class="inline-flex rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">Supreme Ideas Agency — Est. 2019</span>
-            <h1 class="mt-5 max-w-2xl text-4xl font-black leading-tight sm:text-5xl">We Don't Do Boring Work.</h1>
-            <p class="mt-4 max-w-xl text-slate-300">Founded in Onitsha, Supreme Ideas is a global creative agency focused on clarity and growth — helping businesses say what they actually do, clearly enough that customers choose them.</p>
+            <span class="inline-flex rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">{{ \App\Support\AgencyContent::get('about.hero.eyebrow') }}</span>
+            <h1 class="mt-5 max-w-2xl text-4xl font-black leading-tight sm:text-5xl">{{ \App\Support\AgencyContent::get('about.hero.title') }}</h1>
+            <p class="mt-4 max-w-xl text-slate-300">{{ \App\Support\AgencyContent::get('about.hero.body') }}</p>
             <div class="mt-8 grid max-w-xl grid-cols-4 gap-4 text-center">
-                <div><p class="text-2xl font-black text-accent">7+</p><p class="text-xs text-slate-400">Years</p></div>
-                <div><p class="text-2xl font-black text-accent">7</p><p class="text-xs text-slate-400">Countries</p></div>
-                <div><p class="text-2xl font-black text-accent">98%</p><p class="text-xs text-slate-400">Satisfaction</p></div>
-                <div><p class="text-2xl font-black text-accent">12+</p><p class="text-xs text-slate-400">Industries</p></div>
+                <div><p class="text-2xl font-black text-accent">{{ \App\Support\AgencyContent::get('about.hero.stat1_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat1_label') }}</p></div>
+                <div><p class="text-2xl font-black text-accent">{{ \App\Support\AgencyContent::get('about.hero.stat2_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat2_label') }}</p></div>
+                <div><p class="text-2xl font-black text-accent">{{ \App\Support\AgencyContent::get('about.hero.stat3_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat3_label') }}</p></div>
+                <div><p class="text-2xl font-black text-accent">{{ \App\Support\AgencyContent::get('about.hero.stat4_value') }}</p><p class="text-xs text-slate-400">{{ \App\Support\AgencyContent::get('about.hero.stat4_label') }}</p></div>
             </div>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ route('agency.talk-to-us') }}" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-navy transition hover:brightness-110">Start a Project</a>
-                <a href="{{ route('agency.our-work') }}" class="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-white/40">See Our Work</a>
+                <a href="{{ route('agency.talk-to-us') }}" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-navy transition hover:brightness-110">{{ \App\Support\AgencyContent::get('about.hero.cta_primary_label') }}</a>
+                <a href="{{ route('agency.our-work') }}" class="rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-white/40">{{ \App\Support\AgencyContent::get('about.hero.cta_secondary_label') }}</a>
             </div>
         </div>
     </section>

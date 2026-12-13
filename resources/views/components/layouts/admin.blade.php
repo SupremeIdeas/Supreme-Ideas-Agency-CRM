@@ -46,6 +46,8 @@
         $more[] = ['route' => 'admin.credits', 'label' => 'NaaraCredits', 'icon' => 'gift'];
         $more[] = ['route' => 'admin.journey-goals', 'label' => 'Journey Goals', 'icon' => 'star'];
         $more[] = ['route' => 'admin.portfolio', 'label' => 'Portfolio', 'icon' => 'briefcase'];
+        $more[] = ['route' => 'admin.agency-content', 'label' => 'Agency Site Content', 'icon' => 'star'];
+        $more[] = ['route' => 'admin.agency-navigation', 'label' => 'Agency Navigation', 'icon' => 'link'];
         $more[] = ['route' => 'admin.social-hunt', 'label' => 'Social Hunt', 'icon' => 'star'];
         $more[] = ['route' => 'admin.brand-directory', 'label' => 'Brand Directory', 'icon' => 'grid'];
         $more[] = ['route' => 'admin.gift-cards', 'label' => 'Naara Gift', 'icon' => 'gift'];
