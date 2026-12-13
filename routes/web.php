@@ -193,6 +193,15 @@ Route::get('/our-work', fn () => view('agency.our-work', [
 ]))->name('agency.our-work');
 Route::get('/our-work/{slug}', \App\Http\Controllers\PortfolioShowController::class)
     ->where('slug', '[a-z0-9-]+')->name('agency.portfolio.show');
+// Real blog/articles (owner request, 2026-12-13: "make sure all our blog and articles are
+// exactly context") — 29 real posts (AgencyBlogPost, seeded from the live site's own blog
+// archive). NOT '/blog' — that's NaaraSim's own inherited eSIM-flavoured marketing blog,
+// untouched and unrelated.
+Route::get('/blog-insights', fn () => view('agency.blog-index', [
+    'posts' => \App\Models\AgencyBlogPost::published()->ordered()->get(),
+]))->name('agency.blog.index');
+Route::get('/blog-insights/{slug}', \App\Http\Controllers\AgencyBlogShowController::class)
+    ->where('slug', '[a-z0-9-]+')->name('agency.blog.show');
 Route::get('/on-demand', fn () => view('agency.on-demand'))->name('agency.on-demand');
 Route::get('/mid-year-growth-accelerator', fn () => view('agency.growth-accelerator'))->name('agency.growth-accelerator');
 // Real FAQ knowledge base (owner request, 2026-12-13: "please this our general FAQ in
@@ -882,6 +891,7 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/agency-navigation', \App\Livewire\Admin\AgencyNavManager::class)->name('agency-navigation');
             Route::get('/agency-services', \App\Livewire\Admin\AgencyServiceManager::class)->name('agency-services');
             Route::get('/agency-faq', \App\Livewire\Admin\AgencyFaqManager::class)->name('agency-faq');
+            Route::get('/agency-blog', \App\Livewire\Admin\AgencyBlogManager::class)->name('agency-blog');
             Route::get('/resource-library', \App\Livewire\Admin\ResourceLibraryManager::class)->name('resource-library');
             Route::get('/journey-studio', \App\Livewire\JourneyEngine\Studio::class)->name('journey-studio');
             Route::get('/social-hunt', SocialHunt::class)->name('social-hunt');

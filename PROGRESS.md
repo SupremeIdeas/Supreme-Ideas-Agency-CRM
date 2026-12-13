@@ -9,6 +9,88 @@
 
 ## NEXT
 
+0i. **Real blog/articles built at /blog-insights — 29 real posts (owner request, 2026-12-13,
+   "make sure all our blog and articles are exactly context") — done.** The user explicitly
+   chose "Full match" scope via a clarifying question: crawl the live site's full blog archive,
+   find every real post, build a model + admin CRUD (same pattern as Portfolio/Resources/
+   Services/FAQ), seed all real posts with real images, build index + detail pages.
+   - **Discovery, not a guess**: crawled all 3 pages of `supremeideas.agency/blog` (pagination
+     confirmed — `page/4` 404s), extracted every internal post link via `grep`/`sed`, filtered
+     out known non-post slugs (services, portfolio, policy, utility pages) — arrived at exactly
+     29 real posts, not an assumed round number.
+   - **Two post-template eras, both handled**: Elementor posts (`data-widget_type="text-editor"`
+     widgets hold the body) and older/legacy posts predating the Elementor template (plain
+     WP block-editor HTML directly in `.entry-content`, zero Elementor widgets) — the extraction
+     script tries Elementor first, falls back to raw `.entry-content` when no widgets are found.
+     One post (`rebranding-redefined-...`) needed the fallback; confirmed its body now extracts
+     cleanly (a full article, not empty).
+   - **Real taxonomy, not a guessed sidebar list**: categories come from the article's own WP
+     `category-*` CSS classes on each post — 11 raw slugs, 9 "specific" ones shown as filter
+     pills (`AgencyBlogPost::CATEGORY_LABELS`), excluding the umbrella
+     (`startup-and-growth-architecture`) and WP-noise (`uncategorized`) slugs. An earlier,
+     unconfirmed scrape of a "TOPICS" sidebar text list didn't match anything on the rendered
+     pages and was discarded in favor of this directly-observed taxonomy.
+   - **Cloudflare email obfuscation decoded, not left as garbage text**: two posts had
+     `__cf_email__` anchors (`[email protected]` placeholder text without Cloudflare's own JS
+     decoder) used as illustrative example addresses in the prose — decoded via the standard
+     XOR scheme and inlined as plain text before seeding, instead of shipping literal
+     "[email&#160;protected]" to readers.
+   - **One missing image, handled with judgment, not a shortcut**: `rebranding-redefined-...` has
+     no real featured image on the live site; its only fallback (`og:image`) was a generic
+     screenshot of the site's own homepage, not a photo relevant to the article — confirmed by
+     actually opening the downloaded file, not just trusting the URL. Reused an already-committed,
+     genuinely on-brand asset instead (`images/agency/home/interstitial-brand-system.webp`, a real
+     branding/positioning infographic) rather than ship the irrelevant screenshot or fetch an
+     unrelated new stock photo. Verified via Playwright screenshot that the substitution reads as
+     a strong content fit, not a placeholder.
+   - **Schema**: `agency_blog_posts` (slug/title/excerpt/body/cover_image/categories json/author/
+     published_at/featured/sort_order/published) — categories are a flat JSON array, not a join
+     table, mirroring `Portfolio.tags`'s precedent that a handful of tags per row doesn't need
+     full normalization. `AgencyBlogPost` model, distinct from NaaraSim's own inherited
+     `blog_posts`/`Blog`/`Posts` (40 eSIM-flavored marketing posts at `/blog`, untouched).
+   - **Seed format reused an existing precedent, not inline PHP arrays**: each post is a real
+     HTML file with a small front-matter block in `database/seeders/agency_blog_posts/`, same
+     shape as the existing master-only `MasterMarketingBlogSeeder`'s markdown-file convention —
+     appropriate here because post bodies run 6,700–32,400 characters each, far too large for a
+     readable inline PHP array literal the way `AgencyFaqSeeder` could get away with for Q&A text.
+   - **Admin body field is a plain textarea, not Trix**: investigated reusing the Trix rich-text
+     editor already wired into Email Broadcast (`resources/js/email-composer.js`) — it's a bespoke
+     component built specifically for that screen's own inline-image-upload and deep-link-picker
+     needs. Blog posts are seeded with already-clean extracted HTML and don't need that, so the
+     body field matches `AgencyFaqItem::answer`'s simpler "admin-trusted raw HTML, no rich editor"
+     convention instead.
+   - **No `prose` typography plugin installed in this fork** (confirmed: `tailwind.config.js`
+     has `plugins: []`, no `@tailwindcss/typography` in `package.json` — the one existing
+     `class="prose"` reference, in the admin Email Broadcast Trix editor, is a silent no-op).
+     Added a scoped `.blog-article` typography block to `resources/css/agency-brand.css` instead,
+     covering exactly the real scraped posts' own tag set (p/h2/h3/ul/ol/li/strong/em/blockquote/
+     hr) in both light and dark mode.
+   - **Admin CRUD**: `Admin\AgencyBlogManager` (`/{adminPath}/agency-blog`, "More Apps" grid) —
+     close adaptation of `PortfolioManager` (list/create/edit/delete/reorder/publish-toggle/
+     featured-toggle, cover upload via `MediaStorage`), with a category checkbox group instead of
+     a tags CSV field.
+   - **Public pages**: `/blog-insights` (NOT `/blog` — that's NaaraSim's own inherited route,
+     untouched) is the index — hero, Alpine-driven live search + category filter pills (same
+     wire:navigate consideration as the FAQ page: Alpine re-binds on `livewire:navigated`, a plain
+     `<script>` wouldn't), a featured-posts spotlight row, then the full grid *excluding* featured
+     posts (a duplication bug — featured posts appearing in both the spotlight row and the main
+     grid — was caught and fixed before commit via a Playwright screenshot, not left in). Detail
+     page at `/blog-insights/{slug}` (`AgencyBlogShowController`, mirrors `PortfolioShowController`'s
+     prev/next pattern) adds a related-posts row (shared category, same-category `whereJsonContains`
+     query) and full article render.
+   - **Verification**: `npm run build` clean; curled all 29 real post slugs individually (all 200,
+     none missing); curled a nonexistent slug (404, confirmed `firstOrFail`); curled the full
+     regression set (home/about/our-work/on-demand/growth-accelerator/FAQ/blog-insights/talk-to-us,
+     all 200, no breakage); confirmed the "Blogs And Insights" dead mega-menu/footer link
+     (previously `/resources/blog`, a coming-soon stub) now resolves to `/blog-insights` via a
+     rendered-HTML grep of the home page; admin CRUD verified credential-free via `tinker` +
+     `Auth::loginUsingId()` (admin login is still broken in this dev environment, unrelated to
+     this feature, not touched) — full edit/save/revert and publish-toggle/revert round trips,
+     both confirmed persisted and then confirmed reverted; Playwright screenshots across
+     desktop/mobile × light/dark confirmed correct rendering, zero console/page errors, working
+     live search (narrows both pills and grid), and the one image-substitution decision reading
+     as a genuine content fit rather than a placeholder.
+
 0h. **Real FAQ knowledge base built at /frequently-asked-question (owner request, 2026-12-13,
    "please this our general FAQ in supremeideas.agency, I hope you know in this code base we
    have the same UI/UX we can just swap context to supreme ideas own") — done.** The mega-menu/

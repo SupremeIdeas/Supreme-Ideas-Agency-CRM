@@ -53,7 +53,7 @@ class AgencyNavLinkSeeder extends Seeder
         // mega_agency — mega-menu "Agency" column, "Agency" sub-group.
         foreach ([
             ['About Us', '/about', "See why we do what we do (and why we're better than the other guys).", 'images/agency/shared/menu-about-us.webp'],
-            ['Blogs And Insights', '/resources/blog', null, 'images/agency/shared/menu-blogs.webp'],
+            ['Blogs And Insights', '/blog-insights', null, 'images/agency/shared/menu-blogs.webp'],
             ['FAQ', '/frequently-asked-question', null, 'images/agency/shared/menu-faq.webp'],
             ['Career', '/resources/career', 'Wanna join the chaotic good team? See open spots.', 'images/agency/shared/menu-careers.webp'],
         ] as $i => [$label, $href, $desc, $icon]) {
@@ -88,7 +88,7 @@ class AgencyNavLinkSeeder extends Seeder
             ['About', '/about'],
             ['Contacts', '/talk-to-us'],
             ['Become A Partners', '/resources/become-a-partner'],
-            ['Blog & Insights', '/resources/blog'],
+            ['Blog & Insights', '/blog-insights'],
             ['FAQ', '/frequently-asked-question'],
             ['Career', '/resources/career'],
             ['Client & Customer Story', '/resources/client-stories'],
