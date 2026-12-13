@@ -139,19 +139,35 @@
         </div>
     </section>
 
-    {{-- Growth Blueprint --}}
-    <section class="bg-slate-50 py-20 dark:bg-white/5">
+    {{-- Growth Blueprint — real-site pattern (confirmed via Playwright): a
+         horizontal arrow-nav carousel with a partial next card peeking at the
+         edge, not a static 5-across row. --}}
+    <section class="bg-slate-50 py-20 dark:bg-white/5"
+              x-data="{ scrollTrack(dir) { this.$refs.blueprintTrack.scrollBy({ left: dir * this.$refs.blueprintTrack.clientWidth * 0.8, behavior: 'smooth' }); } }">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-            <div class="mx-auto max-w-2xl text-center">
-                <h2 class="text-3xl font-bold text-slate-900 dark:text-white">The Growth Blueprint</h2>
-                <p class="mt-3 text-slate-500 dark:text-slate-400">Explore how our integrated systems drive real results.</p>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">The Growth Blueprint</h2>
+                    <p class="mt-3 text-slate-500 dark:text-slate-400">Explore how our integrated systems drive real results.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" @click="scrollTrack(-1)" aria-label="Previous"
+                            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 text-slate-500 transition hover:border-primary hover:text-primary dark:border-white/20 dark:text-slate-300">
+                        <x-icon name="arrow-left" class="h-4 w-4" />
+                    </button>
+                    <button type="button" @click="scrollTrack(1)" aria-label="Next"
+                            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 text-slate-500 transition hover:border-primary hover:text-primary dark:border-white/20 dark:text-slate-300">
+                        <x-icon name="arrow-right" class="h-4 w-4" />
+                    </button>
+                </div>
             </div>
-            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            <div x-ref="blueprintTrack"
+                 class="[&::-webkit-scrollbar]:hidden mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none]">
                 @foreach ($blueprint as $b)
-                    <a href="{{ $b['href'] }}" class="group overflow-hidden rounded-2xl border border-slate-200/70 bg-white transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-[#0A1420]">
-                        <img src="{{ asset('images/agency/home/'.$b['img'].'.webp') }}" alt="{{ $b['title'] }}" class="h-28 w-full object-cover">
-                        <div class="p-4">
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">{{ $b['title'] }}</h3>
+                    <a href="{{ $b['href'] }}" class="group w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200/70 bg-white transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-[#0A1420] sm:w-[46%] lg:w-[23%]">
+                        <img src="{{ asset('images/agency/home/'.$b['img'].'.webp') }}" alt="{{ $b['title'] }}" class="h-36 w-full object-cover">
+                        <div class="p-5">
+                            <h3 class="font-bold text-slate-900 dark:text-white">{{ $b['title'] }}</h3>
                             <span class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary">{{ $b['cta'] }} <x-icon name="arrow-right" class="h-3 w-3 transition group-hover:translate-x-0.5" /></span>
                         </div>
                     </a>
