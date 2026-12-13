@@ -54,10 +54,16 @@
 }
 
 /* ---- HERO ----
-   Real-site pattern (home.blade.php / about.blade.php), not a gradient
-   banner: a flat --af-ink surface (identical in light/dark — this hero
-   is always "dark", like About's bg-agency-ink section) with two small,
-   soft corner blooms — never a loud diagonal three-stop gradient. */
+   Base pattern still home/about.blade.php's flat --af-ink surface (never a
+   loud diagonal gradient banner), now textured per two real Webflow
+   showcase references researched directly (webflow.com/made-in-webflow,
+   "Floating Dots" + Jasper.ai's grid pattern) rather than guessed from
+   memory: a faint structural grid (Jasper) fading toward the edges, plus a
+   scattered dot/star constellation (Floating Dots' "interactive particle
+   background") — both pure CSS, static, no canvas/JS — under the existing
+   brand-colour corner blooms. Everything stays very low-opacity so it
+   reads as texture, not noise, the way both references do against their
+   own black backgrounds. */
 .agency-faq-page .af-hero {
     position: relative;
     min-height: 56vh;
@@ -66,11 +72,30 @@
     overflow: hidden; text-align: center;
     background: var(--af-ink);
 }
+.agency-faq-page .af-hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 40%, transparent 85%);
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 40%, transparent 85%);
+}
+.agency-faq-page .af-hero::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+        radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1.6px),
+        radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1.6px);
+    background-size: 170px 170px, 110px 110px;
+    background-position: 0 0, 55px 70px;
+    opacity: 0.6;
+}
 .agency-faq-page .af-hero-glow {
     position: absolute; top: -18%; right: -12%;
     width: 26rem; height: 26rem; border-radius: 50%;
     background: radial-gradient(circle, rgba(14,165,233,0.26), transparent 70%);
     filter: blur(70px);
+    mix-blend-mode: screen;
     pointer-events: none;
 }
 .agency-faq-page .af-hero-glow-gold {
@@ -78,6 +103,7 @@
     width: 22rem; height: 22rem; border-radius: 50%;
     background: radial-gradient(circle, rgba(250,204,21,0.16), transparent 70%);
     filter: blur(70px);
+    mix-blend-mode: screen;
     pointer-events: none;
 }
 .agency-faq-page .af-hero-content {

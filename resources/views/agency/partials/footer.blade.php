@@ -24,8 +24,14 @@
 
 {{-- "Start A Project" CTA — the real image itself carries the "Click To Start
      A Project" copy baked in; the live DOM has no link wrapper on it, so this
-     wraps it in a real click target instead of leaving it inert. --}}
-<section class="relative isolate -mt-8 rounded-t-[30px] bg-white py-14 sm:py-20">
+     wraps it in a real click target instead of leaving it inert.
+     dark:bg-[#0A1420] (owner feedback, 2026-12-13: a stark bg-white sheet with
+     no dark variant, sandwiched between two bg-agency-ink sections, read as a
+     jarring white gap in dark mode) — the site's real global dark surface, kept
+     distinct from the agency-ink sections above/below it so the rounded-corner
+     seam still has two different colours to reveal, per the THEME VISUAL
+     REBUILD seam rule. --}}
+<section class="relative isolate -mt-8 rounded-t-[30px] bg-white py-14 dark:bg-[#0A1420] sm:py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
         <a href="{{ route('agency.talk-to-us') }}"
            class="group block overflow-hidden rounded-[28px] shadow-xl shadow-slate-900/10 transition hover:shadow-2xl hover:shadow-slate-900/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-agency-sky/40">

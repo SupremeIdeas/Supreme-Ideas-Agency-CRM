@@ -9,6 +9,40 @@
 
 ## NEXT
 
+0l. **Three more owner-flagged polish items from the same FAQ/footer pass — done.** Owner sent two
+   phone screenshots with red arrows: (1) a stark white "Start A Project" CTA band in the global
+   footer with no dark-mode variant at all, sandwiched between two dark `bg-agency-ink` sections —
+   a real bug (not the earlier Playwright full-page-screenshot stitching artifact 0k already ruled
+   out), visible live on-device; (2) the FAQ hero's "100% No Fluff" stat, marked for removal;
+   (3) "find a good hero from webflow to upgrade it" — the flat-ink hero from 0k still read as
+   underwhelming on its own.
+   - **Footer fix**: `resources/views/agency/partials/footer.blade.php`'s "Start A Project" `<section>`
+     was `bg-white py-14` with zero `dark:` class — added `dark:bg-[#0A1420]` (the same real global
+     dark-surface token 0k standardized on), kept deliberately distinct from the `bg-agency-ink`
+     sections above/below it so the rounded-corner "sheet" seam (THEME VISUAL REBUILD rule) still
+     has two different colours to reveal instead of flattening to one shade.
+   - **Stat removal**: dropped the `100%` / "No Fluff" `.af-stat` + its divider from
+     `agency/faq.blade.php`'s `af-hero-stats` row — 2 stats remain (Topics, Real Answers).
+   - **Hero upgrade, researched not guessed**: used WebSearch + this environment's own pre-installed
+     Playwright to actually screenshot real pages (WebFetch alone only returns stripped text, no
+     CSS/visual info) — Webflow's own community showcase at webflow.com/made-in-webflow/hero section,
+     specifically its "Floating Dots" example (scattered dot/star constellation texture over
+     near-black, oversized bold type) and Jasper.ai's live homepage (thin structural grid-line
+     background behind floating geometric accents). Combined both into the still-flat `--af-ink`
+     base from 0k (never reverting to a gradient banner): a faint `56px` grid (`rgba(255,255,255,
+     0.05)` lines) masked to fade out toward the hero's edges, plus a two-layer scattered dot
+     pattern (`170px`/`110px` tiled radial-gradients, offset from each other) over it, with the
+     existing sky/yellow corner blooms switched to `mix-blend-mode: screen` so they blend into the
+     texture instead of sitting flat on top of it. Everything stays static (no canvas/JS, no new
+     motion to gate behind `prefers-reduced-motion`) and very low-opacity, same restraint both
+     reference pages use against their own black backgrounds.
+   - **Verification**: `npm run build` clean. Playwright confirmed (desktop/mobile × light/dark):
+     hero shows the new grid+dot texture under legible white text in both themes; stats row shows
+     exactly 2 items with no orphaned divider; the footer CTA band now reads as one continuous dark
+     surface in dark mode (screenshotted both the CTA band and the real `<footer>` immediately
+     below it) with zero visual change in light mode (still plain white, confirmed via a same-page
+     light-mode screenshot).
+
 0k. **FAQ hero redesigned off the dated gradient banner + dark-mode tokens aligned to the real
    site's global dark surface (owner feedback, 2026-12-13, "find a better hero for our general FAQ
    this one is too funny and old fashioned... take the bg gradient dark tokens for our dark mode so

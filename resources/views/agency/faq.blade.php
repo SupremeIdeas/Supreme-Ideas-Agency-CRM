@@ -45,8 +45,6 @@
                     <div class="af-stat"><span class="af-stat-icon"><x-icon name="layers" class="h-4 w-4" /></span><span><strong>{{ $categories->count() }}</strong> Topics</span></div>
                     <div class="af-stat-divider"></div>
                     <div class="af-stat"><span class="af-stat-icon"><x-icon name="message-circle" class="h-4 w-4" /></span><span><strong>{{ $totalAnswers }}</strong> Real Answers</span></div>
-                    <div class="af-stat-divider"></div>
-                    <div class="af-stat"><span class="af-stat-icon"><x-icon name="zap" class="h-4 w-4" /></span><span><strong>100%</strong> No Fluff</span></div>
                 </div>
                 <div class="af-search-wrap">
                     <div class="af-search-inner">
