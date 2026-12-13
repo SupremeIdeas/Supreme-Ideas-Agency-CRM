@@ -22,8 +22,15 @@
         ['img' => 'culture-celebrate-wins', 'title' => 'We Celebrate Every Win'],
     ];
     $countries = ['United Kingdom', 'United States', 'Canada', 'Australia', 'Germany', 'United Arab Emirates', 'Nigeria (home base)'];
+    $subNav = [
+        ['label' => 'Our Story', 'href' => '#story'],
+        ['label' => 'Principles', 'href' => '#principles'],
+        ['label' => 'Our Process', 'href' => '#process'],
+        ['label' => 'Culture', 'href' => '#culture'],
+        ['label' => 'Global Reach', 'href' => '#global'],
+    ];
 @endphp
-<x-layouts.agency title="About Us" description="Supreme Ideas Agency — Est. 2019. A global creative agency founded in Onitsha, focused on clarity and growth.">
+<x-layouts.agency title="About Us" description="Supreme Ideas Agency — Est. 2019. A global creative agency founded in Onitsha, focused on clarity and growth." :sub-nav="$subNav">
 
     <section class="bg-navy py-20 text-white">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -59,7 +66,7 @@
         </div>
     </section>
 
-    <section class="bg-slate-50 py-16 dark:bg-white/5">
+    <section id="story" class="scroll-mt-28 bg-slate-50 py-16 dark:bg-white/5">
         <div class="mx-auto grid max-w-5xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:items-center">
             <div>
                 <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Built from a belief that clarity wins.</h2>
@@ -70,7 +77,7 @@
         </div>
     </section>
 
-    <section class="bg-white py-16 dark:bg-[#0A1420]">
+    <section id="principles" class="scroll-mt-28 bg-white py-16 dark:bg-[#0A1420]">
         <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-center text-2xl font-bold text-slate-900 dark:text-white">The no-bullshit code.</h2>
             <div class="mt-10 grid gap-6 sm:grid-cols-3">
@@ -109,7 +116,7 @@
         </div>
     </section>
 
-    <section class="bg-slate-50 py-16 dark:bg-white/5">
+    <section id="process" class="scroll-mt-28 bg-slate-50 py-16 dark:bg-white/5">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Six phases. Zero exceptions.</h2>
@@ -138,7 +145,7 @@
         </div>
     </section>
 
-    <section class="bg-slate-50 py-16 dark:bg-white/5">
+    <section id="culture" class="scroll-mt-28 bg-slate-50 py-16 dark:bg-white/5">
         <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-center text-2xl font-bold text-slate-900 dark:text-white">Life at Supreme Ideas.</h2>
             <div class="mt-10 grid gap-6 sm:grid-cols-3">
@@ -152,7 +159,7 @@
         </div>
     </section>
 
-    <section class="bg-white py-16 dark:bg-[#0A1420]">
+    <section id="global" class="scroll-mt-28 bg-white py-16 dark:bg-[#0A1420]">
         <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">We're not just local. We're everywhere.</h2>
             <img src="{{ asset('images/agency/about/global-footprint-map.webp') }}" alt="Global presence map" class="mx-auto mt-6 max-w-2xl">

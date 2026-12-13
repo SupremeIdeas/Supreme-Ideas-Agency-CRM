@@ -27,6 +27,7 @@
         'Ongoing Growth Support' => ['svc-on-demand', 'svc-growth-retainer'],
     ];
     $servicesById = collect($services)->keyBy('id');
+    $subNav = collect($serviceGroups)->map(fn ($ids, $group) => ['label' => $group, 'href' => '#'.$ids[0]])->values()->all();
     $blueprint = [
         ['img' => 'blueprint-why-fail', 'title' => 'Why Businesses Fail Online', 'cta' => 'Explore Insights', 'href' => route('agency.coming-soon', 'guides')],
         ['img' => 'blueprint-how-it-works', 'title' => 'How Integrated Growth Works', 'cta' => 'View Framework', 'href' => route('agency.on-demand')],
@@ -35,7 +36,7 @@
         ['img' => 'blueprint-accelerator', 'title' => 'Growth Accelerator', 'cta' => 'Apply Now', 'href' => route('agency.growth-accelerator')],
     ];
 @endphp
-<x-layouts.agency description="Build your brand. Be seen. Be understood. Be chosen. Supreme Ideas Agency builds the structure that powers business growth.">
+<x-layouts.agency description="Build your brand. Be seen. Be understood. Be chosen. Supreme Ideas Agency builds the structure that powers business growth." :sub-nav="$subNav">
 
     {{-- Hero --}}
     <section class="relative overflow-hidden bg-navy text-white">

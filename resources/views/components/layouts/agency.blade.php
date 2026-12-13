@@ -6,9 +6,11 @@
      fields) rather than retrofitting that eSIM-specific machinery for a
      creative agency's own site. Reuses `x-layouts.app` for the generic HTML
      shell (fonts, dark mode, PWA, favicon) only. --}}
-@props(['title' => null, 'description' => null, 'ogImage' => null])
+@props(['title' => null, 'description' => null, 'ogImage' => null, 'subNav' => null])
 <x-layouts.app :title="($title ? $title.' — ' : '').'Supreme Ideas Agency'" page-type="marketing" :description="$description" :og-image="$ogImage">
-    <div class="min-h-screen bg-white text-slate-700 dark:bg-[#0A1420] dark:text-slate-300" x-data="{ open: false }">
+    <div class="min-h-screen bg-white text-slate-700 dark:bg-[#0A1420] dark:text-slate-300"
+         x-data="{ open: false, subNavShown: false }"
+         @scroll.window="subNavShown = window.scrollY > 420">
         <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur dark:border-white/10 dark:bg-[#0A1420]/90">
             <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
                 <a href="{{ route('home') }}" wire:navigate class="shrink-0">
@@ -21,7 +23,7 @@
                         <div class="relative" x-data="{ hover: false }" @mouseenter="hover = true" @mouseleave="hover = false">
                             <button type="button" class="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-primary dark:text-slate-200 dark:hover:bg-white/5">
                                 {{ $label }}
-                                <x-icon name="chevron-right" class="h-3.5 w-3.5 rotate-90 transition" :class="'hover:rotate-[270deg]'" />
+                                <x-icon name="chevron-right" class="h-3.5 w-3.5 rotate-90 transition hover:rotate-[270deg]" />
                             </button>
                             <div x-show="hover" x-cloak x-transition.opacity.duration.150ms
                                  class="absolute left-1/2 top-full z-50 mt-1 w-screen max-w-3xl -translate-x-1/2 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xl shadow-slate-900/10 ring-1 ring-black/5 dark:border-white/10 dark:bg-[#0D1B2A] dark:ring-white/10">
@@ -56,6 +58,21 @@
                 </div>
             </div>
         </header>
+
+        @if ($subNav)
+            {{-- Secondary in-page jump-link bar, revealed once scrolled past the
+                 hero (real-site pattern confirmed via Playwright on supremeideas.agency
+                 /about-us: a sticky sub-nav of section jump-links appears mid-scroll). --}}
+            <div x-show="subNavShown" x-cloak x-transition.opacity.duration.200ms
+                 class="sticky top-16 z-40 overflow-x-auto border-b border-slate-200/70 bg-white/95 backdrop-blur dark:border-white/10 dark:bg-[#0A1420]/95">
+                <nav class="mx-auto flex max-w-7xl items-center gap-2 whitespace-nowrap px-4 py-2.5 text-xs font-bold uppercase tracking-wider sm:px-6">
+                    @foreach ($subNav as $i => $item)
+                        @if ($i > 0)<span class="text-slate-300 dark:text-slate-600">&middot;</span>@endif
+                        <a href="{{ $item['href'] }}" class="shrink-0 text-slate-500 transition hover:text-primary dark:text-slate-400 dark:hover:text-accent">{{ $item['label'] }}</a>
+                    @endforeach
+                </nav>
+            </div>
+        @endif
 
         <main>{{ $slot }}</main>
 
