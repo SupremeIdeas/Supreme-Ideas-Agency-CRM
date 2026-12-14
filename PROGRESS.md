@@ -9,6 +9,40 @@
 
 ## NEXT
 
+0p. **Native FluentForms-compatible form builder — Phase 1 (owner request, 2026-12-14, "build all
+   necessary features into our platform and if I upload the json file of form of fluent form, it
+   should be compatible to work in our platform") — done; Phase 2/3 are NEXT.** Full detail:
+   `docs/blueprint/SupremeIdeasCRM_FormBuilder_FluentFormsCompat.md`. Downloaded the real free/GPL
+   FluentForms WordPress plugin into an isolated scratchpad dir, read (never copied) its actual
+   export/import schema (`TransferService::exportForms()`/`importForms()`, `PredefinedForms.php`'s
+   real example payloads) to design original, compatible models. Built: `crm_forms`/
+   `crm_form_metas`/`crm_form_submissions` tables + `App\Models\Forms\{Form,FormMeta,
+   FormSubmission}`; `App\Services\Forms\FormFieldCatalog` (the 14 element types this build
+   actually renders — an unsupported imported type is kept in `form_fields`, never dropped, and
+   shows an honest placeholder, not a guess); `App\Services\Forms\FluentFormsImporter` (parses a
+   real export file, handles both current/legacy field-payload keys and string-or-array JSON,
+   sanitizes imported text since it's untrusted upload content); `App\Livewire\Forms\FormRenderer`
+   (public `/forms/{slug}`, dynamic validation, writes `FormSubmission`, shows the real
+   `formSettings.confirmation` message); `App\Livewire\Admin\FormsManager` (`/{adminPath}/forms` —
+   JSON-upload import with a visible report, create/rename/publish/delete, a basic add/edit-label/
+   toggle-required/remove/reorder field list — **not** a drag-and-drop canvas, deliberately
+   deferred to Phase 2) + admin nav entry ("More Apps" group, icon `clipboard-check`).
+   Round-trip-verified with a real-shaped sample export (the "Contact Form Demo" fields: a
+   composite `input_name`, `input_email`, `input_text`, `textarea`, plus `formSettings`/
+   `notifications` metas) via `php artisan tinker` and end-to-end via Playwright (import → publish
+   → add a field → fill and submit the public form in both themes → confirm the submission shows
+   in admin). **Gotcha for next session:** the admin view's first draft invented two skin tokens
+   that don't exist anywhere else in the codebase (`--nx-good`, `--nx-on-cta`) before being
+   corrected against `docs/appearance/SKIN-CONTRACT.md` and a real button in
+   `agency-blog-manager.blade.php` — the real tokens are `--nx-ok`/`--nx-warn`/`--nx-bad` and the
+   CTA-button convention is `bg-[rgb(var(--nx-cta-b))] text-white hover:bg-[rgb(var(--nx-cta-a))]`,
+   never a `--nx-on-cta`-style "text on CTA" token. Grep an existing admin view for the real token
+   before inventing one. **NEXT**: Phase 2 (drag-and-drop canvas, the remaining ~10 field types —
+   address/ratings/range/net_promoter/chained_select/tabular_grid/repeater_field/multi-step/file-
+   upload, conditional-logic UI, real notification-email sending, a payment field routed through
+   `PlatformEarningsService` per the money-safety rules) and Phase 3 (a real submissions
+   list/detail screen + CSV export) — see the blueprint doc's own Phase 2/3 sections. Not started.
+
 0o. **FAQ search panel → claymorphism (owner request, 2026-12-14, "the other search panel should
    be clay morphism") — done.** Confirmed with the owner this meant `.af-search-inner`, the
    knowledge-base search pill at the top of `/frequently-asked-question`. Replaced its single flat

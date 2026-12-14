@@ -193,6 +193,15 @@ Route::get('/our-work', fn () => view('agency.our-work', [
 ]))->name('agency.our-work');
 Route::get('/our-work/{slug}', \App\Http\Controllers\PortfolioShowController::class)
     ->where('slug', '[a-z0-9-]+')->name('agency.portfolio.show');
+// Native FluentForms-compatible form builder (owner request, 2026-12-14: "build all
+// necessary features into our platform and if I upload the json file of form of fluent
+// form, it should be compatible to work in our platform"). See docs/blueprint/
+// SupremeIdeasCRM_FormBuilder_FluentFormsCompat.md.
+Route::get('/forms/{slug}', function (string $slug) {
+    return view('agency.form-show', [
+        'form' => \App\Models\Forms\Form::published()->where('slug', $slug)->firstOrFail(),
+    ]);
+})->where('slug', '[a-z0-9-]+')->name('agency.forms.show');
 // Real blog/articles (owner request, 2026-12-13: "make sure all our blog and articles are
 // exactly context") — 29 real posts (AgencyBlogPost, seeded from the live site's own blog
 // archive). NOT '/blog' — that's NaaraSim's own inherited eSIM-flavoured marketing blog,
@@ -893,6 +902,7 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/agency-faq', \App\Livewire\Admin\AgencyFaqManager::class)->name('agency-faq');
             Route::get('/agency-blog', \App\Livewire\Admin\AgencyBlogManager::class)->name('agency-blog');
             Route::get('/resource-library', \App\Livewire\Admin\ResourceLibraryManager::class)->name('resource-library');
+            Route::get('/forms', \App\Livewire\Admin\FormsManager::class)->name('forms');
             Route::get('/journey-studio', \App\Livewire\JourneyEngine\Studio::class)->name('journey-studio');
             Route::get('/social-hunt', SocialHunt::class)->name('social-hunt');
             Route::get('/brand-directory', BrandDirectory::class)->name('brand-directory');
