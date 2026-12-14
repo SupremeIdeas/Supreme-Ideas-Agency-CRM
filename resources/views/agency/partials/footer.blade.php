@@ -5,7 +5,13 @@
     $resources = \App\Models\AgencyNavLink::group('legal')->published()->ordered()->get();
     $socials = \App\Models\AgencyNavLink::group('social')->published()->ordered()->get();
     // Real site's "Sector Spotlight" footer column: 2 real blog teasers, not filler.
-    $spotlightPosts = \App\Models\AgencyBlogPost::published()->ordered()->take(2)->get();
+    // Same scope as AgencyBlogPost::ordered() (featured, then newest) but id ASC as
+    // the final tiebreak — matches the real site's exact order for same-day posts
+    // (screenshotted live, 2026-12-14: "Membership Mastery" before "Surprise &
+    // Delight", both featured + same published_at).
+    $spotlightPosts = \App\Models\AgencyBlogPost::published()
+        ->orderByDesc('featured')->orderByDesc('published_at')->orderBy('id')
+        ->take(2)->get();
 @endphp
 
 {{-- "Welcome to the Future" statement — real site keeps this inside the global
@@ -48,11 +54,14 @@
         </a>
     </div>
 
-    {{-- Oversized cropped wordmark banner — real site: a huge bold sky→blue
-         gradient "Supreme Ideas" wordmark, clipped top/bottom by its short
-         wrapper rather than sized to fit. --}}
-    <div class="my-10 overflow-hidden sm:my-14" aria-hidden="true">
-        <p class="font-agency -mx-2 whitespace-nowrap bg-gradient-to-r from-agency-sky to-agency-blue bg-clip-text text-center text-[4.5rem] font-black leading-[0.8] text-transparent sm:text-[7rem] lg:text-[9rem]">
+    {{-- Oversized cropped wordmark banner — real site (screenshotted live,
+         2026-12-14): the glyphs are genuinely taller than their wrapper, so the
+         top and bottom of every letter is clipped off — not just a big heading.
+         A fixed-height flex wrapper + a font-size well past that height does
+         the actual clipping; a merely-large text-size with overflow-hidden on
+         an auto-height wrapper (the previous version) never clips anything. --}}
+    <div class="my-10 flex h-24 items-center justify-center overflow-hidden sm:my-14 sm:h-36 lg:h-48" aria-hidden="true">
+        <p class="font-agency -mx-2 whitespace-nowrap bg-gradient-to-r from-agency-sky to-agency-blue bg-clip-text text-center text-[7rem] font-black leading-none text-transparent sm:text-[10.5rem] lg:text-[14rem]">
             {{ \App\Support\AgencyContent::get('footer.wordmark_text') }}
         </p>
     </div>
@@ -114,10 +123,18 @@
     </div>
 </section>
 
-{{-- Final copyright bar — real site: the ONE genuinely dark/black band on
-     the page, carrying a huge bold watermark + social icons + legal line. --}}
+{{-- Final copyright bar — real site (screenshotted live, 2026-12-14): the
+     watermark is a SOLID, dominant white wordmark filling most of the band's
+     height, not a faint ghost — the previous text-white/[0.06] treatment read
+     as "just an empty black box" (owner feedback: "funny black and white").
+     Paired with two low-opacity brand-colour blooms (same restrained
+     corner-bloom pattern as the FAQ hero / about-us flat-ink sections) since
+     the real site's own crystal/prism product photo isn't an asset we have
+     rights to reuse here — gives the band some depth instead of flat black. --}}
 <footer class="relative isolate -mt-8 overflow-hidden rounded-t-[30px] border-t border-white/10 bg-agency-ink text-slate-300">
-    <p aria-hidden="true" class="font-agency pointer-events-none absolute -bottom-6 left-1/2 w-full -translate-x-1/2 select-none text-center text-[6rem] font-black leading-none text-white/[0.06] sm:text-[8rem] lg:text-[10rem]">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-agency-sky/20 blur-[90px] mix-blend-screen"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-10 h-72 w-72 rounded-full bg-agency-yellow/10 blur-[90px] mix-blend-screen"></div>
+    <p aria-hidden="true" class="font-agency pointer-events-none relative -mb-6 select-none text-center text-[5.5rem] font-black leading-none text-white sm:-mb-10 sm:text-[9rem] lg:text-[12rem]">
         {{ \App\Support\AgencyContent::get('footer.watermark_initials') }}
     </p>
     <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6">

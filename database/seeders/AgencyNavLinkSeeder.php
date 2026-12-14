@@ -24,13 +24,14 @@ class AgencyNavLinkSeeder extends Seeder
         // services — mega-menu "What We Do" column + footer "What We Do" column.
         foreach ([
             ['Website Design/Dev', '/#svc-website-design', 'Sites built for conversion and user flow.', 'images/agency/shared/menu-website-dev.webp'],
-            ['Authentic Branding', '/#svc-brand-identity', 'Brand identity built from the ground up.', 'images/agency/shared/menu-branding.webp'],
+            ['Digital Branding', '/#svc-brand-identity', 'Brand identity built from the ground up.', 'images/agency/shared/menu-branding.webp'],
             ['Digital Marketing', '/#svc-full-funnel-marketing', 'Campaigns to reach and convert an audience.', 'images/agency/shared/menu-digital-marketing.webp'],
             ['Social Media Management', '/#svc-social-media', 'Strategic content for authority and reach.', 'images/agency/shared/menu-social-media.webp'],
             ['Content Creation', '/#svc-content-creation', 'Copy and articles that educate and convert.', 'images/agency/shared/menu-content-creation.webp'],
             ['Video Creation', '/#svc-sales-video', 'Video designed to stop the scroll.', 'images/agency/shared/menu-video-creation.webp'],
             ['Business Planning', '/#services', 'Marketing and growth vision brought to life.', 'images/agency/shared/menu-business-planning.webp'],
             ['Ai Integration', '/#svc-ai-agent-dev', 'Tuning digital assets for performance.', 'images/agency/shared/menu-ai-integration.webp'],
+            ['Website Maintenance', '/#services', 'Ongoing updates, uptime, and support after launch.', 'images/agency/shared/menu-managed-hosting.webp'],
         ] as $i => [$label, $href, $desc, $icon]) {
             $rows[] = ['group' => 'services', 'label' => $label, 'href' => $href, 'description' => $desc, 'icon' => $icon, 'sort_order' => $i + 1];
         }

@@ -9,6 +9,37 @@
 
 ## NEXT
 
+0n. **Second footer fidelity pass — owner said 0m "still looks off, compare yourself" (2026-12-14) —
+   done.** Did a rigorous side-by-side: screenshotted the real site and ours at matching scroll
+   positions in the same script, which 0m's one-off screenshots hadn't done precisely enough to
+   catch these:
+   - **Wordmark wasn't actually cropped.** 0m's `overflow-hidden` wrapper had auto height, so the
+     text just rendered at a big-but-whole size — no clipping happened. Real site's glyphs are
+     genuinely taller than their wrapper, cut off top and bottom. Fixed with a *fixed-height* flex
+     wrapper (`h-24 sm:h-36 lg:h-48`) and a font-size well past that (`text-[7rem] sm:text-[10.5rem]
+     lg:text-[14rem]`), centered — the only way to get real clipping instead of a big heading.
+   - **Watermark was nearly invisible.** `text-white/[0.06]` read as "just an empty black box" —
+     almost certainly the actual root of "funny black and white." Real site's "SPA" is solid,
+     full-opacity white and dominates the band's height. Changed to `text-white` at full opacity,
+     moved from `absolute` to in-flow (so it adds real height to the band instead of needing it
+     pre-sized), with two low-opacity brand-colour blurred blooms added for depth since we don't
+     have rights to the real site's own crystal/prism product photo.
+   - **One real content bug + one bug I introduced fixing it.** Real site's "What We Do" column
+     says "Digital Branding" (ours said "Authentic Branding") and has a 9th item, "Website
+     Maintenance" (routed to `/#services` like "Business Planning", since no dedicated service
+     anchor exists for it yet). Fixed in `AgencyNavLinkSeeder`. **Gotcha for later:**
+     `updateOrCreate(['group','label'], ...)` matches by label, so renaming a label in the seeder
+     creates a NEW row instead of updating the old one — the old "Authentic Branding" row was left
+     behind as an orphan duplicate until caught by a follow-up screenshot and deleted manually.
+     Renaming a seeded label always needs a manual cleanup pass of the old row, not just a re-seed.
+   - **Sector Spotlight order was flipped** vs. the real site for same-day/same-featured posts
+     (both "Membership Mastery" and "Surprise & Delight" tie on `featured`+`published_at`). Added
+     `orderBy('id')` ascending as the footer-specific tiebreak (not the shared `scopeOrdered()`,
+     which other views still want `id` DESC for) — matches the real site's exact order.
+   - **Verification**: re-ran the same matched-position screenshot comparison after each fix
+     (desktop light/dark + mobile dark) until the structure, content, and visual weight lined up;
+     `npm run build` clean.
+
 0m. **Footer rebuilt to match the real site's actual structure (owner feedback, 2026-12-14, "our
    footer that has funny black and white, the footer is not even like the supremeideas.agency") —
    done.** 0l's footer fix only patched one missing `dark:` class; the owner's real complaint was
