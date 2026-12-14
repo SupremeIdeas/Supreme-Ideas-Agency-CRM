@@ -343,4 +343,24 @@
     <symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    {{-- Real social brand marks (footer fidelity pass, 2026-12-14) — solid
+         fill:currentColor glyphs, same convention as i-play/i-story-ring
+         above. Replaces generic/mismatched lucide icons (at-sign, camera,
+         globe, briefcase, film) that were standing in for these on the
+         agency footer's social row. --}}
+    <symbol id="i-brand-x" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+    </symbol>
+    <symbol id="i-brand-instagram" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M12 2c-2.71 0-3.05.01-4.12.06-1.06.05-1.79.22-2.43.47-.66.26-1.22.6-1.77 1.16-.56.55-.9 1.11-1.16 1.77-.25.64-.42 1.37-.47 2.43C2 8.95 2 9.29 2 12s.01 3.05.06 4.12c.05 1.06.22 1.79.47 2.43.26.66.6 1.22 1.16 1.77.55.56 1.11.9 1.77 1.16.64.25 1.37.42 2.43.47C8.95 22 9.29 22 12 22s3.05-.01 4.12-.06c1.06-.05 1.79-.22 2.43-.47.66-.26 1.22-.6 1.77-1.16.56-.55.9-1.11 1.16-1.77.25-.64.42-1.37.47-2.43.05-1.07.06-1.41.06-4.12s-.01-3.05-.06-4.12c-.05-1.06-.22-1.79-.47-2.43a4.9 4.9 0 0 0-1.16-1.77 4.9 4.9 0 0 0-1.77-1.16c-.64-.25-1.37-.42-2.43-.47C15.05 2.01 14.71 2 12 2zm0 1.8c2.67 0 2.98.01 4.04.06.97.04 1.5.21 1.85.34.46.18.79.4 1.14.74.34.35.56.68.73 1.14.14.35.3.88.35 1.85.05 1.06.06 1.37.06 4.04s-.01 2.98-.06 4.04c-.04.97-.21 1.5-.35 1.85-.17.46-.39.79-.73 1.14-.35.34-.68.56-1.14.73-.35.14-.88.3-1.85.35-1.06.05-1.37.06-4.04.06s-2.98-.01-4.04-.06c-.97-.04-1.5-.21-1.85-.35a3.1 3.1 0 0 1-1.14-.73 3.1 3.1 0 0 1-.74-1.14c-.14-.35-.3-.88-.34-1.85-.05-1.06-.06-1.37-.06-4.04s.01-2.98.06-4.04c.04-.97.21-1.5.34-1.85.18-.46.4-.79.74-1.14.35-.34.68-.56 1.14-.74.35-.13.88-.3 1.85-.34 1.06-.05 1.37-.06 4.04-.06zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zm5.2-2.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+    </symbol>
+    <symbol id="i-brand-facebook" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.77l-.44 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/>
+    </symbol>
+    <symbol id="i-brand-linkedin" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.34 18.34H5.67V9.67h2.67zM7 8.52a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm11.34 9.82h-2.67v-4.72c0-1.13-.02-2.58-1.57-2.58-1.57 0-1.81 1.23-1.81 2.5v4.8H9.62V9.67h2.56v1.19h.04c.36-.67 1.23-1.38 2.53-1.38 2.71 0 3.21 1.78 3.21 4.1z"/>
+    </symbol>
+    <symbol id="i-brand-tiktok" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M16.5 2h-3.2v13.6a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4.02.6.06V9.7a6.1 6.1 0 1 0 5.3 6.05V8.9a7.8 7.8 0 0 0 4.5 1.44V7.1a4.6 4.6 0 0 1-4.5-5.1z"/>
+    </symbol>
 </svg>

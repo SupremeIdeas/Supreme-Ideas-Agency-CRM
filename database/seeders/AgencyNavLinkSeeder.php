@@ -99,11 +99,11 @@ class AgencyNavLinkSeeder extends Seeder
 
         // social — footer social icons (icon = icon-sprite name, not an uploaded image).
         foreach ([
-            ['X', 'https://x.com/supremeideasx', 'at-sign'],
-            ['Instagram', 'https://www.instagram.com/supreme_ideas_creative_agency', 'camera'],
-            ['Facebook', 'https://web.facebook.com/profile.php?id=61566572903173', 'globe'],
-            ['LinkedIn', 'https://www.linkedin.com/in/frank-charles-ebubedike-1b5205376', 'briefcase'],
-            ['TikTok', 'https://www.tiktok.com/@iamfrankcharles', 'film'],
+            ['X', 'https://x.com/supremeideasx', 'brand-x'],
+            ['Instagram', 'https://www.instagram.com/supreme_ideas_creative_agency', 'brand-instagram'],
+            ['Facebook', 'https://web.facebook.com/profile.php?id=61566572903173', 'brand-facebook'],
+            ['LinkedIn', 'https://www.linkedin.com/in/frank-charles-ebubedike-1b5205376', 'brand-linkedin'],
+            ['TikTok', 'https://www.tiktok.com/@iamfrankcharles', 'brand-tiktok'],
         ] as $i => [$label, $href, $icon]) {
             $rows[] = ['group' => 'social', 'label' => $label, 'href' => $href, 'description' => null, 'icon' => $icon, 'sort_order' => $i + 1];
         }

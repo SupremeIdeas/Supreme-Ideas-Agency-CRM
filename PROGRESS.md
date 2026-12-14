@@ -9,6 +9,45 @@
 
 ## NEXT
 
+0m. **Footer rebuilt to match the real site's actual structure (owner feedback, 2026-12-14, "our
+   footer that has funny black and white, the footer is not even like the supremeideas.agency") —
+   done.** 0l's footer fix only patched one missing `dark:` class; the owner's real complaint was
+   structural — our footer crammed everything into one monolithic dark `<footer>` with a looping
+   video background, while the real site splits it into three visually distinct zones. Screenshotted
+   `www.supremeideas.agency` directly via this environment's pre-installed Playwright (WebFetch
+   returns no visual/CSS info, confirmed unusable for this) to see the real structure precisely.
+   - **Rebuilt `resources/views/agency/partials/footer.blade.php`** into the real three-zone layout:
+     (1) unchanged ink "Welcome to the Future" section; (2) one continuous light surface
+     (`bg-white dark:bg-[#0A1420]`) holding the "Start A Project" CTA, a new oversized cropped
+     sky→blue gradient "Supreme Ideas" wordmark banner, and a `md:grid-cols-6` nav-columns grid
+     (logo/tagline/address, Agency, What We Do, Resources, and a new real **Sector Spotlight**
+     column pulling 2 live `AgencyBlogPost` teasers — not filler); (3) a slimmed-down final
+     `<footer>` that is now the ONE genuinely dark/black band on the page, with a huge faint
+     watermark (`footer.watermark_initials`, default "SPA"), the social icons, and the copyright
+     line. Added `footer.wordmark_text`/`footer.watermark_initials` to `AgencyContent::fields()`.
+   - **Real brand social icons added.** Confirmed via `php artisan tinker` that the seeded `social`
+     group icons were generic/mismatched lucide names (`at-sign`, `camera`, `globe`, `briefcase`,
+     `film` standing in for X/Instagram/Facebook/LinkedIn/TikTok) and that no real brand marks
+     existed anywhere in `icon-sprite.blade.php` (`grep` for twitter/instagram/facebook/linkedin/
+     tiktok returned nothing). Added 5 real solid-fill brand symbols (`i-brand-x`,
+     `i-brand-instagram`, `i-brand-facebook`, `i-brand-linkedin`, `i-brand-tiktok`,
+     `fill="currentColor"`, same convention as the existing `i-play`/`i-story-ring` symbols) and
+     corrected `database/seeders/AgencyNavLinkSeeder.php`'s `social` group + the live DB rows to
+     reference them.
+   - **Rainbow-ring graphic: opaque screenshot → real cutout.** The repositioned
+     `rainbow-ring-poster.webp` (bleeding in behind the logo column, matching the real site) was a
+     flat opaque RGB frame grabbed from `rainbow-ring.mp4` — fine against the old `bg-white`
+     section, but a jarring stark-gray rectangle in dark mode once that section correctly started
+     following `dark:bg-[#0A1420]`. This is exactly the "floating cutout with no card frame" case
+     CLAUDE.md's bg-removal rule covers, so ran it through `rembg` (the `u2net` model specifically —
+     the default `bria-rmbg-2.0` model bit a dark artifact notch out of the glass interior; `u2net`
+     cut the backdrop cleanly with the glass disc intact) and re-saved it as an RGBA WebP. Now
+     bleeds correctly into both the light and dark surface instead of showing a box.
+   - **Verification**: `npm run build` clean; Playwright screenshots of the full rebuilt footer in
+     both light and dark mode (desktop) confirm the real site's structure — wordmark banner, real
+     Sector Spotlight teasers, transparent ring bleed, real brand social icons, single black
+     watermark bar — with no stray colour-boundary regressions.
+
 0l. **Three more owner-flagged polish items from the same FAQ/footer pass — done.** Owner sent two
    phone screenshots with red arrows: (1) a stark white "Start A Project" CTA band in the global
    footer with no dark-mode variant at all, sandwiched between two dark `bg-agency-ink` sections —

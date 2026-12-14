@@ -98,6 +98,12 @@ class AgencyContent
             'footer.welcome_title' => ['label' => 'Welcome statement — heading', 'group' => 'Footer — Welcome/Start Project', 'type' => 'text', 'default' => 'Welcome to the Future with Supreme Ideas Agency!'],
             'footer.welcome_body' => ['label' => 'Welcome statement — body', 'group' => 'Footer — Welcome/Start Project', 'type' => 'textarea', 'default' => "As businesses step into the dynamic world of digital transformation with Supreme Ideas Agency, they are not just adapting to change-they are leading it. Our expert team harnesses the power of cutting-edge technologies to revolutionize every aspect of your business, ensuring you not only thrive in today's digital landscape but also dominate your market."],
             'footer.start_project_label' => ['label' => 'Start-a-project image alt text', 'group' => 'Footer — Welcome/Start Project', 'type' => 'text', 'default' => 'Click to start a project with Supreme Ideas Agency'],
+
+            // Footer — real site's oversized wordmark banner between "Start A
+            // Project" and the nav columns, and the bold watermark initials
+            // behind the final black copyright bar.
+            'footer.wordmark_text' => ['label' => 'Oversized wordmark banner text', 'group' => 'Footer — Welcome/Start Project', 'type' => 'text', 'default' => 'Supreme Ideas'],
+            'footer.watermark_initials' => ['label' => 'Bottom-bar watermark initials', 'group' => 'Footer', 'type' => 'text', 'default' => 'SPA'],
         ];
     }
 
