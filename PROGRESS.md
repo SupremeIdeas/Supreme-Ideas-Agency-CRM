@@ -9,6 +9,20 @@
 
 ## NEXT
 
+0o. **FAQ search panel → claymorphism (owner request, 2026-12-14, "the other search panel should
+   be clay morphism") — done.** Confirmed with the owner this meant `.af-search-inner`, the
+   knowledge-base search pill at the top of `/frequently-asked-question`. Replaced its single flat
+   drop shadow with the real claymorphism recipe — no border stroke; a large soft outer shadow
+   (lift off the ink hero) + a tight contact shadow, paired with an inset top highlight and inset
+   bottom shade so the pill reads as a convex, sculpted "clay" surface instead of a flat card. Gave
+   the "Search" button the same inset-highlight/inset-shade treatment on its existing brand
+   gradient. Added a `:focus-within` lift (translateY + intensified shadow + brand-colour ring) per
+   this project's Apple HIG motion rule (standing rule: named easing curve, guarded by
+   `prefers-reduced-motion` and the site's `data-a11y-pause` toggle — both added here). Verified via
+   Playwright (padded-region screenshots, since an exact element screenshot clips the shadow itself)
+   in both themes — identical in light/dark since this box always sits on the fixed-ink hero by
+   design, confirmed intentional, not a dark-mode miss.
+
 0n. **Second footer fidelity pass — owner said 0m "still looks off, compare yourself" (2026-12-14) —
    done.** Did a rigorous side-by-side: screenshotted the real site and ours at matching scroll
    positions in the same script, which 0m's one-off screenshots hadn't done precisely enough to

@@ -153,14 +153,38 @@ html[data-a11y-pause="true"] .agency-faq-page .af-badge-dot { animation: none; }
 
 /* Always-white, same as --af-white's light value: this box only ever sits
    on the hero's fixed ink background, so it must not follow dark mode
-   (which would make it near-black on near-black and vanish). */
+   (which would make it near-black on near-black and vanish).
+
+   Claymorphism (owner request, 2026-12-14): a soft, puffy "clay white" pill —
+   no border stroke; a large soft outer shadow lifts it off the ink hero, a
+   tight contact shadow grounds it, and a paired inset highlight (top, light)
+   + inset shade (bottom, dark) sculpts a convex, sculpted-clay edge instead
+   of a flat card. Duration/curve follow this project's Apple HIG motion rule
+   (owner standing rule) — ~0.3s on the --mms-ease decelerate curve, guarded
+   by prefers-reduced-motion and the site's data-a11y-pause toggle. */
 .agency-faq-page .af-search-wrap { width: 100%; max-width: 40rem; }
 .agency-faq-page .af-search-inner {
     display: flex; align-items: center; background: #ffffff;
-    border: 1.5px solid rgba(14,165,233,0.16); border-radius: 999px;
+    border: none; border-radius: 999px;
     padding: 0.4rem 0.4rem 0.4rem 1.25rem;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    box-shadow:
+        0 24px 44px -12px rgba(13, 27, 42, 0.32),
+        0 3px 8px rgba(13, 27, 42, 0.12),
+        inset 0 -7px 11px -3px rgba(13, 27, 42, 0.09),
+        inset 0 7px 11px -3px rgba(255, 255, 255, 0.95);
+    transition: box-shadow 0.3s cubic-bezier(0.32, 0.72, 0, 1), transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
+.agency-faq-page .af-search-inner:focus-within {
+    transform: translateY(-2px);
+    box-shadow:
+        0 30px 52px -12px rgba(13, 27, 42, 0.38),
+        0 4px 10px rgba(13, 27, 42, 0.14),
+        inset 0 -7px 11px -3px rgba(13, 27, 42, 0.1),
+        inset 0 7px 11px -3px rgba(255, 255, 255, 0.95),
+        0 0 0 4px rgba(14, 165, 233, 0.16);
+}
+html[data-a11y-pause="true"] .agency-faq-page .af-search-inner,
+html[data-a11y-pause="true"] .agency-faq-page .af-search-inner:focus-within { transition: none; transform: none; }
 .agency-faq-page .af-search-inner svg { width: 1rem; height: 1rem; color: #8a9099; flex-shrink: 0; margin-right: 0.6rem; }
 .agency-faq-page .af-search-inner input {
     flex: 1; background: transparent; border: none; outline: none;
@@ -170,6 +194,23 @@ html[data-a11y-pause="true"] .agency-faq-page .af-badge-dot { animation: none; }
 .agency-faq-page .af-search-btn {
     flex-shrink: 0; padding: 0.6rem 1.3rem; background: var(--af-grad-btn); color: #fff;
     font-weight: 700; font-size: 0.8rem; border-radius: 999px;
+    box-shadow:
+        0 10px 20px -6px rgba(14, 165, 233, 0.5),
+        inset 0 -4px 7px -2px rgba(12, 74, 110, 0.4),
+        inset 0 4px 7px -2px rgba(255, 255, 255, 0.35);
+    transition: box-shadow 0.2s cubic-bezier(0.32, 0.72, 0, 1), transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.agency-faq-page .af-search-btn:hover { transform: translateY(-1px); }
+.agency-faq-page .af-search-btn:active { transform: translateY(0.5px); }
+html[data-a11y-pause="true"] .agency-faq-page .af-search-btn,
+html[data-a11y-pause="true"] .agency-faq-page .af-search-btn:hover,
+html[data-a11y-pause="true"] .agency-faq-page .af-search-btn:active { transition: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    .agency-faq-page .af-search-inner,
+    .agency-faq-page .af-search-inner:focus-within,
+    .agency-faq-page .af-search-btn,
+    .agency-faq-page .af-search-btn:hover,
+    .agency-faq-page .af-search-btn:active { transition: none; transform: none; }
 }
 
 /* ---- OVERLAP / LAYOUT ---- */
