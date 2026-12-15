@@ -26,6 +26,14 @@ class BrandContext
      * @var array<string, array{label: string, routes: list<string>}>
      */
     private const SURFACES = [
+        // The admin dashboard (this fork's own operations surface, not a
+        // NaaraSim white-label host) wears the real Supreme Ideas Agency mark
+        // (BrandSettings' existing 'agency' logo variant), never the
+        // inherited Naara umbrella one.
+        'agency' => [
+            'label' => 'Supreme Ideas CRM',
+            'routes' => ['admin.*'],
+        ],
         'product' => [
             'label' => 'Supreme Ideas CRM',
             // eSIM/data + every number surface (call + message/SMS live here).
