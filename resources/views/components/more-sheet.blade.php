@@ -5,20 +5,33 @@
      `moreLayout` ('grid'|'list') — app-shell.blade.php's root x-data
      already provides these; any other shell (e.g. the Help Center layout)
      must declare the same two properties before rendering this. --}}
-@props(['more' => [], 'promo' => false, 'always' => false])
+@props(['more' => [], 'promo' => false, 'always' => false, 'all' => [], 'brandRoute' => null])
 @php($isActive = fn ($route) => request()->routeIs($route))
 @php($menuIcons = class_exists(\App\Support\MasterMarketing\MenuIcons::class))
 @php($menuSurface = $menuIcons ? \App\Support\MasterMarketing\MenuIcons::surface() : 'app')
-{{-- Skin-system More sheet (Prompt 20 §4.6): the wireframe's sheet + list/grid rows, same markup in every skin. Solid, no blur. --}}
-<div x-show="moreOpen" x-cloak class="fixed inset-0 z-[60] {{ $always ? '' : 'lg:hidden' }}" style="display:none;" role="dialog" aria-modal="true" aria-label="{{ __('nav.more') }}">
+{{-- Skin-system More sheet (Prompt 20 §4.6): the wireframe's sheet + list/grid rows, same markup in every skin. Solid, no blur.
+     $always = true (the main nav instance): the identical markup becomes a docked, resizable side pane from 1024px up
+     (menu upgrade, owner request 2026-12-15) via the .ns-more--pane class below — mobile stays this exact bottom sheet,
+     the CSS for the pane treatment only takes effect under @media (min-width: 1024px). See resources/css/nx-layout.css
+     and window.nxPageShift/nxPaneResize in resources/js/app.js. --}}
+<div x-show="moreOpen" x-cloak @class(['fixed inset-0 z-[60]', 'lg:hidden' => ! $always, 'is-pane' => $always]) style="display:none;" role="dialog" aria-modal="true" aria-label="{{ __('nav.more') }}">
     {{-- HOTFIX §6: no backdrop-blur here — animating blur alongside the sheet's slide-up transform causes GPU-compositing
          artifacts on many Android builds. The dim alone is enough; the sheet is already opaque. --}}
     <div x-show="moreOpen" x-transition.opacity @click="moreOpen = false" class="ns-scrim"></div>
     <div x-show="moreOpen"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
          x-transition:leave="transition ease-in duration-150" x-transition:leave-start="translate-y-0" x-transition:leave-end="translate-y-full"
-         class="ns-sheet ns-sheet--short ns-more" style="-webkit-overflow-scrolling: touch;">
+         @class(['ns-sheet ns-sheet--short ns-more', 'ns-more--pane' => $always]) style="-webkit-overflow-scrolling: touch;">
         <div class="ns-handle"></div>
+        @if ($always)
+            {{-- Desktop only (see nx-layout.css): drag the edge or use the arrow keys to make the docked pane wider or narrower. --}}
+            <div class="ns-more__grip" x-init="window.nxPaneResize && window.nxPaneResize($el)" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the side menu" aria-valuemin="260" aria-valuemax="520" title="Drag to resize"><i aria-hidden="true"></i></div>
+            {{-- Desktop docked pane: the platform logo sits at the top of the menu (the old permanent sidebar carried it; a docked pane must too). --}}
+            @php($paneBrand = \App\Support\BrandContext::headerLogo())
+            <a href="{{ $brandRoute ?? (\Illuminate\Support\Facades\Route::has('dashboard') ? route('dashboard') : url('/')) }}" wire:navigate class="ns-more__brand" aria-label="{{ \App\Support\BrandSettings::name() }}">
+                <x-brand-logo :variant="$paneBrand['variant']" :label="$paneBrand['label']" size="lg" />
+            </a>
+        @endif
         <div class="ns-sheet__head">
             <div class="ns-text"><b>{{ __('nav.more') }}</b></div>
             {{-- Grid / list display toggle, persisted per-user (BUILD-3 §6.7). --}}
@@ -53,7 +66,7 @@
 
             {{-- Grid (4-col tiles) or list (stacked rows), per the §6.7 toggle. The active row is a surface step plus a left edge
                  (is-on), never a colour flood; hierarchy comes from the tokens, so every skin restyles it. --}}
-            <div class="ns-list" :class="moreLayout === 'grid' ? 'ns-list--grid' : ''">
+            <div class="ns-list" data-more-main :class="moreLayout === 'grid' ? 'ns-list--grid' : ''">
                 @foreach ($more as $item)
                     @continue(! empty($item['heading'])) {{-- headings are desktop-sidebar only --}}
                     <a href="{{ route($item['route']) }}" wire:navigate @click="moreOpen = false"
@@ -64,6 +77,25 @@
                     </a>
                 @endforeach
             </div>
+
+            @if ($all)
+                {{-- Desktop (menu upgrade, owner request 2026-12-15): the complete menu, grouped under its headings —
+                     what the permanent sidebar used to hold. CSS swaps this in for the list above from 1024px up. --}}
+                <div class="ns-list" data-more-all :class="moreLayout === 'grid' ? 'ns-list--grid' : ''">
+                    @foreach ($all as $item)
+                        @if (! empty($item['heading']))
+                            <p class="ns-more__group">{{ $item['heading'] }}</p>
+                            @continue
+                        @endif
+                        <a href="{{ route($item['route']) }}" wire:navigate @click="moreOpen = false"
+                           @class(['ns-list__row', 'is-on' => $isActive($item['route'])]) @if ($isActive($item['route'])) aria-current="page" @endif>
+                            <span class="ns-tile">@if ($menuIcons)<x-master-marketing.menu-icon :route="$item['route']" :surface="$menuSurface" :fallback="$item['icon']" nx />@else<x-nx.icon :name="$item['icon']" />@endif</span>
+                            @if ($menuIcons)<span title="{{ $item['label'] }}"><span class="ns-lbl ns-lbl--full">{{ $item['label'] }}</span><span class="ns-lbl ns-lbl--short" aria-hidden="true">{{ \App\Support\MasterMarketing\MenuIcons::short($item['label']) }}</span></span>@else<span>{{ $item['label'] }}</span>@endif
+                            <x-nx.icon name="chevron-right" class="ns-chevron" />
+                        </a>
+                    @endforeach
+                </div>
+            @endif
 
             @if (\Illuminate\Support\Facades\Route::has('cookie-preferences'))<a href="{{ route('cookie-preferences') }}" wire:navigate @click="moreOpen = false" class="ns-more__cookie" data-more-cookie>Cookie settings</a>@endif
 

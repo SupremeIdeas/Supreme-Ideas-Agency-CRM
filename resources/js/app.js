@@ -361,3 +361,68 @@ function initAgencyFaqPage() {
 
 document.addEventListener('DOMContentLoaded', initAgencyFaqPage);
 document.addEventListener('livewire:navigated', initAgencyFaqPage);
+
+
+/* Desktop side pane (menu upgrade, owner request 2026-12-15): the page itself is
+   pushed aside by the docked pane's width via a margin — never an overlay/scrim
+   on desktop. One helper shared by every shell that renders <x-more-sheet>. */
+window.nxPageShift = function (on, host) {
+    host = host || document.querySelector('[data-nx-page]')?.parentElement?.parentElement;
+    if (!host) { return; }
+    Array.from(host.children).forEach((n) => {
+        if (['SCRIPT', 'STYLE', 'TEMPLATE'].includes(n.tagName) || n.getAttribute('role') === 'dialog' || n.hasAttribute('data-nx-noshift')) { return; }
+        n.classList.add('nx-pane-shifter');
+        n.classList.toggle('nx-pane-on', !!on);
+    });
+};
+
+/* Docked side pane width: the member's own, within limits that keep the page
+   usable. Dragging the grip (or the arrow keys) changes --mp-w; remembered and
+   re-clamped when the window changes. */
+window.nxPaneLimits = function () {
+    const max = Math.max(260, Math.min(520, Math.round(window.innerWidth * 0.34), window.innerWidth - 760));
+    return [260, max];
+};
+window.nxPaneWidth = function (w, save) {
+    if (window.innerWidth < 1024) { document.documentElement.style.removeProperty('--mp-w'); return; }
+    const [lo, hi] = window.nxPaneLimits();
+    const v = Math.round(Math.min(hi, Math.max(lo, w)));
+    document.documentElement.style.setProperty('--mp-w', v + 'px');
+    document.querySelectorAll('.ns-more__grip').forEach((g) => { g.setAttribute('aria-valuenow', v); g.setAttribute('aria-valuemax', hi); });
+    if (save) { try { localStorage.setItem('nx_pane_w', String(v)); } catch (e) {} }
+    return v;
+};
+window.nxPaneResize = function (grip) {
+    const saved = () => { try { return parseInt(localStorage.getItem('nx_pane_w') || '', 10); } catch (e) { return NaN; } };
+    const s = saved();
+    if (!isNaN(s)) { window.nxPaneWidth(s, false); }
+    if (!window.__nxPaneResizeBound) {
+        window.__nxPaneResizeBound = true;
+        window.addEventListener('resize', () => {
+            const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--mp-w'), 10);
+            const sv = saved();
+            window.nxPaneWidth(isNaN(sv) ? (cur || 320) : sv, false);
+        });
+    }
+    let drag = false;
+    const html = document.documentElement;
+    grip.addEventListener('pointerdown', (e) => { if (window.innerWidth < 1024) { return; } drag = true; html.classList.add('nx-pane-resizing'); grip.setPointerCapture(e.pointerId); e.preventDefault(); });
+    grip.addEventListener('pointermove', (e) => { if (drag) { window.nxPaneWidth(e.clientX, false); } });
+    const end = () => {
+        if (!drag) { return; }
+        drag = false;
+        html.classList.remove('nx-pane-resizing');
+        const cur = parseInt(getComputedStyle(html).getPropertyValue('--mp-w'), 10);
+        if (cur) { window.nxPaneWidth(cur, true); }
+    };
+    grip.addEventListener('pointerup', end);
+    grip.addEventListener('pointercancel', end);
+    grip.addEventListener('dblclick', () => { try { localStorage.removeItem('nx_pane_w'); } catch (e) {} window.nxPaneWidth(320, false); });
+    grip.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) { return; }
+        e.preventDefault();
+        const cur = parseInt(getComputedStyle(html).getPropertyValue('--mp-w'), 10) || 320;
+        const [lo, hi] = window.nxPaneLimits();
+        window.nxPaneWidth(e.key === 'ArrowLeft' ? cur - 24 : e.key === 'ArrowRight' ? cur + 24 : e.key === 'Home' ? lo : hi, true);
+    });
+};

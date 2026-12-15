@@ -49,85 +49,21 @@
 @endphp
 
 <div x-data="{
-        moreOpen: false,
-        navCollapsed: localStorage.getItem('nx_nav_collapsed') === '1',
+        moreOpen: (window.innerWidth >= 1024) && (function () { try { return localStorage.getItem('nx_pane_docked') !== '0' } catch (e) { return true } })(),
         navFloating: localStorage.getItem('nx_nav_floating') !== '0',
         moreLayout: localStorage.getItem('nx_more_layout') === 'list' ? 'list' : 'grid',
      }"
-     x-effect="localStorage.setItem('nx_nav_collapsed', navCollapsed ? '1' : '0'); localStorage.setItem('nx_nav_floating', navFloating ? '1' : '0'); localStorage.setItem('nx_more_layout', moreLayout)"
+     x-effect="localStorage.setItem('nx_nav_floating', navFloating ? '1' : '0'); localStorage.setItem('nx_more_layout', moreLayout); if (window.innerWidth >= 1024) { try { localStorage.setItem('nx_pane_docked', moreOpen ? '1' : '0') } catch (e) {} } window.nxPageShift && window.nxPageShift(moreOpen && window.innerWidth >= 1024)"
      @nx-nav-style.window="navFloating = $event.detail.floating"
      class="min-h-screen">
-    {{-- ============ DESKTOP: Apple-inspired floating side menu ============
-         Collapsible: the toggle shrinks it to an icon-only rail and back to
-         icons + labels. The choice is remembered in localStorage. --}}
-    <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-72 lg:flex-col lg:p-3 lg:transition-[width] lg:duration-300"
-           :class="navCollapsed ? 'lg:!w-24' : ''">
-        <div @class([
-                'nx-sidebar flex h-full flex-col rounded-3xl border border-slate-200/70 bg-gradient-to-b from-primary/5 via-slate-50 to-slate-100 shadow-sm dark:border-white/10',
-                'dark:from-[#16233d] dark:via-[#141f36] dark:to-[#111a2e]' => \App\Support\ThemePreset::slug() === \App\Support\ThemePreset::DEFAULT_SLUG,
-                'dark:bg-none dark:bg-navy' => \App\Support\ThemePreset::slug() !== \App\Support\ThemePreset::DEFAULT_SLUG,
-             ])>
-            <div class="flex items-center py-5" :class="navCollapsed ? 'flex-col justify-center gap-3 px-3' : 'justify-between px-5'">
-                <a href="{{ $brandRoute ?? '#' }}" wire:navigate class="flex items-center" x-show="!navCollapsed">
-                    <x-brand-logo :variant="$headerBrand['variant']" :label="$headerBrand['label']" size="lg" :fallback-icon="$brandIcon" />
-                </a>
-                {{-- Collapsed rail: the wide wordmark can't fit, so the platform favicon (Admin → Branding, else the shipped mark) stands in
-                     for it as a tidy square tile above the expand control. --}}
-                <a href="{{ $brandRoute ?? '#' }}" wire:navigate x-show="navCollapsed" x-cloak class="nx-rail-mark" aria-label="{{ \App\Support\BrandSettings::name() }}">
-                    @if ($__favicon = \App\Support\BrandSettings::favicon())
-                        <img src="{{ $__favicon }}" alt="" width="32" height="32" loading="eager" decoding="async">
-                    @else
-                        <x-icon name="{{ $brandIcon }}" class="h-6 w-6 text-primary" />
-                    @endif
-                </a>
-                <button type="button" @click="navCollapsed = !navCollapsed"
-                        :aria-label="navCollapsed ? 'Expand menu' : 'Collapse menu'" :aria-expanded="(!navCollapsed).toString()"
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100/80 hover:text-slate-700 dark:text-slate-300 dark:hover:bg-white/5">
-                    <span class="transition-transform duration-300" :class="navCollapsed ? '' : 'rotate-180'">
-                        <x-icon name="chevron-right" class="h-5 w-5" />
-                    </span>
-                </button>
-            </div>
-
-            <nav class="flex-1 space-y-1 overflow-y-auto overflow-x-hidden px-3 py-2">
-                @foreach ($allItems as $item)
-                    @if (! empty($item['heading']))
-                        {{-- Section label — groups complementary items (collapsed
-                             sidebar shows a divider instead). --}}
-                        <p x-show="!navCollapsed" class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ $item['heading'] }}</p>
-                        <div x-show="navCollapsed" x-cloak class="mx-auto my-2 h-px w-6 bg-slate-200 dark:bg-white/10"></div>
-                    @else
-                        <a href="{{ route($item['route']) }}" wire:navigate data-tour="nav.{{ $item['route'] }}"
-                           :class="navCollapsed && 'justify-center'"
-                           :title="navCollapsed ? @js($item['label']) : null"
-                           @class([
-                               'nx-navlink group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium',
-                               'is-active' => $isActive($item['route']),
-                               'text-slate-600 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:bg-white/5' => ! $isActive($item['route']),
-                           ])>
-                            @if (class_exists(\App\Support\MasterMarketing\MenuIcons::class))<x-master-marketing.menu-icon :route="$item['route']" :fallback="$item['icon']" :size="24" class="shrink-0" />@else<x-icon :name="$item['icon']" class="h-5 w-5 shrink-0" />@endif
-                            <span class="truncate" x-show="!navCollapsed">{{ $item['label'] }}</span>
-                            @if ($item['badge'] ?? null)
-                                <span x-show="!navCollapsed" class="ml-auto rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-accent-dark dark:text-accent">{{ $item['badge'] }}</span>
-                            @endif
-                        </a>
-                    @endif
-                @endforeach
-            </nav>
-
-            <div class="flex gap-2 border-t border-slate-200/70 p-3 dark:border-white/10"
-                 :class="navCollapsed ? 'flex-col items-center' : 'items-center justify-between'">
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" :title="navCollapsed ? @js(__('nav.sign_out')) : null"
-                            class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100/80 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200">
-                        <x-icon name="log-out" class="h-5 w-5 shrink-0" /> <span x-show="!navCollapsed">{{ __('nav.sign_out') }}</span>
-                    </button>
-                </form>
-                <x-theme-toggle />
-            </div>
-        </div>
-    </aside>
+    {{-- ============ DESKTOP: slim side-pane rail (menu upgrade, owner request 2026-12-15) ============
+         Replaces the old permanent sidebar: a 64px icon rail with one button that
+         opens the full nav as a docked, resizable pane (<x-more-sheet>, below) —
+         same pattern NaaraSim master ships. The rail hides while the pane is open
+         so it never overlaps the pane's own close control. --}}
+    <div x-show="!moreOpen" x-cloak data-nx-noshift class="nx-deskrail hidden lg:flex" style="display:none">
+        <button type="button" data-tour="nav.menu" @click="moreOpen = true" aria-label="{{ __('nav.more') }}" class="nx-deskrail__btn"><x-icon name="grid" class="h-5 w-5" /></button>
+    </div>
 
     {{-- ============ MOBILE: top brand bar ============
          "Invisible until you need it" (BLUEPRINT-batch1-sections §1): a soft
@@ -165,7 +101,7 @@
     @endif
 
     {{-- ============ Page content ============ --}}
-    <div class="lg:pl-72 lg:transition-[padding] lg:duration-300" :class="navCollapsed ? 'lg:!pl-24' : ''">
+    <div class="lg:pl-16">
         {{-- Desktop top strip: header actions (e.g. the notification bell) sit
              top-right of the content, mirroring the mobile header. A SEPARATE
              slot from the mobile one so each Livewire instance has its own id. --}}
@@ -228,7 +164,7 @@
          Extracted to a shared component (owner request) so the Help Center's
          own header can open the exact same sheet, the same way the Numbers
          section header does — see resources/views/components/more-sheet.blade.php. --}}
-    <x-more-sheet :more="$moreForSheet" :promo="$promo" />
+    <x-more-sheet :more="$moreForSheet" :promo="$promo" :all="$allItems" :always="true" :brand-route="$brandRoute" />
 
     @if ($headerPanes)
         <x-header-brain-modal />

@@ -2544,3 +2544,66 @@ html[data-nx-skin] .ns-app:where(:not(.ns-app--flush):not([data-nx-preview] *)) 
 /* "By phone" strip in a Naara thread (MASTER-ONLY): SMS or call the number saved in your own contact. */
 .nc__phone { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px 0; }
 .nc__phone__btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: rgb(var(--nx-teal-ink)); background: rgb(var(--nx-teal) / 0.1); }
+
+/* ============ Desktop side pane (menu upgrade, owner request 2026-12-15) ============
+   Desktop: a slim icon rail replaces the old permanent sidebar; its one button opens
+   the full nav as a docked, resizable pane that pushes the page content aside (never
+   an overlay/scrim on desktop, unlike the mobile "More" sheet). The exact same
+   <x-more-sheet> markup serves both — this block only takes effect at lg (1024px+),
+   so mobile's existing bottom sheet is untouched. */
+html { --mp-w: 320px; --mp-r: 34px; }
+.ns-more__grip { display: none; }
+.ns-more__brand { display: none; }
+@media (min-width: 1024px) {
+    .nx-pane-shifter { transition: margin-inline-start .25s ease; }
+    .nx-pane-shifter.nx-pane-on { margin-inline-start: var(--mp-w); }
+    .is-pane > .ns-scrim { inset: 0 0 0 var(--mp-w); background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+html.nx-pane-resizing, html.nx-pane-resizing * { cursor: col-resize !important; user-select: none !important; }
+html.nx-pane-resizing .nx-pane-shifter, html.nx-pane-resizing .ns-more--pane.ns-sheet { transition: none !important; }
+
+.nx-deskrail { position: fixed; inset: 0 auto 0 0; z-index: 40; width: 4rem; flex-direction: column; align-items: center; padding-top: 16px; }
+.nx-deskrail__btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 16px; cursor: pointer; color: rgb(var(--nx-teal-ink)); background: rgb(var(--nx-surface)); box-shadow: inset 0 0 0 1px rgb(var(--nx-line)), var(--nx-e1); transition: transform .15s ease, background .15s ease; }
+.nx-deskrail__btn:hover { background: rgb(var(--nx-surface-3)); transform: scale(1.05); }
+.nx-deskrail__btn:focus-visible { outline: 2px solid rgb(var(--nx-teal)); outline-offset: 2px; }
+
+/* The full grouped nav list ($all) replaces the per-page partial one ($more) from 1024px up. */
+.ns-more .ns-list[data-more-all] { display: none !important; }
+@media (min-width: 1024px) {
+    .ns-more .ns-list[data-more-main] { display: none !important; }
+    .ns-more .ns-list[data-more-all] { display: block !important; }
+    .ns-more .ns-list.ns-list--grid[data-more-all] { display: grid !important; }
+    .ns-more__group { grid-column: 1 / -1; margin: 10px 4px 0; font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgb(var(--nx-text-2)); }
+
+    /* Shopify/NaaraBrain-style docked pane: a full-height sidebar; the page peeks beside it with a curved edge (the mask leaves the pane solid up to --mp-w and carves the two rounded corners of the page window). */
+    .ns-more--pane.ns-sheet {
+        inset: 0 auto 0 0; width: calc(var(--mp-w) + var(--mp-r)); min-width: 0; height: auto; max-height: none; border-radius: 0;
+        background: rgb(var(--nx-surface-2)); box-shadow: none; overflow: hidden;
+        -webkit-mask: linear-gradient(#000, #000) 0 0 / var(--mp-w) 100% no-repeat, radial-gradient(circle at 100% 100%, transparent calc(var(--mp-r) - .5px), #000 var(--mp-r)) var(--mp-w) 0 / var(--mp-r) var(--mp-r) no-repeat, radial-gradient(circle at 100% 0, transparent calc(var(--mp-r) - .5px), #000 var(--mp-r)) var(--mp-w) 100% / var(--mp-r) var(--mp-r) no-repeat;
+                mask: linear-gradient(#000, #000) 0 0 / var(--mp-w) 100% no-repeat, radial-gradient(circle at 100% 100%, transparent calc(var(--mp-r) - .5px), #000 var(--mp-r)) var(--mp-w) 0 / var(--mp-r) var(--mp-r) no-repeat, radial-gradient(circle at 100% 0, transparent calc(var(--mp-r) - .5px), #000 var(--mp-r)) var(--mp-w) 100% / var(--mp-r) var(--mp-r) no-repeat;
+        transition: transform .34s cubic-bezier(.22, .9, .3, 1), width .34s cubic-bezier(.22, .9, .3, 1); will-change: transform;
+    }
+    .ns-more--pane.translate-y-full { transform: translateX(calc(var(--mp-r) - 100%)); opacity: 1; }
+    .ns-more--pane.translate-y-0 { transform: none; opacity: 1; }
+    .ns-more--pane .ns-handle { display: none; }
+    .ns-more--pane .ns-sheet__head { flex-wrap: wrap; row-gap: 10px; padding-block: calc(env(safe-area-inset-top) + 14px) 8px; padding-inline-start: 14px; padding-inline-end: calc(var(--mp-r, 34px) + 12px); }
+    .ns-more--pane .ns-sheet__head .ns-text { flex: 1 1 auto; }
+    .ns-more--pane .ns-sheet__close { order: 2; margin: 0; }
+    .ns-more--pane .ns-sheet__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-top: 0; padding-inline-start: 10px; padding-inline-end: calc(var(--mp-r, 34px) + 12px); padding-bottom: calc(env(safe-area-inset-bottom) + 16px); }
+    .ns-more--pane .ns-sheet__body > :first-child:not(.nx-more-apps) { max-width: 100%; overflow: hidden; border-radius: 22px; }
+    .ns-more--pane .ns-list.ns-list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 6px 0; }
+    .ns-more--pane .ns-list__row { min-width: 0; }
+    .ns-more--pane .ns-lbl { overflow-wrap: anywhere; }
+
+    /* Drag the edge (or use the arrow keys) to make the docked pane wider or narrower, within limits that keep the page usable (see window.nxPaneResize). */
+    .ns-more__grip { display: block; position: absolute; top: 0; bottom: 0; left: calc(var(--mp-w) - 7px); width: 14px; z-index: 5; cursor: col-resize; touch-action: none; }
+    .ns-more__grip i { position: absolute; top: 50%; left: 5px; width: 4px; height: 46px; margin-top: -23px; border-radius: 99px; background: rgb(var(--nx-text) / .25); transition: background .15s, height .15s; }
+    .ns-more__grip:hover i, .ns-more__grip:focus-visible i, html.nx-pane-resizing .ns-more__grip i { background: rgb(var(--nx-text) / .6); height: 72px; margin-top: -36px; }
+    .ns-more__grip:focus-visible { outline: 2px solid rgb(var(--nx-teal)); outline-offset: -2px; border-radius: 8px; }
+
+    /* The platform logo sits at the top of the docked pane (the old permanent sidebar carried it; a docked pane must too). */
+    .ns-more__brand { display: flex; align-items: center; padding: calc(env(safe-area-inset-top) + 18px) 18px 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nx-pane-shifter, .ns-more--pane.ns-sheet, .ns-more--pane .ns-sheet__head, .ns-more--pane .ns-sheet__body { transition: none !important; }
+}
