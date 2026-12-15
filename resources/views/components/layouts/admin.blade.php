@@ -24,26 +24,14 @@
 
         // Store & pricing.
         $more[] = ['heading' => 'Store & pricing'];
-        $more[] = ['route' => 'admin.esim', 'label' => 'eSIM Control Center', 'icon' => 'signal'];
-        $more[] = ['route' => 'admin.pricing-architect', 'label' => 'Price with Claude', 'icon' => 'zap'];
         $more[] = ['route' => 'admin.coupons', 'label' => 'Coupons', 'icon' => 'gift'];
         $more[] = ['route' => 'admin.announcements', 'label' => 'Announcements', 'icon' => 'bell'];
         $more[] = ['route' => 'admin.notices', 'label' => 'Login notices', 'icon' => 'bell'];
         $more[] = ['route' => 'admin.guides', 'label' => 'User guides', 'icon' => 'help-circle'];
         $more[] = ['route' => 'admin.banners', 'label' => 'Banners', 'icon' => 'image'];
-        // Distinct from "Banners" above (Module 31 — admin-uploaded promo
-        // artwork/coupons): this is the "More from Naara" curated
-        // feature-highlight carousel's own placement toggle (Frontend-UX-fix
-        // blueprint Phase G).
-        $more[] = ['route' => 'admin.banner-placements', 'label' => 'More from Naara banners', 'icon' => 'grid'];
         if (\App\Support\FeatureEntitlements::isMaster()) {
             $more[] = ['route' => 'admin.more-apps', 'label' => 'More Apps', 'icon' => 'grid'];
         }
-        $more[] = ['route' => 'admin.esim-hero', 'label' => 'eSIM hero', 'icon' => 'signal'];
-        $more[] = ['route' => 'admin.numbers-hero', 'label' => 'Numbers hero', 'icon' => 'phone'];
-        $more[] = ['route' => 'admin.numbers-cards', 'label' => 'Numbers cards', 'icon' => 'grid'];
-        $more[] = ['route' => 'admin.bento-icons', 'label' => 'Bento icons', 'icon' => 'image'];
-        $more[] = ['route' => 'admin.credits', 'label' => 'NaaraCredits', 'icon' => 'gift'];
         $more[] = ['route' => 'admin.journey-goals', 'label' => 'Journey Goals', 'icon' => 'star'];
         $more[] = ['route' => 'admin.portfolio', 'label' => 'Portfolio', 'icon' => 'briefcase'];
         $more[] = ['route' => 'admin.agency-content', 'label' => 'Agency Site Content', 'icon' => 'star'];
@@ -55,14 +43,7 @@
         $more[] = ['route' => 'admin.agency-faq', 'label' => 'Agency FAQ', 'icon' => 'help-circle'];
         $more[] = ['route' => 'admin.agency-blog', 'label' => 'Agency Blog', 'icon' => 'file-text'];
         $more[] = ['route' => 'admin.resource-library', 'label' => 'Resource Library', 'icon' => 'book'];
-        $more[] = ['route' => 'admin.social-hunt', 'label' => 'Social Hunt', 'icon' => 'star'];
         $more[] = ['route' => 'admin.brand-directory', 'label' => 'Brand Directory', 'icon' => 'grid'];
-        $more[] = ['route' => 'admin.gift-cards', 'label' => 'Naara Gift', 'icon' => 'gift'];
-        if (class_exists(\App\Livewire\Admin\Handbooks\HandbookManager::class)) {
-            $more[] = ['route' => 'admin.handbooks', 'label' => 'Handbooks', 'icon' => 'book-open'];
-        }
-        $more[] = ['route' => 'admin.gift-hero', 'label' => 'Gift hero', 'icon' => 'gift'];
-        $more[] = ['route' => 'admin.hunt-hero', 'label' => 'Hunt hero', 'icon' => 'star'];
 
         // Money & partners.
         $more[] = ['heading' => 'Money & partners'];
@@ -81,30 +62,6 @@
         $more[] = ['route' => 'admin.kyc', 'label' => 'Identity (KYC)', 'icon' => 'shield'];
         $more[] = ['route' => 'admin.merchants', 'label' => 'Merchants', 'icon' => 'id-card'];
         $more[] = ['route' => 'admin.gif-library', 'label' => 'GIF library', 'icon' => 'star'];
-        if (class_exists(\App\Livewire\Admin\Brain\Settings::class)) {
-            $more[] = ['route' => 'admin.brain', 'label' => 'NaaraBrain', 'icon' => 'sparkles'];
-        }
-        if (class_exists(\App\Livewire\Admin\Brain\AiCosts::class)) {
-            $more[] = ['route' => 'admin.ai-costs', 'label' => 'AI costs', 'icon' => 'sparkles'];
-        }
-        if (class_exists(\App\Livewire\Admin\BusinessSuiteSettingsPage::class)) {
-            $more[] = ['route' => 'admin.business-suite', 'label' => 'Business Suite', 'icon' => 'briefcase'];
-            $more[] = ['route' => 'admin.business-suite.workspace-page', 'label' => 'Business workspace page', 'icon' => 'image'];
-            $more[] = ['route' => 'admin.business-suite.brain-economics', 'label' => 'Brain economics', 'icon' => 'trending-up'];
-        }
-        if (class_exists(\App\Livewire\Admin\N2N\Settings::class)) {
-            $more[] = ['route' => 'admin.n2n', 'label' => 'N2N', 'icon' => 'users'];
-            $more[] = ['route' => 'admin.n2n.brands', 'label' => 'Brand profiles', 'icon' => 'star'];
-            $more[] = ['route' => 'admin.n2n.calls', 'label' => 'Voice calls', 'icon' => 'phone'];
-            $more[] = ['route' => 'admin.n2n.group-calls', 'label' => 'Group calls', 'icon' => 'users'];
-            $more[] = ['route' => 'admin.n2n.notices', 'label' => 'Chat notices', 'icon' => 'bell'];
-            $more[] = ['route' => 'admin.n2n.chat-controls', 'label' => 'Chat controls', 'icon' => 'settings'];
-            $more[] = ['route' => 'admin.n2n.status', 'label' => 'Chat status', 'icon' => 'clock'];
-            $more[] = ['route' => 'admin.n2n.reports', 'label' => 'Chat reports', 'icon' => 'shield'];
-        }
-        if (class_exists(\App\Livewire\Admin\MerchantWidgetControls::class)) {
-            $more[] = ['route' => 'admin.merchant-widgets', 'label' => 'Widgets', 'icon' => 'globe'];
-        }
         $more[] = ['route' => 'admin.partners', 'label' => 'Partners', 'icon' => 'users'];
         $more[] = ['route' => 'admin.developer-api', 'label' => 'Developer API', 'icon' => 'key'];
         // One entry: the hub bar at the top of every White Label page links Purchases, Payments, Licences, Invoices and Payment setup.
@@ -121,20 +78,10 @@
         $more[] = ['route' => 'admin.nav', 'label' => 'Floating nav', 'icon' => 'grid'];
         $more[] = ['route' => 'admin.bottom-nav', 'label' => 'Bottom nav', 'icon' => 'grid'];
         $more[] = ['route' => 'admin.app-builder', 'label' => 'App Builder', 'icon' => 'package'];
-        if (class_exists(\App\Livewire\Admin\MasterMarketing\Installers::class)) {
-            $more[] = ['route' => 'admin.installers', 'label' => 'Installers', 'icon' => 'download'];
-        }
         $more[] = ['route' => 'admin.site', 'label' => 'Marketing site', 'icon' => 'globe'];
-        $more[] = ['route' => 'admin.product-lines', 'label' => 'Product lines', 'icon' => 'package'];
         $more[] = ['route' => 'admin.email-studio', 'label' => 'Email Studio', 'icon' => 'mail'];
         $more[] = ['route' => 'admin.email-broadcast', 'label' => 'Email broadcast', 'icon' => 'send'];
         $more[] = ['route' => 'admin.home-media', 'label' => 'Homepage media', 'icon' => 'play'];
-        if (class_exists(\App\Livewire\Admin\MasterMarketingVideoSections::class)) {
-            $more[] = ['route' => 'admin.marketing-videos', 'label' => 'Marketing videos', 'icon' => 'play'];
-        }
-        if (class_exists(\App\Livewire\Admin\MasterMarketing\ContentLock::class)) {
-            $more[] = ['route' => 'admin.content-lock', 'label' => 'Content protection', 'icon' => 'shield'];
-        }
         $more[] = ['route' => 'admin.sidebar-menu', 'label' => 'Sidebar menu', 'icon' => 'menu'];
         $more[] = ['route' => 'admin.pages', 'label' => 'Custom pages', 'icon' => 'file-text'];
         if (\App\Support\FeatureEntitlements::isMaster()) {
@@ -146,15 +93,6 @@
         $more[] = ['route' => 'admin.tours', 'label' => 'Guided tours', 'icon' => 'compass'];
         if (class_exists(\App\Livewire\Admin\BrandLinks::class)) {
             $more[] = ['route' => 'admin.brand-links', 'label' => 'Business links', 'icon' => 'globe'];
-        }
-        if (class_exists(\App\Livewire\Admin\BrandTrials::class)) {
-            $more[] = ['route' => 'admin.brand-trials', 'label' => 'Naara Pro trials', 'icon' => 'sparkles'];
-        }
-        if (class_exists(\App\Livewire\Admin\FollowRewards::class)) {
-            $more[] = ['route' => 'admin.follow-rewards', 'label' => 'Follow rewards', 'icon' => 'gift'];
-        }
-        if (class_exists(\App\Livewire\Admin\ConversationRouterSimulator::class)) {
-            $more[] = ['route' => 'admin.who-pays', 'label' => 'Who pays?', 'icon' => 'wallet'];
         }
         $more[] = ['route' => 'admin.legal', 'label' => 'Legal', 'icon' => 'shield'];
         $more[] = ['route' => 'admin.cookies', 'label' => 'Cookies', 'icon' => 'shield-check'];
@@ -192,30 +130,9 @@
     if ($isPrivileged || $u->can('tickets.manage')) {
         $support[] = ['route' => 'admin.tickets', 'label' => 'Tickets', 'icon' => 'message-circle'];
     }
-    // Delegated eSIM managers (esim.manage scope) who aren't full admins still
-    // reach the Control Center (BUILD-8 §4.7).
-    if (! $isPrivileged && $u->can('esim.manage')) {
-        $more[] = ['heading' => 'Store & pricing'];
-        $more[] = ['route' => 'admin.esim', 'label' => 'eSIM Control Center', 'icon' => 'signal'];
-    }
     if ($support) {
         $more[] = ['heading' => 'People & support'];
         $more = array_merge($more, $support);
-    }
-
-    // NCI Operations Center (BUILD-17) — admin/super_admin, plus staff with nci.view.
-    if ($isPrivileged || $u->can('nci.view')) {
-        $more[] = ['heading' => 'Operations (NCI)'];
-        $more[] = ['route' => 'admin.nci.registry', 'label' => 'Provider Registry', 'icon' => 'package'];
-        if ($isPrivileged && \Illuminate\Support\Facades\Route::has('admin.provider-logins')) {
-            $more[] = ['route' => 'admin.provider-logins', 'label' => 'Provider Logins', 'icon' => 'lock'];
-        }
-        if ($isPrivileged && \Illuminate\Support\Facades\Route::has('admin.respond-setup-guide')) {
-            $more[] = ['route' => 'admin.respond-setup-guide', 'label' => 'Respond Setup Guide', 'icon' => 'book-open'];
-        }
-        $more[] = ['route' => 'admin.nci.health', 'label' => 'Health Monitor', 'icon' => 'signal'];
-        $more[] = ['route' => 'admin.nci.routing', 'label' => 'Routing Console', 'icon' => 'grid'];
-        $more[] = ['route' => 'admin.nci.wallets', 'label' => 'Wallets', 'icon' => 'wallet'];
     }
 
     // System — super-admin only.

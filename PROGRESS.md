@@ -59,6 +59,41 @@
    (the "What brings you to Naara?" onboarding wizard, a NaaraSim "Refer & Earn" promo banner, eSIM/
    Numbers dashboard banners) — real, separate cleanup, not touched by this entry.
 
+0s. **Admin nav declutter: ~25 live, clickable NaaraSim-product-only screens removed from the admin
+   side-pane (owner directive, 2026-12-15, "begin the fire until you are done with all builds and
+   orchestration") — done.** This is a different problem from Phase 1's "disconnect-first" strip: Phase
+   1 covered *public/customer* routes (eSIM, Numbers, GiftCards). The *admin* nav array in
+   `resources/views/components/layouts/admin.blade.php` had never had the same pass — it still linked
+   to dozens of screens that only make sense for a NaaraSim product install, confirmed one-by-one via
+   each component's own docblock before removal (not guessed): eSIM Control Center, "Price with Claude"
+   (eSIM/Numbers PricingEngine-specific — unrelated to the new agency `ServicePlan` pricing built this
+   session), eSIM/Numbers hero+cards, Bento icons + Product lines (both explicitly homepage-showcase
+   tools for NaaraSim's own marketing CMS, which this fork's real public site — hardcoded `agency/*`
+   Blade + `AgencyContent`/`AgencyNavLink` — never uses), NaaraCredits, Naara Gift + Gift hero, "More
+   from Naara banners", Social Hunt + Hunt hero, NaaraBrain + AI costs (CLAUDE.md's own "master-only
+   naming" rule flags `brain` in a path), the 3-screen Business Suite block and all 8 N2N screens (both
+   PERMANENTLY MASTER-ONLY per CLAUDE.md), Merchant Widgets (ditto), Installers/Marketing
+   videos/Content protection (all `MasterMarketing\*`, ditto), Handbooks (CLAUDE.md's own "HANDBOOK
+   EDITORIAL STANDARD... master only"), Naara Pro trials, Follow rewards, "Who pays?" simulator, and the
+   whole "Operations (NCI)" admin group (Provider Registry/Health Monitor/Routing Console/Wallets — the
+   eSIM/Numbers/SMS provider-ops backend) plus the delegated-eSIM-manager nav branch that fed it.
+   **Kept on purpose**: White Label (relevant to this fork's own Phase 2 License Authority roadmap, not
+   master-only oversight-of-others content), and every genuinely generic screen — Payment Gateways,
+   Payouts/Payout health/settings, Refunds & Disputes, Reconciliation, Analytics, KYC, Merchants, GIF
+   library, Developer API, Partners, Branding/Theme/Legal/Cookies, all the real Agency* admin screens.
+   This is purely additive nav-array-line removal (the Phase 1 pattern) — no route, Livewire component,
+   model, or migration was touched; every removed screen's underlying class stays completely intact and
+   reachable if visited directly, it's just no longer advertised in the nav. Verified via Playwright
+   (logged in as the seeded super_admin, screenshotted `/adminheavens`, scraped every visible nav
+   label): none of the ~25 removed labels appear anywhere in the panel; everything kept (incl. White
+   Label) still renders. **Note for future sessions**: this repo's `ADMIN_PATH` env value is
+   `adminheavens`, not the `adminmaster` CLAUDE.md uses as its generic example — check `.env` before
+   assuming the path.
+   **Still open, not part of this entry** (per the prior entry's own note, task #92's original scope
+   doesn't cover it): the *customer*-facing dashboard "More" sheet still shows the Naara onboarding
+   wizard, a "Refer & Earn" banner, and eSIM/Numbers banners — separate cleanup, customer side not admin
+   side.
+
 0q. **Pricing plans + subscriptions system (owner request, 2026-12-15, "we can be able to add plans
    by service and any subscription plans... with payment gateway and project tracking and all") —
    core build done; sandbox-key live verification is NEXT.** Locked-in scoping answers from the
