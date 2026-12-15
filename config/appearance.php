@@ -7,8 +7,10 @@
  */
 return [
     // What a user with no saved choice gets (and the fallback when a preset is disabled or locked out).
-    'default_skin' => 'surface',
-    'default_accent' => 'teal',
+    // Owner request, 2026-12-15 ("I choose Clay"): Clay + the real Supreme Ideas brand accent (not Naara
+    // teal) is the agency's own signature look — see the 'agency' accent entry below for why.
+    'default_skin' => 'clay',
+    'default_accent' => 'agency',
 
     // Passport skin (§44): the country shown when a member has no active single-country eSIM and no profile country.
     'default_country' => 'ng',
@@ -22,19 +24,19 @@ return [
 
     // key => label, group, blurb, default access (free|pro), min plan tier (Prompt 21 §6), sort
     'skins' => [
-        'surface' => ['label' => 'Naara Surface', 'group' => 'Core', 'blurb' => 'Layered depth with one bold action card.', 'access' => 'free', 'min_plan_tier' => null, 'sort' => 1],
+        'surface' => ['label' => 'Surface', 'group' => 'Core', 'blurb' => 'Layered depth with one bold action card.', 'access' => 'free', 'min_plan_tier' => null, 'sort' => 1],
         'calm' => ['label' => 'Calm', 'group' => 'Core', 'blurb' => 'Flat and tonal. The quietest option.', 'access' => 'pro', 'min_plan_tier' => 1, 'sort' => 2],
         'vivid' => ['label' => 'Vivid', 'group' => 'Core', 'blurb' => 'Saturated gradient cards and solid accent rows.', 'access' => 'pro', 'min_plan_tier' => 1, 'sort' => 3],
         'ledger' => ['label' => 'Ledger', 'group' => 'Core', 'blurb' => 'Flat statement look: hairlines, left tone bars, dashed rules.', 'access' => 'pro', 'min_plan_tier' => 1, 'sort' => 4],
         'daybreak' => ['label' => 'Daybreak', 'group' => 'Soft', 'blurb' => 'Light-first pastel wash, soft shadows, round tiles.', 'access' => 'pro', 'min_plan_tier' => 1, 'sort' => 5],
         'paper' => ['label' => 'Paper', 'group' => 'Soft', 'blurb' => 'Warm editorial paper, serif headings, stamp pills.', 'access' => 'pro', 'min_plan_tier' => 1, 'sort' => 6],
-        'clay' => ['label' => 'Clay', 'group' => 'Soft', 'blurb' => 'Soft inflated 3D cards and pressed inputs.', 'access' => 'free', 'min_plan_tier' => null, 'sort' => 7],
+        'clay' => ['label' => 'Clay', 'group' => 'Soft', 'blurb' => 'Soft inflated 3D cards and pressed inputs.', 'access' => 'free', 'min_plan_tier' => null, 'sort' => 7, 'tag' => 'Agency Pick', 'perk' => 'The agency\'s own signature look — tactile cards, pressed inputs, zero flat surfaces.'],
         'dotgrid' => ['label' => 'Dot-grid', 'group' => 'Textured', 'blurb' => 'Two-scale dot lattice fading from each card corner.', 'access' => 'free', 'min_plan_tier' => null, 'sort' => 8],
         'aurora' => ['label' => 'Aurora', 'group' => 'Textured', 'blurb' => 'Glow, orbit rings and a signature motif per card.', 'access' => 'pro', 'min_plan_tier' => 2, 'sort' => 9],
-        'glass' => ['label' => 'Glass', 'group' => 'Material', 'blurb' => 'Frosted translucent layers over a soft colour mesh.', 'access' => 'free', 'min_plan_tier' => null, 'sort' => 10],
+        'glass' => ['label' => 'Glass', 'group' => 'Material', 'blurb' => 'Frosted translucent layers over a soft colour mesh.', 'access' => 'free', 'min_plan_tier' => null, 'sort' => 10, 'tag' => 'Recommended', 'perk' => 'The same frosted-material language as the public site\'s Global Widget.'],
         'halo' => ['label' => 'Halo', 'group' => 'Material', 'blurb' => 'Glowing gradient borders that slowly orbit each card.', 'access' => 'pro', 'min_plan_tier' => 2, 'sort' => 11],
         'neo' => ['label' => 'Neo', 'group' => 'Bold', 'blurb' => 'Bold outlines and hard offset shadows.', 'access' => 'free', 'min_plan_tier' => null, 'sort' => 12],
-        'noir' => ['label' => 'Noir', 'group' => 'Bold', 'blurb' => 'True-black OLED, hairlines, accent only where it counts.', 'access' => 'pro', 'min_plan_tier' => 1, 'sort' => 13],
+        'noir' => ['label' => 'Noir', 'group' => 'Bold', 'blurb' => 'True-black OLED, hairlines, accent only where it counts.', 'access' => 'pro', 'min_plan_tier' => 1, 'sort' => 13, 'tag' => 'Recommended', 'perk' => 'A quiet, professional dashboard for long client-review sessions.'],
         'adire' => ['label' => 'Adire', 'group' => 'Culture', 'blurb' => 'Indigo and cream resist-dye patterns, rooted in Nigerian textile.', 'access' => 'pro', 'min_plan_tier' => 3, 'sort' => 14],
         'blueprint' => ['label' => 'Blueprint', 'group' => 'Themed', 'blurb' => 'Technical drawing: grid paper, dashed outlines, corner ticks.', 'access' => 'pro', 'min_plan_tier' => 3, 'sort' => 15],
         'clarity' => ['label' => 'Clarity', 'group' => 'Access', 'blurb' => 'High-contrast, large-print accessibility preset.', 'access' => 'pro', 'min_plan_tier' => 3, 'sort' => 16],
@@ -61,6 +63,12 @@ return [
 
     // Accent presets (Prompt 20 §16). Dark values; `light` overrides only what differs in light mode.
     'accents' => [
+        // The real Supreme Ideas Agency brand (resources/css/agency-brand.css's --agency-sky/--agency-blue,
+        // the same colours the public site's own .btn-glow gradient and .bg-navysky card wash use) — owner
+        // request, 2026-12-15, pairing Clay's shape language with the agency's own colour instead of the
+        // inherited Naara teal.
+        'agency' => ['label' => 'Supreme Sky', 'dark' => ['teal' => '14 165 233', 'cta_a' => '2 132 199', 'cta_b' => '37 99 235', 'teal_ink' => '125 211 252', 'acc_a' => '14 165 233', 'acc_b' => '37 99 235', 'acc_c' => '30 58 138'],
+            'light' => ['teal_ink' => '3 105 161', 'cta_a' => '2 132 199', 'cta_b' => '29 78 216'], 'access' => 'free'],
         'teal' => ['label' => 'Naara Teal', 'dark' => ['teal' => '16 181 174', 'cta_a' => '12 130 124', 'cta_b' => '6 128 124', 'teal_ink' => '61 219 208', 'acc_a' => '12 130 126', 'acc_b' => '6 118 128', 'acc_c' => '4 84 99'],
             'light' => ['teal' => '10 155 148', 'cta_a' => '10 130 123', 'cta_b' => '5 118 114', 'teal_ink' => '0 103 98'], 'access' => 'free'],
         'ocean' => ['label' => 'Ocean', 'dark' => ['teal' => '40 150 235', 'cta_a' => '32 119 198', 'cta_b' => '22 96 184', 'teal_ink' => '125 194 255', 'acc_a' => '32 119 192', 'acc_b' => '22 96 176', 'acc_c' => '14 64 128'],

@@ -38,6 +38,7 @@
                     <span class="ns-skin-card__head">
                         <span><b>{{ $s['label'] }}</b><small>{{ $s['blurb'] }}</small></span>
                         @if ($key === $defaultSkin)<span class="ns-pill ns-pill--best">{{ __('appearance.default') }}</span>@endif
+                        @if (! empty($s['tag']))<span class="ns-pill ns-pill--rec">{{ $s['tag'] }}</span>@endif
                         @if (in_array($key, $lockedSkins ?? [], true))<span class="ns-pill"><x-nx.icon name="lock" /> {{ __('appearance.premium_badge') }}</span>@endif
                         <span class="ns-check"><x-nx.icon name="check" /></span>
                     </span>

@@ -4,12 +4,12 @@ return [
     'menu' => 'Appearance',
     'back' => 'Back',
     'title' => 'Appearance',
-    'subtitle' => 'Pick how Naara looks for you. Only your account changes.',
+    'subtitle' => 'Pick how Supreme Ideas CRM looks for you. Only your account changes.',
     'only_you' => 'Saved to your account only. Nobody else is affected.',
     'locked' => 'Appearance is managed by your operator.',
     'saved' => 'Saved to your account',
     'default' => 'Default',
-    'premium_badge' => 'Naara Pro',
+    'premium_badge' => 'Premium',
     'mode_label' => 'Mode',
     'mode' => [
         'light' => 'Light',
@@ -69,7 +69,7 @@ return [
             'deep' => 'Deep',
         ],
         'font' => [
-            'naara' => 'Naara',
+            'naara' => 'Brand',
             'system' => 'System',
             'serif' => 'Serif headings',
             'mono' => 'Mono numbers',
@@ -84,6 +84,6 @@ return [
         'slow_down' => 'Too many changes. Please wait a moment.',
         'invalid' => 'That choice is not available.',
         'hex' => 'Use a hex colour like #8b5cf6.',
-        'premium' => 'This skin comes with a Naara Pro plan that includes premium skins.',
+        'premium' => 'This skin comes with a plan that includes premium skins.',
     ],
 ];

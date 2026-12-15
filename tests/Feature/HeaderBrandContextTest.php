@@ -9,10 +9,9 @@ use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 /**
- * Route-aware header branding (owner request): the umbrella Naara family mark
- * everywhere on the dashboard EXCEPT a product's own surface, where the header
- * wears that product's mark so it stands out — NaaraSim on the eSIM/number
- * surfaces, Naara Gift on the gift storefront. The mark lives in the header
+ * Route-aware header branding: the real Supreme Ideas Agency mark everywhere on this fork's dashboard,
+ * except the two inherited NaaraSim surfaces Phase 1 deliberately kept reachable (numbers/messaging) and
+ * the gift-card storefront, which still wear their own inherited marks. The mark lives in the header
  * chrome, never "down" in the page body.
  */
 class HeaderBrandContextTest extends TestCase
@@ -31,12 +30,12 @@ class HeaderBrandContextTest extends TestCase
         return $this->get('/__probe/route')->json();
     }
 
-    public function test_esim_and_number_surfaces_wear_the_naarasim_mark(): void
+    public function test_esim_and_number_surfaces_wear_the_product_mark(): void
     {
         foreach (['catalogue', 'numbers', 'numbers.dialer', 'numbers.contacts'] as $route) {
             $logo = $this->logoOn($route);
-            $this->assertSame('product', $logo['variant'], "$route should wear the NaaraSim mark");
-            $this->assertSame('NaaraSim', $logo['label']);
+            $this->assertSame('product', $logo['variant'], "$route should wear the product mark");
+            $this->assertSame('Supreme Ideas CRM', $logo['label']);
         }
     }
 
@@ -47,16 +46,16 @@ class HeaderBrandContextTest extends TestCase
         $this->assertSame('Naara Gift', $logo['label']);
     }
 
-    public function test_everywhere_else_wears_the_naara_family_mark(): void
+    public function test_everywhere_else_wears_the_agency_mark(): void
     {
         foreach (['dashboard', 'wallet', 'rewards', 'support', 'account'] as $route) {
             $logo = $this->logoOn($route);
-            $this->assertSame('family', $logo['variant'], "$route should wear the umbrella Naara mark");
-            $this->assertNull($logo['label']);
+            $this->assertSame('agency', $logo['variant'], "$route should wear the Supreme Ideas Agency mark");
+            $this->assertSame('Supreme Ideas CRM', $logo['label']);
         }
     }
 
-    public function test_the_catalogue_header_shows_the_naarasim_mark_not_the_family_mark(): void
+    public function test_the_catalogue_header_shows_the_product_mark_not_the_agency_mark(): void
     {
         $user = User::factory()->create(['email_verified_at' => now(), 'is_active' => true]);
 
@@ -66,12 +65,13 @@ class HeaderBrandContextTest extends TestCase
             ->assertDontSee('naara-logo', false);  // …and the umbrella mark is gone here
     }
 
-    public function test_the_dashboard_header_shows_the_family_mark(): void
+    public function test_the_dashboard_header_shows_the_agency_mark(): void
     {
         $user = User::factory()->create(['email_verified_at' => now(), 'is_active' => true]);
 
         $this->actingAs($user)->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('naara-logo', false);
+            ->assertSee('supreme-ideas', false)
+            ->assertDontSee('naara-logo', false);
     }
 }

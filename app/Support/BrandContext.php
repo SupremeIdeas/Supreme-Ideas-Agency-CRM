@@ -3,15 +3,13 @@
 namespace App\Support;
 
 /**
- * Route-aware header branding (owner request). The dashboard chrome wears the
- * umbrella "Naara" family mark almost everywhere — but on a product's OWN
- * surface it swaps to that product's mark so the surface stands out:
- *
- *   - NaaraSim (product)  → the eSIM/data surface AND the number surfaces
- *                           (call + SMS/message), which are all NaaraSim.
- *   - Naara Gift (gift)   → the gift-card storefront.
- *   - Naara family        → everywhere else on the dashboard (home, wallet,
- *                           rewards, account, support, …).
+ * Route-aware header branding. Inherited from NaaraSim, where the dashboard chrome wore the umbrella "Naara"
+ * family mark almost everywhere and swapped to a sub-product's own mark on that sub-product's surface. This
+ * fork is not a multi-brand umbrella — every screen belongs to Supreme Ideas Agency's own CRM — so the
+ * fallback (and almost everything else) wears the real Supreme Ideas Agency mark (`agency`, BrandSettings'
+ * 'agency' logo variant). The 'product'/'gift' entries only remain for the two NaaraSim surfaces Phase 1 of
+ * the fork deliberately kept reachable (the number/messaging routes; see CLAUDE.md "DISCONNECT-FIRST, NOT
+ * DELETE-FIRST") and should be reconsidered if those are ever fully disconnected.
  *
  * This lives in the header (the desktop sidebar brand + the mobile top bar), not
  * inside the page body — the mark is chrome, not content.
@@ -58,6 +56,6 @@ class BrandContext
             }
         }
 
-        return ['variant' => 'family', 'label' => null];
+        return ['variant' => 'agency', 'label' => 'Supreme Ideas CRM'];
     }
 }
