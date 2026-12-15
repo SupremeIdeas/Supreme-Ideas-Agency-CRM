@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * DB-backed replacement for the hardcoded `App\Support\AgencyServices`
@@ -64,6 +65,11 @@ class AgencyService extends Model
         return $query->orderBy('sort_order')->orderBy('id');
     }
 
+    public function plans(): HasMany
+    {
+        return $this->hasMany(ServicePlan::class);
+    }
+
     /**
      * Reconstructs the exact nested array shape `AgencyServices::catalog()`
      * used to return for one service, for `agency/services/show.blade.php`
@@ -98,6 +104,9 @@ class AgencyService extends Model
         $out['portfolio_tags'] = $this->portfolio_tags ?? [];
         $out['faqs'] = $this->faqs ?? [];
         $out['cta_title'] = $this->cta_title ?? '';
+        $out['plans'] = $this->relationLoaded('plans')
+            ? $this->plans->sortBy('sort_order')->values()->all()
+            : $this->plans()->active()->ordered()->get()->all();
 
         return $out;
     }

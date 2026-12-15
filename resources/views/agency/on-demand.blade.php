@@ -1,10 +1,6 @@
 @php
     $logos = ['logo-sparkin' => 'Sparkin', 'logo-flip-kodes' => 'Flip Kodes', 'logo-essential-farm' => 'Essential Farm', 'logo-destiny-furniture' => 'Destiny Furniture', 'logo-ndundu' => 'Ndundu', 'logo-goodness' => 'Goodness', 'logo-anaconder' => 'Anaconder', 'logo-2warrior-hub' => '2Warrior Hub'];
-    $plans = [
-        ['title' => 'Core Partnership', 'price' => '£2,000/mo', 'tag' => 'Operational Stability'],
-        ['title' => 'Growth Partnership', 'price' => '£3,200/mo', 'tag' => 'Strategic Acceleration'],
-        ['title' => 'Scale Partnership', 'price' => '£4,980/mo', 'tag' => 'Campaign Dominance'],
-    ];
+    $onDemandPlans = \App\Models\ServicePlan::whereHas('agencyService', fn ($q) => $q->where('slug', 'on-demand'))->active()->ordered()->get();
     $toolkit = [
         'Design' => ['Social Media Assets', 'Marketing Collateral', 'Slide Decks & Presentations', 'Digital Ads & Banners', '...and more'],
         'Development' => ['Website Updates & Fixes', 'New Landing Page Builds', 'Technical SEO Audits', 'Speed Tuning', '...and more'],
@@ -66,12 +62,28 @@
         <div class="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 class="text-center text-2xl font-bold text-slate-900 dark:text-white">A Plan To Fit Your Ambition.</h2>
             <div class="mt-10 grid gap-6 sm:grid-cols-3">
-                @foreach ($plans as $p)
-                    <div class="rounded-2xl border border-slate-200/70 p-6 text-center dark:border-white/10">
-                        <h3 class="font-bold text-slate-900 dark:text-white">{{ $p['title'] }}</h3>
-                        <p class="mt-2 text-3xl font-black text-agency-sky">{{ $p['price'] }}</p>
-                        <span class="mt-2 inline-block rounded-full bg-agency-ink px-3 py-1 text-xs font-bold text-white dark:bg-white dark:text-agency-ink">{{ $p['tag'] }}</span>
-                        <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow mt-5 block rounded-full py-2.5 text-sm font-bold transition hover:-translate-y-0.5">Explore Partnership</a>
+                @foreach ($onDemandPlans as $plan)
+                    <div class="relative rounded-2xl border border-slate-200/70 p-6 text-center dark:border-white/10" x-data="{ loading: false }">
+                        @if ($plan->badge)
+                            <x-nx.pill variant="gold" class="absolute -top-3 left-1/2 -translate-x-1/2">{{ $plan->badge }}</x-nx.pill>
+                        @endif
+                        <h3 class="font-bold text-slate-900 dark:text-white">{{ $plan->name }}</h3>
+                        <p class="mt-2 text-3xl font-black text-agency-sky">£{{ number_format((float) $plan->price, 0) }}<span class="text-base font-bold">/mo</span></p>
+                        @if ($plan->description)
+                            <x-nx.pill class="mt-2">{{ $plan->description }}</x-nx.pill>
+                        @endif
+                        @auth
+                            <form method="POST" action="{{ route('agency.subscriptions.checkout', ['plan' => $plan->id, 'gateway' => 'stripe']) }}" @submit="loading = true">
+                                @csrf
+                                <button type="submit" :disabled="loading" class="agency-btn-glow mt-5 flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-bold transition hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60">
+                                    <svg x-show="loading" x-cloak class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.37 0 0 5.37 0 12h4Z"/></svg>
+                                    <span x-show="!loading">Subscribe</span>
+                                    <span x-show="loading" x-cloak>Redirecting…</span>
+                                </button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}" class="agency-btn-glow mt-5 block rounded-full py-2.5 text-sm font-bold transition hover:-translate-y-0.5">Sign in to subscribe</a>
+                        @endauth
                     </div>
                 @endforeach
             </div>

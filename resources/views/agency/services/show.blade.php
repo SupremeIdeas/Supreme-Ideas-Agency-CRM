@@ -196,6 +196,90 @@
         </section>
     @endif
 
+    {{-- Pricing plans (owner request, 2026-12-15). Primary gateway defaults by
+         currency, Paystack for NGN, Stripe otherwise, with the other gateway
+         offered as a plain secondary link, never two equal-weight buttons
+         competing for the same decision. --}}
+    @if (! empty($service['plans']))
+        <section class="bg-agency-ink py-16 text-white">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <h2 class="text-center text-3xl font-black">Pricing</h2>
+                <p class="mx-auto mt-3 max-w-xl text-center text-slate-300">Pick the plan that fits, pay securely, and your project appears in your dashboard the moment payment clears.</p>
+
+                {{-- lg:grid-cols-1 lg:grid-cols-2 lg:grid-cols-3 (keeps Tailwind's scanner seeing these literal strings) --}}
+                @php($planCount = count($service['plans']))
+                @php($gridClass = $planCount >= 3 ? 'lg:grid-cols-3' : ($planCount === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-1'))
+                <div class="mt-12 grid gap-6 sm:grid-cols-2 {{ $gridClass }}">
+                    @foreach ($service['plans'] as $plan)
+                        @php($primaryGateway = $plan->currency === 'NGN' ? 'paystack' : 'stripe')
+                        @php($secondaryGateway = $primaryGateway === 'stripe' ? 'paystack' : 'stripe')
+                        @php($symbol = ['USD' => '$', 'GBP' => '£', 'NGN' => '₦'][$plan->currency] ?? $plan->currency.' ')
+                        @php($checkoutRoute = $plan->billing_type === 'subscription' ? 'agency.subscriptions.checkout' : 'agency.service-plans.checkout')
+                        <div class="relative flex flex-col rounded-2xl bg-white/5 p-7 ring-1 ring-white/10 {{ $plan->badge ? 'ring-2 ring-agency-yellow/60' : '' }}">
+                            @if ($plan->badge)
+                                <x-nx.pill variant="gold" class="absolute -top-3 left-7">{{ $plan->badge }}</x-nx.pill>
+                            @endif
+                            <h3 class="text-lg font-bold">{{ $plan->name }}</h3>
+                            @if ($plan->description)
+                                <p class="mt-1 text-sm text-slate-300">{{ $plan->description }}</p>
+                            @endif
+                            <p class="mt-5">
+                                <span class="text-4xl font-black">{{ $symbol }}{{ number_format((float) $plan->price, 0) }}</span>
+                                @if ($plan->billing_type === 'subscription')
+                                    <span class="text-sm text-slate-400">/{{ $plan->interval === 'monthly' ? 'mo' : ($plan->interval === 'quarterly' ? 'qtr' : 'yr') }}</span>
+                                @elseif ($plan->deposit_percent)
+                                    <span class="block text-xs text-slate-400">{{ $plan->deposit_percent }}% deposit, rest on completion</span>
+                                @endif
+                            </p>
+
+                            @if (! empty($plan->features))
+                                <ul class="mt-6 flex-1 space-y-2.5 text-sm text-slate-300">
+                                    @foreach ($plan->features as $feature)
+                                        <li class="flex items-start gap-2.5">
+                                            <x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 {{ $accent['text'] }}" /> {{ $feature }}
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                <div class="flex-1"></div>
+                            @endif
+
+                            <div class="mt-7" x-data="{ loading: false }">
+                                @auth
+                                    <form method="POST" action="{{ route($checkoutRoute, ['plan' => $plan->id, 'gateway' => $primaryGateway]) }}" @submit="loading = true">
+                                        @csrf
+                                        <button type="submit" :disabled="loading"
+                                                class="agency-btn-glow flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60">
+                                            <svg x-show="loading" x-cloak class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.37 0 0 5.37 0 12h4Z"/></svg>
+                                            <span x-show="!loading">{{ $plan->billing_type === 'subscription' ? 'Subscribe' : 'Get Started' }}</span>
+                                            <span x-show="loading" x-cloak>Redirecting…</span>
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="{{ route($checkoutRoute, ['plan' => $plan->id, 'gateway' => $secondaryGateway]) }}" @submit="loading = true" class="mt-2">
+                                        @csrf
+                                        <button type="submit" :disabled="loading" class="w-full text-center text-xs font-semibold text-slate-400 underline decoration-dotted hover:text-white disabled:pointer-events-none">
+                                            or pay with {{ ucfirst($secondaryGateway) }}
+                                        </button>
+                                    </form>
+                                @else
+                                    {{-- This app's login flow has no custom return-to-origin query param
+                                         (checked: only redirect()->intended(), driven by the auth
+                                         middleware's own session capture, not a URL param) — a guest signs
+                                         in and lands on their dashboard, same as every other gated action
+                                         on this site. --}}
+                                    <a href="{{ route('login') }}"
+                                       class="agency-btn-glow flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-bold transition hover:-translate-y-0.5">
+                                        {{ $plan->billing_type === 'subscription' ? 'Sign in to subscribe' : 'Sign in to get started' }}
+                                    </a>
+                                @endauth
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Related case studies --}}
     @if ($relatedCases->isNotEmpty())
         <section class="bg-white py-16 dark:bg-[#0A1420]">

@@ -34,7 +34,9 @@ class AgencyServices
     public static function find(string $slug): ?array
     {
         try {
-            return AgencyService::published()->where('slug', $slug)->first()?->toContentArray();
+            return AgencyService::published()->where('slug', $slug)
+                ->with(['plans' => fn ($q) => $q->active()->ordered()])
+                ->first()?->toContentArray();
         } catch (\Throwable) {
             return null;
         }

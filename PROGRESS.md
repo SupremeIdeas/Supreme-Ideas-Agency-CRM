@@ -9,6 +9,65 @@
 
 ## NEXT
 
+0q. **Pricing plans + subscriptions system (owner request, 2026-12-15, "we can be able to add plans
+   by service and any subscription plans... with payment gateway and project tracking and all") —
+   core build done; sandbox-key live verification is NEXT.** Locked-in scoping answers from the
+   owner this session: Paystack (NGN/Africa) + Stripe (GBP/USD, international); reuse the existing
+   Phase 3 Core Agency OS for project tracking rather than a new data model; true auto-charge
+   recurring billing via the gateway's own subscription API (not manual renewal invoices); the
+   admin visual form-builder rebuild was also approved but deliberately deferred — this pricing
+   work was called out as the thing to do first.
+   **Major discovery that avoided duplicate work**: before writing anything, confirmed a full
+   `App\Services\Payments\PaymentGatewayInterface` abstraction already exists with 9 working
+   gateways (`app('pay.stripe')`, `app('pay.paystack')`, etc. — see `AppServiceProvider`), that
+   `App\Services\Platform\PlatformEarningsService` is already the live, idempotent, atomic agency-
+   revenue ledger used by `InvoiceInstallmentWebhookController` (Phase 4), and that
+   `App\Livewire\Agency\ProjectTracker` (`agency.tracker`) already IS the client-facing read-only
+   project portal the owner wanted reused — all three were reused as-is, not rebuilt.
+   **Built**: `service_plans`/`service_purchases`/`subscriptions`/`subscription_charges` tables +
+   models (`ServicePlan`, `ServicePurchase`, `Subscription`, `SubscriptionCharge`); a
+   `SubscriptionCapableGateway` interface implemented only on `StripeGateway`/`PaystackGateway`
+   (same selective-capability-interface pattern as the existing `RefundableGateway`); a one-time
+   purchase flow (`ServicePlanPurchaseController` + `ServicePurchaseWebhookController`, deposit/
+   completion split mirroring `Invoice::markSentAndSplit()`); a subscription flow
+   (`SubscriptionPurchaseController` + `SubscriptionWebhookController`, activate/renew/fail/cancel);
+   `App\Services\Agency\ServicePlanProvisioningService` as the single shared provisioning point both
+   webhooks call (creates a `Workspace`+`Project` at `status=paid`, no fabricated milestones — staff
+   adds those normally); admin CRUD (`ServicePlanManager` per service, `ServicePurchasesManager`
+   read-only list with a gateway-routed cancel action, never a direct DB status flip); a real
+   pricing-card section on every generic service page (`agency/services/show.blade.php`) and a real
+   "Sign in to subscribe" CTA on `/on-demand` wired to 3 real `ServicePlan` subscription rows
+   (Core/Growth/Scale Partnership, same prices as the old hardcoded copy) attached to a new,
+   deliberately **unpublished** `AgencyService` row (`slug=on-demand`) — unpublished so it stays out
+   of `AgencyServices::slugs()`/the services nav grid (On Demand already has its own dedicated route
+   and mega-menu entry) while still giving `ServicePlan.agency_service_id` a valid FK target and
+   showing up in the admin plan-manager's service picker like any other service.
+   **Verified via `php artisan tinker` simulation** (no live gateway keys exist yet — see below):
+   deposit/completion split math, full one-time-purchase→provisioning→earnings-accrual path,
+   subscription activate→provision→charge→accrual path, renewal-matching idempotency (same
+   `current_period_end` is not double-charged), and `PlatformEarningsService::accrue()` replay
+   idempotency (same `reference` does not double-count) — all test ledger rows were deleted
+   afterward so the dev-DB "real" earnings balance stayed at its true 0.
+   **Gotcha for next session — real Blade compiler bug, not a content mistake**: a multi-line
+   `@php ... @endphp` block in `agency/services/show.blade.php` silently failed to compile at all
+   (Blade's directive compiler desynced partway through the file and passed the raw `@if`/`@php`/
+   `@endphp` text straight through as literal uncompiled text, while everything before and after it
+   in the same file compiled fine) — this produced a genuinely misleading "Undefined variable
+   $gridClass" runtime error even though the raw source and every brace/paren looked completely
+   correct. `php artisan tinker`'s own `view()->render()` only ever surfaced this as a non-fatal
+   PHP warning (tinker's error_reporting swallows it), so the bug was invisible until tested over
+   real HTTP, where Laravel's `HandleExceptions` converts the same warning into a hard 500. Fixed
+   by replacing every multi-line `@php ... @endphp` block in that file with one-statement
+   `@php($var = ...)` directives instead — do the same if this resurfaces elsewhere rather than
+   re-debugging the block's content for a typo that isn't there.
+   **NEXT**: request real Paystack + Stripe **test-mode** secret keys (the in-session credential
+   form came back `not_saved` — no form was completed on this surface this time; ask the owner
+   directly, or they can add `STRIPE_SECRET_KEY`/`STRIPE_PUBLIC_KEY`/`STRIPE_WEBHOOK_SECRET`/
+   `PAYSTACK_SECRET_KEY`/`PAYSTACK_PUBLIC_KEY` via the environment's own settings) and re-verify the
+   full checkout → webhook → provisioning path against the real sandbox APIs, not just a tinker
+   simulation, before this goes anywhere near real money. The admin visual form-builder rebuild
+   (owner-approved, not started) is the other standing NEXT item after that.
+
 0p. **Native FluentForms-compatible form builder — Phase 1 (owner request, 2026-12-14, "build all
    necessary features into our platform and if I upload the json file of form of fluent form, it
    should be compatible to work in our platform") — done; Phase 2/3 are NEXT.** Full detail:

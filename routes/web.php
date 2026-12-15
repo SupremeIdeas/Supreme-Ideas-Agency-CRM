@@ -515,6 +515,12 @@ Route::middleware(['auth', 'active'])->group(function () {
         // Supreme Ideas CRM Phase 4 §3/§4 — pay an invoice installment, download a released file.
         Route::post('/invoice-installments/{installment}/pay/{gateway}', [App\Http\Controllers\InvoiceInstallmentPaymentController::class, 'initiate'])->name('agency.installment.pay');
         Route::get('/confidential-handoffs/{handoff}/download', App\Http\Controllers\ConfidentialHandoffController::class)->name('confidential-handoffs.download');
+        // Service plan purchase/subscription checkout (owner request, 2026-12-15:
+        // "add plans by service and any subscription plans").
+        Route::post('/service-plans/{plan}/checkout/{gateway}', [App\Http\Controllers\ServicePlanPurchaseController::class, 'checkout'])->name('agency.service-plans.checkout');
+        Route::get('/service-plans/purchases/{purchase}/thank-you', [App\Http\Controllers\ServicePlanPurchaseController::class, 'thankYou'])->name('agency.service-plans.thank-you');
+        Route::post('/service-plans/{plan}/subscribe/{gateway}', [App\Http\Controllers\SubscriptionPurchaseController::class, 'checkout'])->name('agency.subscriptions.checkout');
+        Route::get('/subscriptions/{subscription}/thank-you', [App\Http\Controllers\SubscriptionPurchaseController::class, 'thankYou'])->name('agency.subscriptions.thank-you');
 
         // NaaraCredits rewards area (loyalty module) — opt-in earning.
         Route::get('/receipts', Receipts::class)->name('receipts');
@@ -709,6 +715,13 @@ Route::post('/webhooks/payments/{gateway}', PaymentWebhookController::class)
 Route::post('/webhooks/invoice-installments/{gateway}', \App\Http\Controllers\Webhooks\InvoiceInstallmentWebhookController::class)
     ->name('webhooks.invoice-installments');
 
+// Service plan purchase/subscription webhooks — same verify-before-touch,
+// idempotent-on-reference, settle-to-PlatformEarningsService discipline.
+Route::post('/webhooks/service-purchases/{gateway}', \App\Http\Controllers\Webhooks\ServicePurchaseWebhookController::class)
+    ->name('webhooks.service-purchases');
+Route::post('/webhooks/subscriptions/{gateway}', \App\Http\Controllers\Webhooks\SubscriptionWebhookController::class)
+    ->name('webhooks.subscriptions');
+
 // Payout (transfer) webhooks (ROADMAP §Layer 0.2): signature-verified,
 // idempotent payout-request settlement.
 Route::post('/webhooks/payouts/{provider}', PayoutWebhookController::class)
@@ -899,6 +912,8 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/agency-content', \App\Livewire\Admin\AgencyContentManager::class)->name('agency-content');
             Route::get('/agency-navigation', \App\Livewire\Admin\AgencyNavManager::class)->name('agency-navigation');
             Route::get('/agency-services', \App\Livewire\Admin\AgencyServiceManager::class)->name('agency-services');
+            Route::get('/agency-service-plans', \App\Livewire\Admin\ServicePlanManager::class)->name('agency-service-plans');
+            Route::get('/agency-purchases', \App\Livewire\Admin\ServicePurchasesManager::class)->name('agency-purchases');
             Route::get('/agency-faq', \App\Livewire\Admin\AgencyFaqManager::class)->name('agency-faq');
             Route::get('/agency-blog', \App\Livewire\Admin\AgencyBlogManager::class)->name('agency-blog');
             Route::get('/resource-library', \App\Livewire\Admin\ResourceLibraryManager::class)->name('resource-library');
