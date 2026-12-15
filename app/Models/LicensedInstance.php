@@ -94,6 +94,11 @@ class LicensedInstance extends Model
 
     public const ACQUISITION_LANDING_FUNNEL = 'landing_funnel';
 
+    /** Supreme Ideas CRM Phase 6 — issued off the back of a funded Cohurt group's
+     *  approved customization request, never a direct admin provision or a
+     *  self-service wallet purchase. */
+    public const ACQUISITION_COHURT_FUNDING = 'cohurt_funding';
+
     /** Prompt 21 §2.3 / 21-EXT2 §1 — the merchant's hosting choice. `own_server`
      *  (a single generic option) is superseded by two concrete paths, each with
      *  its own recommended provider and credential-collection flow in the

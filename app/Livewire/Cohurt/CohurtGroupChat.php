@@ -2,8 +2,11 @@
 
 namespace App\Livewire\Cohurt;
 
+use App\Exceptions\InsufficientBalanceException;
 use App\Models\CohurtGroup;
 use App\Models\CohurtMessage;
+use App\Services\Cohurt\CohurtApprovalService;
+use App\Services\Cohurt\CohurtFundingService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Layout;
@@ -33,10 +36,51 @@ class CohurtGroupChat extends Component
 
     public $attachment;
 
+    public ?float $contributionAmount = null;
+
+    public ?string $fundingError = null;
+
+    public ?string $fundingNotice = null;
+
     public function mount(CohurtGroup $group): void
     {
         abort_unless($group->isMember(Auth::user()), 403);
         $this->groupId = $group->id;
+    }
+
+    /** Phase 6 §1 — a member contributes toward the group's funding target. */
+    public function contribute(): void
+    {
+        $this->fundingError = null;
+        $this->validate(['contributionAmount' => 'required|numeric|min:1|max:1000000']);
+
+        $group = CohurtGroup::findOrFail($this->groupId);
+        abort_unless($group->isMember(Auth::user()), 403);
+
+        try {
+            app(CohurtFundingService::class)->contribute($group, Auth::user(), (float) $this->contributionAmount);
+            $this->fundingNotice = 'Contribution received.';
+            $this->reset('contributionAmount');
+        } catch (InsufficientBalanceException) {
+            $this->fundingError = 'Your wallet balance is too low for that amount.';
+        }
+    }
+
+    /** Phase 6 §2 — the group owner asks Supreme Ideas to review the funded circle. */
+    public function requestCustomization(): void
+    {
+        $group = CohurtGroup::findOrFail($this->groupId);
+
+        try {
+            app(CohurtApprovalService::class)->requestCustomization($group, Auth::user());
+            $this->fundingNotice = 'Customization request sent to Supreme Ideas for review.';
+        } catch (\RuntimeException $e) {
+            $this->fundingError = match ($e->getMessage()) {
+                'not_funded' => 'This group has not yet reached its funding target.',
+                'already_pending' => 'A request is already awaiting review.',
+                default => 'Could not submit the request.',
+            };
+        }
     }
 
     public function send(): void

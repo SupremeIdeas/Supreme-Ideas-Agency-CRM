@@ -9,6 +9,71 @@
 
 ## NEXT
 
+0u. **Phase 6 §1-3 (Cohurt Funding & Licensing) built and verified end-to-end: the funding-pool
+   mechanic, the customization-request/approval loop, and real license issuance — the next step is
+   §4-5 polish (getting-started PDF, update-request ticket surface), not yet started.** Read
+   `docs/blueprint/SupremeIdeasCRM_Phase6_CohurtFundingLicensing.md` in full before touching this —
+   its own §0 names the reuse ("Batch 6/7's already-built design... generalized"), but its §3.6 draft
+   named a primitive this fork does not actually have: **checked directly against the real code
+   before writing anything** (same "verify before reusing" discipline Phase 2's own DESIGN-PROPOSAL
+   doc already applied once to a different blueprint claim) — `SignedEntitlement` (Ed25519 token
+   signing) exists only in the NaaraSim reference repo, for a different purpose (proving entitlement
+   to an already-deployed fork), and was never ported here. The real, already-built mechanism this
+   fork actually has is `App\Services\Updater\WhiteLabelLicenseService::issueLicense()` — a license
+   key + Sanctum token exchange — so Phase 6's approval step reuses THAT, not an invented primitive.
+   - **Schema**: `cohurt_group_contributions` (`held`/`released`/`refunded`, FKs to
+     `wallet_transactions` for both the debit and, on refund, the credit) and
+     `cohurt_customization_requests` (`pending`/`approved`/`rejected`, FKs to
+     `white_label_license_plans` and `licensed_instances`); `cohurt_groups` gains
+     `cohurt_public_id`/`cohurt_secret_token` (generated once, on first approval).
+   - **`App\Services\Cohurt\CohurtFundingService`** — `contribute()` debits the contributor's OWN
+     wallet (via the existing `WalletService::debit()`, already atomic/row-locked/idempotent-on-
+     reference) into a `held` row inside one `DB::transaction` — no member ever pays another member,
+     structurally, not just by policy. The moment a contribution crosses `funding_target_usd`, the
+     group flips `forming` → `funded` in the same transaction. `releaseAll()`/`refundAll()` back the
+     approval/rejection paths; `refundAll()` credits each contributor's own wallet individually, one
+     `WalletService::refund()` per row — never a lump sum to the group owner, who never held the
+     money.
+   - **`App\Services\Cohurt\CohurtApprovalService`** — modeled directly on the confirmed
+     `KycService::approve()`/`reject()` "admin reviews, system reacts" shape.
+     `requestCustomization()` (owner-only, funded-only, blocks a second pending request) creates the
+     request and flips the group to `pending_approval`. `approve()` picks the highest active
+     `WhiteLabelLicensePlan` for the group's product whose price the total contribution covers,
+     creates a `WhiteLabelInstance` row (the real subclass `issueLicense()` type-hints —
+     `LicensedInstance` is its generalized parent and shares the same table, so everything still
+     queries correctly), issues the license via the real `WhiteLabelLicenseService`, releases every
+     held contribution, and generates the group's `cohurt_public_id`. Idempotent: a second approve
+     call on an already-approved request is a silent no-op (verified — a simulated "two open admin
+     tabs" double-click creates exactly one `LicensedInstance`, never two). `reject()` — because
+     Cohurt holds real member money in escrow — refunds every contributor and reverts the group to
+     `forming` IN THE SAME CALL, never two steps an admin has to remember separately (a rejected
+     group isn't a dead end; it goes back to actively collecting).
+   - **New `LicensedInstance::ACQUISITION_COHURT_FUNDING`** constant (plain string column, no DB
+     enum to fight) distinguishes a Cohurt-funded license from an admin-provisioned or self-service
+     one in the existing ledger, with zero change to either of those other paths.
+   - **UI**: `CohurtGroupChat` (the Phase 5 group page) gained a funding-progress bar + contribute
+     form (shown while `forming`) and a member-visible "Request Customization" button (owner-only,
+     shown once `funded`) — the exact spot Phase 5's own entry flagged as "left out on purpose until
+     Phase 6 supplies real numbers." New admin screen `Admin\CohurtApprovalManager`
+     (`/{adminPath}/cohurt-approvals`, nav entry under "Money & partners") lists pending requests
+     with Approve/Reject (reject takes a required reason, confirmed via `wire:confirm`), and recent
+     decisions with a solid-background status pill (the Pill Rule's letter, not the pre-existing
+     `.ns-pill--rec/best` tinted-transparent CSS already in this codebase, which predates and
+     violates that rule — not fixed here, out of this entry's scope).
+   - **Verified two ways**: a tinker simulation covering every §6 test case the blueprint itself
+     names (3 members crossing the exact target, double-approve guard, solo-group parity, full
+     rejection-refund correctness — contributor balances net to exactly zero after a reject), AND a
+     full Playwright run through the real browser UI end-to-end (contribute → fully funded → request
+     → admin approves → member sees "Approved — cohurt ID COHURT-XXXXXXXX" with a real issued license
+     key), with every seeded test group/user/instance cleaned up afterward and the admin password
+     hash restored to its original value.
+   - **Deliberately not built in this pass** (§4-5 of the blueprint): the `getting_started_pdf_path`
+     download, the full "everything about this licensed group in one place" admin oversight view
+     (contribution ledger + payment row alongside the key), and the `cohurt_update_requests`
+     escalation-ticket surface (reuses `app/Services/Support`'s ticket engine — Phase 9's job to
+     actually resolve). Scoped out on purpose to keep this increment verifiable in one pass, not an
+     oversight.
+
 0t. **Form Builder Phase 2/3 batch (tasks #83-88) complete: conditional field logic now actually
    evaluates, submission notification emails actually send, and a dedicated submissions
    list/detail/CSV-export screen replaced the old inline peek panel — done.** Scoped against the 4

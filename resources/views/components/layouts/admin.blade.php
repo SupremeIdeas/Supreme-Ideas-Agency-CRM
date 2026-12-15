@@ -65,6 +65,7 @@
         $more[] = ['route' => 'admin.partners', 'label' => 'Partners', 'icon' => 'users'];
         $more[] = ['route' => 'admin.developer-api', 'label' => 'Developer API', 'icon' => 'key'];
         // One entry: the hub bar at the top of every White Label page links Purchases, Payments, Licences, Invoices and Payment setup.
+        $more[] = ['route' => 'admin.cohurt-approvals', 'label' => 'Cohurt Funding & Licensing', 'icon' => 'users'];
         if (class_exists(\App\Livewire\Admin\WlFunnelPaymentReview::class)) {
             $more[] = ['route' => 'admin.white-label.funnel', 'label' => 'White Label', 'icon' => 'globe'];
         } else {

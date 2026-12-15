@@ -980,6 +980,7 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/white-label/intake/{intake}/pdf', App\Http\Controllers\Admin\WhiteLabelIntakePdfController::class)->name('white-label.intake.pdf');
             Route::get('/gateways', Gateways::class)->name('gateways');
             Route::get('/kyc', KycReview::class)->name('kyc');
+            Route::get('/cohurt-approvals', \App\Livewire\Admin\CohurtApprovalManager::class)->name('cohurt-approvals');
             Route::get('/merchants', Merchants::class)->name('merchants');
             Route::get('/gif-library', \App\Livewire\Admin\GifLibrary::class)->name('gif-library');
             // Business Suite master switch (MASTER-ONLY): on/off, status, and later the recording and AI knobs.
