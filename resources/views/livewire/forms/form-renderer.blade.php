@@ -98,7 +98,7 @@
             <h2 class="mb-5 text-xl font-bold text-slate-900 dark:text-white">{{ $form->title }}</h2>
 
             <form wire:submit="submit" class="space-y-5">
-                @foreach($form->fields() as $field)
+                @foreach($this->visibleFields() as $field)
                     @php($partial = $this->partialFor($field['element'] ?? ''))
                     @if($partial)
                         @include('livewire.forms.fields.'.$partial, ['field' => $field])

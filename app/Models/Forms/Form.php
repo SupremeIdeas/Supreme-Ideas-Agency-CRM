@@ -72,4 +72,9 @@ class Form extends Model
 
         return is_array($decoded) ? $decoded : null;
     }
+
+    public function setMeta(string $key, array $value): void
+    {
+        $this->metas()->updateOrCreate(['meta_key' => $key], ['value' => json_encode($value)]);
+    }
 }

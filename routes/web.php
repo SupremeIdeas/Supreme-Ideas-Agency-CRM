@@ -918,6 +918,8 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/agency-blog', \App\Livewire\Admin\AgencyBlogManager::class)->name('agency-blog');
             Route::get('/resource-library', \App\Livewire\Admin\ResourceLibraryManager::class)->name('resource-library');
             Route::get('/forms', \App\Livewire\Admin\FormsManager::class)->name('forms');
+            Route::get('/forms/{form}/submissions', \App\Livewire\Admin\FormSubmissionManager::class)->name('forms.submissions');
+            Route::get('/forms/{form}/submissions/export', \App\Http\Controllers\Admin\FormSubmissionExportController::class)->name('forms.submissions.export');
             Route::get('/forms/submissions/{submission}/{field}', \App\Http\Controllers\Admin\FormSubmissionDownloadController::class)->whereNumber('submission')->name('forms.submission-download');
             Route::get('/journey-studio', \App\Livewire\JourneyEngine\Studio::class)->name('journey-studio');
             Route::get('/social-hunt', SocialHunt::class)->name('social-hunt');

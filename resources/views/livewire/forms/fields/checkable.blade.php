@@ -15,10 +15,12 @@
         @foreach(($field['settings']['advanced_options'] ?? []) as $i => $option)
             @php($value = $option['value'] ?? $option['label'] ?? '')
             <label class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                {{-- .live, not deferred: radio/checkbox are the realistic conditional-logic trigger
+                     controls (confirmed on a real imported form) — visibility must react immediately. --}}
                 <input
                     type="{{ $inputType }}"
                     value="{{ $value }}"
-                    wire:model="{{ $bindPath }}"
+                    wire:model.live="{{ $bindPath }}"
                     class="h-4 w-4 rounded border-slate-300 text-sky-500 focus:ring-sky-400/40 dark:border-white/20"
                 >
                 {{ $option['label'] ?? $value }}

@@ -180,9 +180,13 @@
                         {{ ucfirst($form->status) }}
                     </span>
 
-                    <button type="button" wire:click="viewSubmissions({{ $form->id }})"
-                            class="rounded-lg border border-[rgb(var(--nx-line-strong))] px-3 py-1.5 text-xs font-medium text-[rgb(var(--nx-text))] hover:bg-[rgb(var(--nx-surface-2))]">
+                    <a href="{{ route('admin.forms.submissions', $form) }}"
+                       class="rounded-lg border border-[rgb(var(--nx-line-strong))] px-3 py-1.5 text-xs font-medium text-[rgb(var(--nx-text))] hover:bg-[rgb(var(--nx-surface-2))]">
                         Submissions
+                    </a>
+                    <button type="button" wire:click="editNotifications({{ $form->id }})"
+                            class="rounded-lg border border-[rgb(var(--nx-line-strong))] px-3 py-1.5 text-xs font-medium text-[rgb(var(--nx-text))] hover:bg-[rgb(var(--nx-surface-2))]">
+                        Notify
                     </button>
                     <button type="button" wire:click="editForm({{ $form->id }})"
                             class="rounded-lg border border-[rgb(var(--nx-line-strong))] px-3 py-1.5 text-xs font-medium text-[rgb(var(--nx-text))] hover:bg-[rgb(var(--nx-surface-2))]">
@@ -198,36 +202,62 @@
                     </button>
                 </div>
 
-                @if ($viewingSubmissionsFor === $form->id)
-                    <div class="rounded-xl border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface-2))] p-4">
-                        <div class="mb-2 flex items-center justify-between">
-                            <p class="text-xs font-semibold text-[rgb(var(--nx-text))]">Latest submissions</p>
-                            <button type="button" wire:click="closeSubmissions" class="text-xs text-[rgb(var(--nx-text-2))] hover:underline">Close</button>
-                        </div>
-                        @forelse ($submissions as $submission)
-                            <div class="mb-2 rounded-lg border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface))] p-2.5 text-xs text-[rgb(var(--nx-text-2))]">
-                                <span class="font-medium text-[rgb(var(--nx-text))]">{{ $submission->created_at->diffForHumans() }}</span>
-                                <span class="mt-1 block space-y-0.5">
-                                    @foreach (($submission->response ?? []) as $key => $value)
-                                        <span class="block">
-                                            <span class="font-medium text-[rgb(var(--nx-text))]">{{ $key }}:</span>
-                                            @if (is_string($value) && str_contains($value, '::'))
-                                                <a href="{{ route('admin.forms.submission-download', ['submission' => $submission->id, 'field' => $key]) }}" class="text-sky-500 hover:underline">Download file</a>
-                                            @else
-                                                {{ is_array($value) ? json_encode($value) : $value }}
-                                            @endif
-                                        </span>
-                                    @endforeach
-                                </span>
-                            </div>
-                        @empty
-                            <p class="text-xs text-[rgb(var(--nx-text-3))]">No submissions yet.</p>
-                        @endforelse
-                    </div>
-                @endif
             @empty
                 <p class="text-xs text-[rgb(var(--nx-text-3))]">No forms yet — create one above, or import a FluentForms export.</p>
             @endforelse
         </div>
     </section>
+
+    @if ($notifEditingFor)
+        <div class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8" wire:click.self="closeNotifications">
+            <div class="w-full max-w-lg rounded-2xl border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface))] p-5 shadow-xl">
+                <div class="mb-4 flex items-center justify-between">
+                    <p class="text-sm font-semibold text-[rgb(var(--nx-text))]">New submission notification</p>
+                    <button type="button" wire:click="closeNotifications" class="rounded-lg p-1.5 text-[rgb(var(--nx-text-2))] hover:bg-[rgb(var(--nx-surface-2))]">
+                        <x-icon name="x" class="h-4 w-4" />
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="flex items-center gap-2 text-sm text-[rgb(var(--nx-text))]">
+                        <input type="checkbox" wire:model="notifEnabled" class="h-4 w-4 rounded border-[rgb(var(--nx-line-strong))]">
+                        Email this address when the form is submitted
+                    </label>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-[rgb(var(--nx-text-3))]">Send to</label>
+                        <input type="email" wire:model="notifSendTo" placeholder="you@supremeideas.agency"
+                               class="w-full rounded-lg border border-[rgb(var(--nx-line-strong))] bg-[rgb(var(--nx-surface))] px-3 py-2 text-sm text-[rgb(var(--nx-text))]">
+                        <p class="mt-1 text-[11px] text-[rgb(var(--nx-text-3))]">Leave blank to notify the account owner.</p>
+                        @error('notifSendTo') <p class="mt-1 text-xs text-[rgb(var(--nx-bad))]">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-[rgb(var(--nx-text-3))]">Subject</label>
+                        <input type="text" wire:model="notifSubject"
+                               class="w-full rounded-lg border border-[rgb(var(--nx-line-strong))] bg-[rgb(var(--nx-surface))] px-3 py-2 text-sm text-[rgb(var(--nx-text))]">
+                        @error('notifSubject') <p class="mt-1 text-xs text-[rgb(var(--nx-bad))]">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-[rgb(var(--nx-text-3))]">Message</label>
+                        <textarea wire:model="notifMessage" rows="5"
+                                  class="w-full rounded-lg border border-[rgb(var(--nx-line-strong))] bg-[rgb(var(--nx-surface))] px-3 py-2 text-sm text-[rgb(var(--nx-text))]"></textarea>
+                        <p class="mt-1 text-[11px] text-[rgb(var(--nx-text-3))]">Use <code>{all_data}</code> for every answer, or <code>{inputs.field_name}</code> for one.</p>
+                        @error('notifMessage') <p class="mt-1 text-xs text-[rgb(var(--nx-bad))]">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-end gap-2 border-t border-[rgb(var(--nx-line))] pt-3">
+                    <button type="button" wire:click="closeNotifications"
+                            class="rounded-lg border border-[rgb(var(--nx-line-strong))] px-3.5 py-2 text-sm font-medium text-[rgb(var(--nx-text))] hover:bg-[rgb(var(--nx-surface-2))]">
+                        Cancel
+                    </button>
+                    <button type="button" wire:click="saveNotifications" class="nx-btn nx-btn--primary !py-2 !text-sm">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    @endif
 </div>

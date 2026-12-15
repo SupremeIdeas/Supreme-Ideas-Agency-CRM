@@ -5,6 +5,8 @@ namespace App\Livewire\Forms;
 use App\Models\Forms\Form;
 use App\Models\Forms\FormSubmission;
 use App\Services\Forms\FormFieldCatalog;
+use App\Support\Forms\ConditionalLogicEvaluator;
+use App\Support\Forms\FormNotificationMailer;
 use App\Support\MediaStorage;
 use Illuminate\Http\UploadedFile;
 use Livewire\Component;
@@ -61,10 +63,23 @@ class FormRenderer extends Component
         return FormFieldCatalog::partialFor($element);
     }
 
+    /**
+     * Fields whose conditional_logics (if any) currently evaluates true against
+     * $this->data — what the submitter should actually see right now. Recomputed
+     * on every render, so it reacts as soon as a .live-bound trigger field changes.
+     */
+    public function visibleFields(): array
+    {
+        return array_values(array_filter(
+            $this->form->fields(),
+            fn (array $field) => ConditionalLogicEvaluator::isVisible($field, $this->data)
+        ));
+    }
+
     /** One field = one screen, in the field's own order — matches FluentForms' own conversational mode (there's no explicit step marker in the export; it's purely a per-form rendering mode). */
     public function steps(): array
     {
-        return array_values($this->form->fields());
+        return $this->visibleFields();
     }
 
     public function totalSteps(): int
@@ -114,7 +129,7 @@ class FormRenderer extends Component
     {
         $rules = [];
 
-        foreach ($this->form->fields() as $field) {
+        foreach ($this->visibleFields() as $field) {
             $name = $field['attributes']['name'] ?? $field['uniqElKey'] ?? null;
 
             if (!$name) {
@@ -150,7 +165,7 @@ class FormRenderer extends Component
     {
         $attributes = [];
 
-        foreach ($this->form->fields() as $field) {
+        foreach ($this->visibleFields() as $field) {
             $name = $field['attributes']['name'] ?? $field['uniqElKey'] ?? null;
 
             if ($name) {
@@ -166,7 +181,7 @@ class FormRenderer extends Component
     {
         $messages = [];
 
-        foreach ($this->form->fields() as $field) {
+        foreach ($this->visibleFields() as $field) {
             $name = $field['attributes']['name'] ?? $field['uniqElKey'] ?? null;
             $requiredMessage = $field['settings']['validation_rules']['required']['message'] ?? null;
 
@@ -190,12 +205,14 @@ class FormRenderer extends Component
             }
         }
 
-        FormSubmission::create([
+        $submission = FormSubmission::create([
             'form_id' => $this->form->id,
             'response' => $this->data,
             'ip_address' => request()->ip(),
             'user_agent' => (string) request()->userAgent(),
         ]);
+
+        FormNotificationMailer::maybeSend($this->form, $this->data, $submission);
 
         $confirmation = $this->form->getMeta('formSettings')['confirmation'] ?? null;
         $this->confirmationMessage = is_array($confirmation) && !empty($confirmation['messageToShow'])

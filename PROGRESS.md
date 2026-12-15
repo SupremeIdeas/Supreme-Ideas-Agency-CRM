@@ -9,6 +9,81 @@
 
 ## NEXT
 
+0t. **Form Builder Phase 2/3 batch (tasks #83-88) complete: conditional field logic now actually
+   evaluates, submission notification emails actually send, and a dedicated submissions
+   list/detail/CSV-export screen replaced the old inline peek panel — done.** Scoped against the 4
+   real imported FluentForms exports (`database/seeders/data/forms/*.json`) rather than built
+   speculatively, same discipline as the rest of this batch:
+   - **#83 (remaining field types) needed no new work** — a Python pass dumping every `'element'`
+     key across all 4 real exports confirmed `FormFieldCatalog::SUPPORTED` already covers them all.
+   - **#84 (conditional logic)**: the admin builder UI already existed from an earlier session; the
+     *runtime* evaluator did not — a field with `conditional_logics.status: true` was silently
+     always shown, rules and all. Confirmed this was a live bug on real owner data first: form id 13
+     (`project-slot-payment-confirmation`) has 4 genuinely active conditions, all gated on which
+     plan radio the payer selected. Built `App\Support\Forms\ConditionalLogicEvaluator` (reusable
+     `evaluate()` core + an `isVisible()` wrapper for fields), wired a new
+     `FormRenderer::visibleFields()` into `steps()`/`rules()`/`validationAttributes()`/`messages()`
+     so a hidden field's `required` rule can never block submission, and switched the real
+     trigger controls (`checkable`/`select` field partials) to `wire:model.live` — deferred binding
+     on those specifically would need an extra interaction before a dependent field reacts. Text
+     inputs/textareas stay on default deferred binding; they're never realistic triggers.
+   - **#85 (email notifications)**: built `App\Mail\FormSubmissionNotificationMail` (queued
+     Mailable, follows the existing `MerchantWidgetShopperCodeMail` shape) +
+     `App\Support\Forms\FormNotificationMailer::maybeSend()`, called from `FormRenderer::submit()`
+     right after the submission row is created. Reuses `ConditionalLogicEvaluator::evaluate()`
+     against the *notification's own* `conditionals` block (same FluentForms shape as a field's).
+     Recipient resolves `sendTo.email`, falling back to the super_admin's real email when blank or
+     still carrying the imported WordPress placeholder `{wp.admin_email}`. Supports the
+     `{inputs.field_name}`, `{all_data}`, `{embed_post.permalink}` shortcodes a real imported form
+     actually uses — deliberately does NOT support FluentForms' `sendTo.type === 'field'` (dynamic
+     recipient from a submitted answer), since no real form uses it. Mail-header-injection safety
+     built in from the first draft: every substituted value is stripped of CR/LF before use in a
+     subject or address, `{all_data}` values are HTML-escaped, and `sendTo`/`replyTo` go through
+     `filter_var(..., FILTER_VALIDATE_EMAIL)`. New admin "Notify" modal on `FormsManager` (enabled
+     toggle, send-to email, subject, message) persists via a new `Form::setMeta()` helper. All 4 real
+     forms' imported `notifications.enabled` is currently false/null, so this ships with zero
+     behavior change until an admin explicitly turns one on.
+     **Verified genuinely end-to-end**, not just `php -l`: confirmed `MAIL_MAILER=log` /
+     `QUEUE_CONNECTION=database` in `.env`, temporarily flipped form 13's real `notifications.enabled`
+     to `true` via tinker, called `FormNotificationMailer::maybeSend()` with real-shaped sample data,
+     drained the queue (`php artisan queue:work --stop-when-empty`), and confirmed in
+     `storage/logs/laravel.log` that the subject (`[Jane, Doe] New Form Submission`, shortcode
+     substituted) and body (`{all_data}` expanded to every real field label + value, HTML-escaped)
+     rendered correctly with zero failed jobs — then restored form 13's `notifications` meta to its
+     original imported state (confirmed byte-for-byte via a second tinker read) so no real data was
+     left mutated.
+   - **#87 (submissions screen)**: replaced `FormsManager`'s old non-paginated inline "last 50"
+     expand-panel (raw field-name dump, no labels) with a dedicated routed screen —
+     `App\Livewire\Admin\FormSubmissionManager` at `admin.forms.submissions`
+     (`/{adminPath}/forms/{form}/submissions`) — paginated, real field labels, a detail modal with
+     file-field download links (reusing the existing `FormSubmissionDownloadController`, not
+     duplicated), and delete. CSV export is a separate streamed controller
+     (`FormSubmissionExportController`, plain GET so a browser can actually download it — a Livewire
+     action can't drive a file download), columns headed by real field labels, file fields rendered
+     as the real admin download URL, array answers (checkboxes) joined with `; `.
+     Verified via Playwright against form 13 with a throwaway seeded submission (view modal, file
+     download link, CSV export via a real browser `download` event with correct filename/headers/
+     content), then deleted the test row.
+   **Real regression found and fixed along the way, unrelated to forms but surfaced by testing
+   them**: the shared `<x-more-sheet :always="true">` component (the desktop docked side-pane from
+   task #90) was silently swallowing every click on the main content column whenever the pane was
+   docked open — its outer `fixed inset-0` wrapper never got `pointer-events:none` for the
+   ≥1024px docked case, so the now-transparent scrim underneath it ate clicks across the whole
+   viewport. Caught via a Playwright click timeout ("subtree intercepts pointer events") while
+   testing the new submissions screen's "View" button. First fix attempt (removing the scrim
+   markup for the `$always` case) was wrong and reverted — that same instance is also the real
+   mobile full-screen bottom sheet, which still needs scrim click-to-dismiss. Correct fix is CSS-only,
+   scoped inside the existing `@media (min-width: 1024px)` block in `nx-layout.css`:
+   `.is-pane { pointer-events: none }` + `.is-pane > * { pointer-events: auto }`, with the scrim
+   itself staying non-interactive in the docked case (closing a docked pane is the rail toggle or
+   the sheet's own close button, never tap-outside). Re-verified via Playwright that the same click
+   now works.
+   **Not done in this batch**: #86 (a money-safe payment field for forms) — deliberately deferred,
+   real design work (PricingEngine-equivalent integration, webhook idempotency) rather than a quick
+   wire-up; next up when form-builder work resumes.
+   `npm run build` passed clean; final Playwright pass over forms list + Notify modal + submissions
+   screen + the public conditional-logic form showed no regression.
+
 0r. **Clay is now the CRM's own signature skin, paired with a real Supreme Ideas accent, and the
    customer-dashboard header logo bug (siblng of the admin one fixed earlier the same day) is fixed too
    (owner request, 2026-12-15: "I choose Clay... add a tag to your best skin perks so if user love to

@@ -3,7 +3,6 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Forms\Form;
-use App\Models\Forms\FormSubmission;
 use App\Services\Forms\FormFieldCatalog;
 use App\Services\Forms\FluentFormsImporter;
 use App\Support\Auditor;
@@ -46,9 +45,17 @@ class FormsManager extends Component
 
     public $importFile = null;
 
-    public ?int $viewingSubmissionsFor = null;
-
     public ?string $saved = null;
+
+    public ?int $notifEditingFor = null;
+
+    public bool $notifEnabled = false;
+
+    public string $notifSendTo = '';
+
+    public string $notifSubject = '';
+
+    public string $notifMessage = '';
 
     /** @var list<string> */
     public array $importReport = [];
@@ -103,6 +110,57 @@ class FormsManager extends Component
         $this->fields = $form->fields();
         $this->layoutStyle = $form->layout_style ?? 'standard';
         $this->selectedIndex = null;
+    }
+
+    /**
+     * Admin-editable "New submission" notification (task #85 — a real
+     * FluentForms export's own notifications meta was always preserved on
+     * import, but nothing ever let an admin see or change it). Deliberately
+     * only the fields a real admin needs day-to-day: on/off, recipient,
+     * subject, message — sendTo.type/conditionals/fromName/bcc stay as the
+     * import left them (merged back untouched on save), since no real
+     * imported form uses them.
+     */
+    public function editNotifications(int $id): void
+    {
+        $this->requireAdmin();
+
+        $form = Form::findOrFail($id);
+        $notif = $form->getMeta('notifications') ?? [];
+
+        $this->notifEditingFor = $id;
+        $this->notifEnabled = (bool) ($notif['enabled'] ?? false);
+        $this->notifSendTo = (string) ($notif['sendTo']['email'] ?? '');
+        $this->notifSubject = (string) ($notif['subject'] ?? 'New Form Submission');
+        $this->notifMessage = (string) ($notif['message'] ?? '<p>{all_data}</p>');
+    }
+
+    public function saveNotifications(): void
+    {
+        $this->requireAdmin();
+
+        $this->validate([
+            'notifSendTo' => 'nullable|string|max:255',
+            'notifSubject' => 'required|string|max:255',
+            'notifMessage' => 'required|string|max:10000',
+        ]);
+
+        $form = Form::findOrFail($this->notifEditingFor);
+        $notif = $form->getMeta('notifications') ?? [];
+        $notif['enabled'] = $this->notifEnabled;
+        $notif['sendTo'] = array_merge($notif['sendTo'] ?? [], ['type' => 'email', 'email' => $this->notifSendTo]);
+        $notif['subject'] = $this->notifSubject;
+        $notif['message'] = $this->notifMessage;
+        $form->setMeta('notifications', $notif);
+
+        $this->saved = 'Notification settings saved.';
+        $this->dispatch('nx-toast', type: 'success', message: $this->saved);
+        $this->closeNotifications();
+    }
+
+    public function closeNotifications(): void
+    {
+        $this->notifEditingFor = null;
     }
 
     public function setLayoutStyle(string $style): void
@@ -394,23 +452,10 @@ class FormsManager extends Component
         }
     }
 
-    public function viewSubmissions(int $id): void
-    {
-        $this->viewingSubmissionsFor = $id;
-    }
-
-    public function closeSubmissions(): void
-    {
-        $this->viewingSubmissionsFor = null;
-    }
-
     public function render()
     {
         return view('livewire.admin.forms-manager', [
             'forms' => Form::withCount('submissions')->orderByDesc('id')->get(),
-            'submissions' => $this->viewingSubmissionsFor
-                ? FormSubmission::where('form_id', $this->viewingSubmissionsFor)->latest()->limit(50)->get()
-                : collect(),
         ]);
     }
 }

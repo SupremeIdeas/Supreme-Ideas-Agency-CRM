@@ -6,8 +6,9 @@
             <span class="text-rose-500">*</span>
         @endif
     </label>
+    {{-- .live, not deferred: a select is a realistic conditional-logic trigger — visibility must react immediately. --}}
     <select
-        wire:model="data.{{ $name }}"
+        wire:model.live="data.{{ $name }}"
         class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 transition focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30 dark:border-white/10 dark:bg-[#0A1420] dark:text-white"
     >
         <option value="">{{ $field['attributes']['placeholder'] ?? 'Select...' }}</option>

@@ -2557,7 +2557,17 @@ html { --mp-w: 320px; --mp-r: 34px; }
 @media (min-width: 1024px) {
     .nx-pane-shifter { transition: margin-inline-start .25s ease; }
     .nx-pane-shifter.nx-pane-on { margin-inline-start: var(--mp-w); }
-    .is-pane > .ns-scrim { inset: 0 0 0 var(--mp-w); background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    /* Docked pane ($always, .is-pane): the outer role="dialog" wrapper stays `fixed inset-0`
+       for the mobile/overlay case this same markup also serves, but once docked it must never
+       swallow clicks on the real page content to its right. Found via Playwright, 2026-12-15:
+       with the pane docked-open, a button under the content column never received its click —
+       the wrapper (and its now-transparent scrim) were still catching every click across the
+       full viewport. Make the wrapper click-through and re-enable pointer events only on the
+       pane itself; the scrim stays non-interactive here (closing a docked pane is the rail
+       toggle / the sheet's own close button, never "tap outside"). */
+    .is-pane { pointer-events: none; }
+    .is-pane > * { pointer-events: auto; }
+    .is-pane > .ns-scrim { pointer-events: none; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 html.nx-pane-resizing, html.nx-pane-resizing * { cursor: col-resize !important; user-select: none !important; }
 html.nx-pane-resizing .nx-pane-shifter, html.nx-pane-resizing .ns-more--pane.ns-sheet { transition: none !important; }

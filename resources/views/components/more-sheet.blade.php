@@ -16,7 +16,10 @@
      and window.nxPageShift/nxPaneResize in resources/js/app.js. --}}
 <div x-show="moreOpen" x-cloak @class(['fixed inset-0 z-[60]', 'lg:hidden' => ! $always, 'is-pane' => $always]) style="display:none;" role="dialog" aria-modal="true" aria-label="{{ __('nav.more') }}">
     {{-- HOTFIX §6: no backdrop-blur here — animating blur alongside the sheet's slide-up transform causes GPU-compositing
-         artifacts on many Android builds. The dim alone is enough; the sheet is already opaque. --}}
+         artifacts on many Android builds. The dim alone is enough; the sheet is already opaque. This scrim is a true
+         click-to-dismiss overlay on mobile (incl. the $always instance, which is still a full-screen bottom sheet
+         below 1024px) — the docked-desktop case is handled in nx-layout.css (the whole .is-pane wrapper, including
+         this scrim, must not swallow clicks on the main content column once docked). --}}
     <div x-show="moreOpen" x-transition.opacity @click="moreOpen = false" class="ns-scrim"></div>
     <div x-show="moreOpen"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
