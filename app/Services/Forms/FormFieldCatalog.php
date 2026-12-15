@@ -14,13 +14,20 @@ namespace App\Services\Forms;
  * type not yet supported" placeholder instead of silently dropping it or
  * guessing at a render — per this project's "no half-finished
  * implementations" rule, never pretend support that isn't really there.
+ *
+ * custom_html / terms_and_condition render their imported HTML through
+ * App\Support\Forms\FormHtmlSanitizer — never raw {!! !!} of the export's
+ * own markup, which can carry <script>/<style>/hotlinked assets. input_file
+ * is stored PRIVATE (App\Support\MediaStorage::storePrivate()) since real
+ * imported forms collect sensitive uploads (payment proof, hosting logins).
  */
 class FormFieldCatalog
 {
     public const SUPPORTED = [
         'input_text', 'input_email', 'input_url', 'input_number', 'input_password',
         'input_checkbox', 'input_radio', 'input_hidden', 'input_date',
-        'select', 'textarea', 'input_name', 'section_break', 'gdpr_agreement',
+        'select', 'select_country', 'textarea', 'input_name', 'section_break',
+        'gdpr_agreement', 'custom_html', 'ratings', 'terms_and_condition', 'input_file',
     ];
 
     /** Element -> [label, icon sprite name, blade partial, default settings]. */
@@ -36,11 +43,16 @@ class FormFieldCatalog
             'input_checkbox' => ['label' => 'Checkboxes', 'icon' => 'check-circle', 'partial' => 'checkable'],
             'input_radio' => ['label' => 'Radio Buttons', 'icon' => 'circle', 'partial' => 'checkable'],
             'select' => ['label' => 'Dropdown', 'icon' => 'list', 'partial' => 'select'],
+            'select_country' => ['label' => 'Country', 'icon' => 'globe', 'partial' => 'select'],
             'input_date' => ['label' => 'Date', 'icon' => 'calendar', 'partial' => 'text'],
             'input_hidden' => ['label' => 'Hidden Field', 'icon' => 'eye-off', 'partial' => 'hidden'],
             'input_name' => ['label' => 'Name Fields', 'icon' => 'user', 'partial' => 'name'],
             'section_break' => ['label' => 'Section Break', 'icon' => 'minimize', 'partial' => 'section-break'],
             'gdpr_agreement' => ['label' => 'Terms Agreement', 'icon' => 'shield-check', 'partial' => 'gdpr'],
+            'custom_html' => ['label' => 'Custom HTML', 'icon' => 'code', 'partial' => 'custom-html'],
+            'ratings' => ['label' => 'Star Rating', 'icon' => 'star', 'partial' => 'ratings'],
+            'terms_and_condition' => ['label' => 'Terms & Conditions', 'icon' => 'badge-check', 'partial' => 'terms-condition'],
+            'input_file' => ['label' => 'File Upload', 'icon' => 'upload', 'partial' => 'file'],
         ];
     }
 

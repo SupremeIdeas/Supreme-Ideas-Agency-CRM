@@ -18,11 +18,26 @@
      footer template (confirmed on both the homepage and /about-us/ live), with
      the real 3D tunnel/portal graphic bleeding behind the heading and the real
      door illustration beneath the body copy. Pulled up as a rounded "sheet"
-     over whatever section precedes the footer on any given page. --}}
-<section class="relative isolate -mt-8 overflow-hidden rounded-t-[30px] bg-agency-ink pb-14 pt-8 text-center sm:pb-20">
+     over whatever section precedes the footer on any given page.
+     The 3D graphic's own platform/disc already bleeds to its canvas edges
+     (verified against the source asset), so a plain `w-full` with no max-width
+     cap is what makes it reach the true screen edge at every breakpoint —
+     mobile, tablet and desktop alike (owner correction, 2026-12-15: the prior
+     max-w-xl/2xl/3xl caps left visible dark margin either side on wider
+     screens). The heading used to be pulled up with a large negative margin
+     so it overlapped the bottom of the graphic; the owner flagged that as
+     text "climbing on top" of the art (confirmed against the real site's own
+     footer, where the heading sits cleanly below the art with no overlap),
+     so it now sits in normal flow below the full image instead.
+     The section background is the graphic's own bottom-edge colour
+     (sampled directly from the asset: rgb(9,10,48)), not the generic
+     `agency-ink` near-black — the owner flagged the mismatch as a visible
+     seam where the image's dark-navy bottom edge met a different-toned
+     section background underneath it. --}}
+<section class="relative isolate -mt-8 overflow-hidden rounded-t-[30px] bg-[#090a30] pb-14 pt-8 text-center sm:pb-20">
     <img src="{{ asset('images/agency/footer/welcome-tunnel.webp') }}" alt=""
-         aria-hidden="true" class="pointer-events-none mx-auto block w-full max-w-xl select-none sm:max-w-2xl lg:max-w-3xl">
-    <div class="relative z-10 -mt-16 px-4 sm:-mt-24 sm:px-6 lg:-mt-32">
+         aria-hidden="true" class="pointer-events-none mx-auto block w-full select-none">
+    <div class="relative z-10 mt-8 px-4 sm:mt-10 sm:px-6">
         <h2 class="font-agency text-2xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">{{ \App\Support\AgencyContent::get('footer.welcome_title') }}</h2>
         <p class="mx-auto mt-6 max-w-2xl text-sm text-slate-300 sm:text-base">{{ \App\Support\AgencyContent::get('footer.welcome_body') }}</p>
         <img src="{{ asset('images/agency/footer/welcome-door.webp') }}" alt=""

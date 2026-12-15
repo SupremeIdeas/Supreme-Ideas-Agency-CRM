@@ -71,6 +71,8 @@ class FluentFormsImporter
                     'created_by' => $createdBy,
                 ]);
 
+                $isConversational = false;
+
                 foreach ((array) ($raw['metas'] ?? []) as $meta) {
                     if (!is_array($meta) || !isset($meta['meta_key'])) {
                         continue;
@@ -81,6 +83,17 @@ class FluentFormsImporter
                         'meta_key' => (string) $meta['meta_key'],
                         'value' => is_string($meta['value'] ?? null) ? $meta['value'] : json_encode($meta['value'] ?? null),
                     ]);
+
+                    // FluentForms marks a "conversational" (one-field-per-screen) form with
+                    // this meta — carry that rendering mode over on import so it doesn't
+                    // land flattened into our standard layout.
+                    if ('conv_form_per_step_save' === $meta['meta_key'] && !empty($meta['value'])) {
+                        $isConversational = true;
+                    }
+                }
+
+                if ($isConversational) {
+                    $form->update(['layout_style' => 'conversational']);
                 }
 
                 $imported[] = [

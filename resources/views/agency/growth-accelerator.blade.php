@@ -162,8 +162,13 @@
         </div>
     </section>
 
-    <section id="apply" class="scroll-mt-20 bg-agency-ink py-20 text-center text-white">
-        <h2 class="text-3xl font-black">Apply For The Growth Accelerator</h2>
-        <a href="{{ route('agency.talk-to-us') }}" class="agency-btn-glow mt-6 inline-flex rounded-full px-8 py-4 text-sm font-bold transition hover:-translate-y-0.5">Start Your Application</a>
+    <section id="apply" class="scroll-mt-20 bg-agency-ink py-20 text-white">
+        <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+            <h2 class="text-3xl font-black">Apply For The Growth Accelerator</h2>
+            <p class="mt-3 text-sm text-slate-300">Slots are limited each round, and the form closes once they fill. Tell us about your business below.</p>
+        </div>
+        <div class="mx-auto mt-10 max-w-4xl px-4 sm:px-6">
+            @livewire('forms.form-renderer', ['slug' => 'midyear-growth-accelerator'])
+        </div>
     </section>
 </x-layouts.agency>

@@ -58,6 +58,35 @@
 
         @if ($editingId)
             <div class="mt-6 border-t border-[rgb(var(--nx-line))] pt-5">
+                <p class="mb-2 text-xs font-medium text-[rgb(var(--nx-text-2))]">Layout</p>
+                <div class="mb-4 flex flex-wrap gap-2">
+                    <button type="button" wire:click="setLayoutStyle('standard')"
+                            class="rounded-lg border px-3 py-1.5 text-xs font-semibold {{ 'standard' === $layoutStyle ? 'border-[rgb(var(--nx-cta-b))] bg-[rgb(var(--nx-cta-b)/0.1)] text-[rgb(var(--nx-teal-ink))]' : 'border-[rgb(var(--nx-line-strong))] text-[rgb(var(--nx-text-2))]' }}">
+                        Standard (all fields on one page)
+                    </button>
+                    <button type="button" wire:click="setLayoutStyle('conversational')"
+                            class="rounded-lg border px-3 py-1.5 text-xs font-semibold {{ 'conversational' === $layoutStyle ? 'border-[rgb(var(--nx-cta-b))] bg-[rgb(var(--nx-cta-b)/0.1)] text-[rgb(var(--nx-teal-ink))]' : 'border-[rgb(var(--nx-line-strong))] text-[rgb(var(--nx-text-2))]' }}">
+                        Conversational (one field per step + side image)
+                    </button>
+                </div>
+
+                @if ('conversational' === $layoutStyle)
+                    <form wire:submit="uploadCoverImage" class="mb-5 flex flex-wrap items-center gap-3">
+                        <div>
+                            <label class="mb-1 block text-xs font-medium text-[rgb(var(--nx-text-2))]">Desktop side image</label>
+                            <input type="file" wire:model="coverImageUpload" accept="image/*"
+                                   class="block text-xs text-[rgb(var(--nx-text-2))] file:mr-3 file:rounded-lg file:border-0 file:bg-[rgb(var(--nx-cta-b)/0.1)] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[rgb(var(--nx-teal-ink))]">
+                            @error('coverImageUpload') <span class="mt-1 block text-xs text-[rgb(var(--nx-bad))]">{{ $message }}</span> @enderror
+                        </div>
+                        <button type="submit" wire:loading.attr="disabled" wire:target="uploadCoverImage"
+                                class="rounded-lg bg-[rgb(var(--nx-cta-b))] px-4 py-2 text-xs font-semibold text-white hover:bg-[rgb(var(--nx-cta-a))] disabled:opacity-60">
+                            Upload
+                        </button>
+                    </form>
+                @endif
+            </div>
+
+            <div class="mt-6 border-t border-[rgb(var(--nx-line))] pt-5">
                 <div class="flex flex-wrap items-center gap-2">
                     <select wire:model="newFieldType" class="rounded-lg border border-[rgb(var(--nx-line-strong))] bg-[rgb(var(--nx-surface))] px-3 py-2 text-xs text-[rgb(var(--nx-text))]">
                         @foreach ($this->fieldDefinitions() as $type => $def)
@@ -153,7 +182,18 @@
                         @forelse ($submissions as $submission)
                             <div class="mb-2 rounded-lg border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface))] p-2.5 text-xs text-[rgb(var(--nx-text-2))]">
                                 <span class="font-medium text-[rgb(var(--nx-text))]">{{ $submission->created_at->diffForHumans() }}</span>
-                                — {{ json_encode($submission->response) }}
+                                <span class="mt-1 block space-y-0.5">
+                                    @foreach (($submission->response ?? []) as $key => $value)
+                                        <span class="block">
+                                            <span class="font-medium text-[rgb(var(--nx-text))]">{{ $key }}:</span>
+                                            @if (is_string($value) && str_contains($value, '::'))
+                                                <a href="{{ route('admin.forms.submission-download', ['submission' => $submission->id, 'field' => $key]) }}" class="text-sky-500 hover:underline">Download file</a>
+                                            @else
+                                                {{ is_array($value) ? json_encode($value) : $value }}
+                                            @endif
+                                        </span>
+                                    @endforeach
+                                </span>
                             </div>
                         @empty
                             <p class="text-xs text-[rgb(var(--nx-text-3))]">No submissions yet.</p>

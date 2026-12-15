@@ -5,7 +5,10 @@ namespace App\Livewire\Forms;
 use App\Models\Forms\Form;
 use App\Models\Forms\FormSubmission;
 use App\Services\Forms\FormFieldCatalog;
+use App\Support\MediaStorage;
+use Illuminate\Http\UploadedFile;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 /**
  * Public-facing renderer + submission handler for a native CRM form (see
@@ -13,9 +16,15 @@ use Livewire\Component;
  * imported FluentForms export). Renders only the field types
  * FormFieldCatalog::isSupported() covers; anything else shows an honest
  * "not yet supported" placeholder rather than guessing at a render.
+ *
+ * input_file uploads are moved to PRIVATE storage (MediaStorage::storePrivate())
+ * on submit, never storePublic() — some imported forms collect sensitive
+ * uploads (payment proof, hosting/domain logins) that must stay admin-only.
  */
 class FormRenderer extends Component
 {
+    use WithFileUploads;
+
     public Form $form;
 
     public array $data = [];
@@ -23,6 +32,9 @@ class FormRenderer extends Component
     public bool $submitted = false;
 
     public string $confirmationMessage = '';
+
+    /** Only used when $this->form->isConversational() — index into steps(). */
+    public int $currentStep = 0;
 
     public function mount(string $slug): void
     {
@@ -38,6 +50,7 @@ class FormRenderer extends Component
             $this->data[$name] = match ($field['element']) {
                 'input_checkbox' => [],
                 'input_name' => array_fill_keys(array_keys($field['fields'] ?? ['first_name' => [], 'last_name' => []]), ''),
+                'input_file' => null,
                 default => '',
             };
         }
@@ -46,6 +59,55 @@ class FormRenderer extends Component
     public function partialFor(string $element): ?string
     {
         return FormFieldCatalog::partialFor($element);
+    }
+
+    /** One field = one screen, in the field's own order — matches FluentForms' own conversational mode (there's no explicit step marker in the export; it's purely a per-form rendering mode). */
+    public function steps(): array
+    {
+        return array_values($this->form->fields());
+    }
+
+    public function totalSteps(): int
+    {
+        return count($this->steps());
+    }
+
+    public function currentField(): ?array
+    {
+        return $this->steps()[$this->currentStep] ?? null;
+    }
+
+    public function progressPercent(): int
+    {
+        $total = $this->totalSteps();
+
+        return $total > 0 ? (int) round((($this->currentStep + 1) / $total) * 100) : 0;
+    }
+
+    public function isLastStep(): bool
+    {
+        return $this->currentStep >= $this->totalSteps() - 1;
+    }
+
+    public function nextStep(): void
+    {
+        $field = $this->currentField();
+        $name = $field['attributes']['name'] ?? $field['uniqElKey'] ?? null;
+
+        if ($name) {
+            $this->validateOnly("data.{$name}");
+        }
+
+        if (!$this->isLastStep()) {
+            $this->currentStep++;
+        }
+    }
+
+    public function prevStep(): void
+    {
+        if ($this->currentStep > 0) {
+            $this->currentStep--;
+        }
     }
 
     protected function rules(): array
@@ -62,12 +124,20 @@ class FormRenderer extends Component
             $validation = $field['settings']['validation_rules'] ?? [];
             $required = (bool) ($validation['required']['value'] ?? false);
 
+            // FluentForms stores max_file_size in raw bytes; Laravel's file "max" rule
+            // wants kilobytes. Default to 10MB when the imported field carries no limit.
+            $maxFileBytes = (int) ($validation['max_file_size']['value'] ?? (10 * 1024 * 1024));
+            $maxFileKb = (int) ceil($maxFileBytes / 1024);
+
             $rules["data.{$name}"] = match ($field['element']) {
                 'input_checkbox' => $required ? ['required', 'array', 'min:1'] : ['array'],
                 'input_email' => array_filter([$required ? 'required' : 'nullable', 'email']),
                 'input_url' => array_filter([$required ? 'required' : 'nullable', 'url']),
                 'input_number' => array_filter([$required ? 'required' : 'nullable', 'numeric']),
-                'gdpr_agreement' => $required ? ['accepted'] : ['nullable'],
+                'gdpr_agreement', 'terms_and_condition' => $required ? ['accepted'] : ['nullable'],
+                'ratings' => array_filter([$required ? 'required' : 'nullable', 'integer', 'between:1,5']),
+                'custom_html' => ['nullable'],
+                'input_file' => array_filter([$required ? 'required' : 'nullable', 'file', 'max:'.$maxFileKb]),
                 default => [$required ? 'required' : 'nullable', 'max:5000'],
             };
         }
@@ -111,6 +181,14 @@ class FormRenderer extends Component
     public function submit(): void
     {
         $this->validate();
+
+        foreach ($this->form->fields() as $field) {
+            $name = $field['attributes']['name'] ?? $field['uniqElKey'] ?? null;
+
+            if ($name && $this->data[$name] instanceof UploadedFile) {
+                $this->data[$name] = MediaStorage::storePrivate($this->data[$name], 'form-uploads');
+            }
+        }
 
         FormSubmission::create([
             'form_id' => $this->form->id,

@@ -40,6 +40,7 @@ class DatabaseSeeder extends Seeder
             WhiteLabelGuideLinkSeeder::class,   // merchant guide reference links (admin can swap for affiliate URLs)
             BlogPostSeeder::class,      // 40 launch posts — the /blog index + homepage 'From the Blog' band are empty without them
             FaqSeeder::class,           // dedicated /faq page's 12 topics + Q&A (master-only, like the page itself)
+            FluentFormsRealExportsSeeder::class, // the 4 real FluentForms exports the owner uploaded (owner request, 2026-12-14/15)
         ]);
 
         // MASTER-ONLY: extra blog posts and FAQ topics about Naara Chat, Brands, Naara Pro, the Business Suite, Respond, handbooks, White Label and the developer tools.

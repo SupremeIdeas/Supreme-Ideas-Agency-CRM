@@ -7,6 +7,7 @@ use App\Models\Forms\FormSubmission;
 use App\Services\Forms\FormFieldCatalog;
 use App\Services\Forms\FluentFormsImporter;
 use App\Support\Auditor;
+use App\Support\MediaStorage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
@@ -38,6 +39,10 @@ class FormsManager extends Component
 
     public string $newFieldType = 'input_text';
 
+    public string $layoutStyle = 'standard';
+
+    public $coverImageUpload = null;
+
     public $importFile = null;
 
     public ?int $viewingSubmissionsFor = null;
@@ -59,7 +64,7 @@ class FormsManager extends Component
 
     public function newForm(): void
     {
-        $this->reset(['editingId', 'title', 'fields']);
+        $this->reset(['editingId', 'title', 'fields', 'layoutStyle', 'coverImageUpload']);
     }
 
     public function create(): void
@@ -95,6 +100,35 @@ class FormsManager extends Component
         $this->editingId = $form->id;
         $this->title = $form->title;
         $this->fields = $form->fields();
+        $this->layoutStyle = $form->layout_style ?? 'standard';
+    }
+
+    public function setLayoutStyle(string $style): void
+    {
+        $this->requireAdmin();
+
+        if (!in_array($style, ['standard', 'conversational'], true) || !$this->editingId) {
+            return;
+        }
+
+        $this->layoutStyle = $style;
+        Form::findOrFail($this->editingId)->update(['layout_style' => $style]);
+    }
+
+    public function uploadCoverImage(): void
+    {
+        $this->requireAdmin();
+
+        if (!$this->editingId) {
+            return;
+        }
+
+        $this->validate(['coverImageUpload' => 'required|image|max:4096']);
+
+        $url = MediaStorage::storePublic($this->coverImageUpload, 'form-covers');
+        Form::findOrFail($this->editingId)->update(['cover_image' => $url]);
+        $this->coverImageUpload = null;
+        $this->saved = 'Cover image updated.';
     }
 
     public function addField(): void

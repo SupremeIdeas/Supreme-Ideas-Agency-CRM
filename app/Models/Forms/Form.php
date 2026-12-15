@@ -17,7 +17,7 @@ class Form extends Model
     protected $table = 'crm_forms';
 
     protected $fillable = [
-        'slug', 'title', 'status', 'type', 'form_fields', 'appearance_settings',
+        'slug', 'title', 'status', 'type', 'layout_style', 'cover_image', 'form_fields', 'appearance_settings',
         'conditions', 'has_payment', 'imported_from_fluentforms_id', 'created_by',
     ];
 
@@ -53,6 +53,11 @@ class Form extends Model
     public function scopePublished($query)
     {
         return $query->where('status', 'published');
+    }
+
+    public function isConversational(): bool
+    {
+        return 'conversational' === $this->layout_style;
     }
 
     public function getMeta(string $key): ?array

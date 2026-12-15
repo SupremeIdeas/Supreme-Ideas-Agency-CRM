@@ -201,6 +201,45 @@ class MediaStorage
     }
 
     /**
+     * Store a PRIVATE upload (never web-accessible directly) and return its
+     * storage-relative path — not a URL. Used for form-submission uploads
+     * that can be sensitive (payment proofs, hosting/login credentials) per
+     * this project's rule that such files never go through storePublic().
+     * Serve it back only through an admin-authenticated download route.
+     */
+    public static function storePrivate(UploadedFile $file, string $dir = 'private'): string
+    {
+        $disk = self::privateDisk();
+        $ext = strtolower($file->getClientOriginalExtension() ?: ($file->extension() ?: 'bin'));
+        $name = Str::uuid()->toString().'.'.$ext;
+        $path = trim($dir, '/').'/'.$name;
+
+        Storage::disk($disk)->putFileAs($dir, $file, $name, 'private');
+
+        return $disk.'::'.$path;
+    }
+
+    /**
+     * Resolve a storePrivate() token ("disk::path") to a short-lived download
+     * URL when the disk supports one, or null if the caller must stream the
+     * file itself (e.g. the local disk has no temporaryUrl()).
+     */
+    public static function privateTemporaryUrl(string $token, int $minutes = 10): ?string
+    {
+        [$disk, $path] = array_pad(explode('::', $token, 2), 2, null);
+
+        if (!$disk || !$path) {
+            return null;
+        }
+
+        try {
+            return Storage::disk($disk)->temporaryUrl($path, now()->addMinutes($minutes));
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /**
      * Store already-in-memory bytes (e.g. a transcoded voice note — there's no
      * UploadedFile to hand storePublic() once ffmpeg has run) to the public
      * disk and return its URL. No image-compression pass — that's only ever

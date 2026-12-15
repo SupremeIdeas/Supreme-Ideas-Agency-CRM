@@ -59,15 +59,9 @@
                     <div class="flex items-center gap-3"><x-icon name="clock" class="h-4 w-4 text-agency-sky" /><span class="text-slate-600 dark:text-slate-300">Mon–Thu, 10:00 AM–4:00 PM (WAT) · Friday is an internal dev day · Weekends closed</span></div>
                 </dl>
             </div>
-            <form class="rounded-2xl border border-slate-200/70 bg-slate-50 p-6 dark:border-white/10 dark:bg-white/5">
-                <div class="space-y-4">
-                    <input type="text" placeholder="Your name" class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm dark:border-white/10 dark:bg-[#0A1420] dark:text-white" disabled>
-                    <input type="email" placeholder="Email address" class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm dark:border-white/10 dark:bg-[#0A1420] dark:text-white" disabled>
-                    <textarea placeholder="Tell us about your project" rows="4" class="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm dark:border-white/10 dark:bg-[#0A1420] dark:text-white" disabled></textarea>
-                    <button type="button" class="agency-btn-glow w-full rounded-full px-6 py-3 text-sm font-bold opacity-60" disabled>Start Your Project — coming soon</button>
-                    <p class="text-center text-xs text-slate-400">Form submission is being wired up. Email us directly in the meantime.</p>
-                </div>
-            </form>
+            <div>
+                @livewire('forms.form-renderer', ['slug' => 'contact-us-with-your-project-form'])
+            </div>
         </div>
     </section>
 </x-layouts.agency>
