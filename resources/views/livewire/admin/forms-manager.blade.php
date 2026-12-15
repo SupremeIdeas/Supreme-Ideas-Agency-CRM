@@ -86,57 +86,82 @@
                 @endif
             </div>
 
-            <div class="mt-6 border-t border-[rgb(var(--nx-line))] pt-5">
-                <div class="flex flex-wrap items-center gap-2">
-                    <select wire:model="newFieldType" class="rounded-lg border border-[rgb(var(--nx-line-strong))] bg-[rgb(var(--nx-surface))] px-3 py-2 text-xs text-[rgb(var(--nx-text))]">
-                        @foreach ($this->fieldDefinitions() as $type => $def)
-                            <option value="{{ $type }}">{{ $def['label'] }}</option>
-                        @endforeach
-                    </select>
-                    <button type="button" wire:click="addField"
-                            class="inline-flex items-center gap-1.5 rounded-lg border border-[rgb(var(--nx-line-strong))] px-3 py-2 text-xs font-medium text-[rgb(var(--nx-text))] hover:bg-[rgb(var(--nx-surface-2))]">
-                        <x-icon name="plus" class="h-3.5 w-3.5" /> Add field
-                    </button>
-                </div>
+            <div class="mt-6 border-t border-[rgb(var(--nx-line))] pt-5" x-data="{
+                    dragOverZone: null,
+                    onDrop(event, dropIndex) {
+                        this.dragOverZone = null;
+                        const payload = event.dataTransfer.getData('text/plain');
+                        if (!payload) return;
+                        if (payload.startsWith('new:')) {
+                            $wire.addFieldAt(payload.slice(4), dropIndex);
+                        } else if (payload.startsWith('move:')) {
+                            const from = parseInt(payload.slice(5), 10);
+                            let to = dropIndex;
+                            if (from < to) to -= 1;
+                            $wire.moveFieldTo(from, to);
+                        }
+                    },
+                }">
+                <p class="mb-3 text-xs text-[rgb(var(--nx-text-3))]">Drag a field from the palette onto the canvas, or drag a canvas row to reorder. Click a row to edit it on the right.</p>
 
-                <ul class="mt-4 space-y-2">
-                    @forelse ($fields as $i => $field)
-                        @php($def = $this->fieldDefinitions()[$field['element']] ?? ['label' => $field['element'], 'icon' => 'edit'])
-                        <li wire:key="field-{{ $i }}" class="flex flex-wrap items-center gap-2 rounded-xl border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface-2))] p-3">
-                            <x-icon :name="$def['icon']" class="h-4 w-4 shrink-0 text-[rgb(var(--nx-teal-ink))]" />
-                            <input type="text" value="{{ $field['settings']['label'] ?? '' }}"
-                                   wire:change="updateFieldLabel({{ $i }}, $event.target.value)"
-                                   class="min-w-[160px] flex-1 rounded-lg border border-[rgb(var(--nx-line-strong))] bg-[rgb(var(--nx-surface))] px-2.5 py-1.5 text-sm text-[rgb(var(--nx-text))]">
-                            <span class="text-xs text-[rgb(var(--nx-text-3))]">{{ $def['label'] }}</span>
+                <div class="grid grid-cols-1 gap-4 lg:grid-cols-[200px_1fr_280px]">
+                    {{-- Palette --}}
+                    <div class="rounded-xl border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface-2))] p-3">
+                        <p class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[rgb(var(--nx-text-3))]">Fields</p>
+                        <div class="flex flex-col gap-1.5">
+                            @foreach ($this->fieldDefinitions() as $type => $def)
+                                <div draggable="true"
+                                     x-on:dragstart="$event.dataTransfer.setData('text/plain', 'new:{{ $type }}')"
+                                     class="flex cursor-grab items-center gap-2 rounded-lg border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface))] px-2.5 py-1.5 text-xs font-medium text-[rgb(var(--nx-text))] active:cursor-grabbing">
+                                    <x-icon :name="$def['icon']" class="h-3.5 w-3.5 shrink-0 text-[rgb(var(--nx-teal-ink))]" />
+                                    {{ $def['label'] }}
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
 
-                            <label class="flex items-center gap-1.5 text-xs text-[rgb(var(--nx-text-2))]">
-                                <input type="checkbox" wire:click="toggleFieldRequired({{ $i }})"
-                                       @checked($field['settings']['validation_rules']['required']['value'] ?? false)
-                                       class="h-3.5 w-3.5 rounded border-[rgb(var(--nx-line-strong))]">
-                                Required
-                            </label>
-
-                            <div class="ml-auto flex items-center gap-1">
-                                <button type="button" wire:click="moveField({{ $i }}, -1)" @disabled($i === 0)
-                                        class="rounded-md p-1.5 text-[rgb(var(--nx-text-2))] hover:bg-[rgb(var(--nx-surface))] disabled:opacity-30">
-                                    <x-icon name="chevron-right" class="h-3.5 w-3.5 -rotate-90" />
-                                </button>
-                                <button type="button" wire:click="moveField({{ $i }}, 1)" @disabled($i === count($fields) - 1)
-                                        class="rounded-md p-1.5 text-[rgb(var(--nx-text-2))] hover:bg-[rgb(var(--nx-surface))] disabled:opacity-30">
-                                    <x-icon name="chevron-right" class="h-3.5 w-3.5 rotate-90" />
-                                </button>
-                                <button type="button" wire:click="removeField({{ $i }})" wire:confirm="Remove this field?"
-                                        class="rounded-md p-1.5 text-[rgb(var(--nx-bad))] hover:bg-[rgb(var(--nx-surface))]">
+                    {{-- Canvas --}}
+                    <div class="rounded-xl border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface-2))] p-3">
+                        <div class="h-2 rounded-md" x-on:dragover.prevent="dragOverZone = 0" x-on:dragleave="dragOverZone = null" x-on:drop="onDrop($event, 0)" :class="dragOverZone === 0 ? 'bg-[rgb(var(--nx-cta-b)/0.3)]' : ''"></div>
+                        @forelse ($fields as $i => $field)
+                            @php($def = $this->fieldDefinitions()[$field['element']] ?? ['label' => $field['element'], 'icon' => 'edit'])
+                            <div wire:key="field-row-{{ $field['uniqElKey'] ?? $i }}"
+                                 draggable="true"
+                                 x-on:dragstart="$event.dataTransfer.setData('text/plain', 'move:{{ $i }}')"
+                                 x-on:click="$wire.selectField({{ $i }})"
+                                 class="mb-1.5 flex cursor-pointer items-center gap-2 rounded-lg border p-2.5 {{ $selectedIndex === $i ? 'border-[rgb(var(--nx-cta-b))] bg-[rgb(var(--nx-cta-b)/0.08)]' : 'border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface))]' }}">
+                                <x-icon name="grip-vertical" class="h-3.5 w-3.5 shrink-0 cursor-grab text-[rgb(var(--nx-text-3))]" />
+                                <x-icon :name="$def['icon']" class="h-3.5 w-3.5 shrink-0 text-[rgb(var(--nx-teal-ink))]" />
+                                <span class="min-w-0 flex-1 truncate text-sm font-medium text-[rgb(var(--nx-text))]">{{ $field['settings']['label'] ?? $def['label'] }}</span>
+                                @if ($field['settings']['validation_rules']['required']['value'] ?? false)
+                                    <span class="text-[rgb(var(--nx-bad))]">*</span>
+                                @endif
+                                @if (!empty($field['settings']['conditional_logics']['status']))
+                                    <x-icon name="eye-off" class="h-3.5 w-3.5 shrink-0 text-[rgb(var(--nx-text-3))]" />
+                                @endif
+                                <span class="shrink-0 text-[11px] text-[rgb(var(--nx-text-3))]">{{ $def['label'] }}</span>
+                                <button type="button" wire:click.stop="removeField({{ $i }})" wire:confirm="Remove this field?"
+                                        class="shrink-0 rounded-md p-1 text-[rgb(var(--nx-bad))] hover:bg-[rgb(var(--nx-surface-2))]">
                                     <x-icon name="trash" class="h-3.5 w-3.5" />
                                 </button>
                             </div>
-                        </li>
-                    @empty
-                        <li class="rounded-xl border border-dashed border-[rgb(var(--nx-line))] p-4 text-center text-xs text-[rgb(var(--nx-text-3))]">
-                            No fields yet — add one above.
-                        </li>
-                    @endforelse
-                </ul>
+                            <div class="h-2 rounded-md" x-on:dragover.prevent="dragOverZone = {{ $i + 1 }}" x-on:dragleave="dragOverZone = null" x-on:drop="onDrop($event, {{ $i + 1 }})" :class="dragOverZone === {{ $i + 1 }} ? 'bg-[rgb(var(--nx-cta-b)/0.3)]' : ''"></div>
+                        @empty
+                            <div class="rounded-xl border border-dashed border-[rgb(var(--nx-line))] p-6 text-center text-xs text-[rgb(var(--nx-text-3))]">
+                                Drag a field here from the palette to start.
+                            </div>
+                        @endforelse
+                    </div>
+
+                    {{-- Settings panel --}}
+                    <div class="rounded-xl border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface-2))] p-3">
+                        @if (null !== $selectedIndex && isset($fields[$selectedIndex]))
+                            @include('livewire.admin.forms-field-settings', ['index' => $selectedIndex, 'field' => $fields[$selectedIndex]])
+                        @else
+                            <p class="p-2 text-xs text-[rgb(var(--nx-text-3))]">Select a field on the canvas to edit its settings.</p>
+                        @endif
+                    </div>
+                </div>
             </div>
         @endif
     </section>

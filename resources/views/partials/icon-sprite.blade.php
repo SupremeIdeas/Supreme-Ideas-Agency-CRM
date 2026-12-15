@@ -213,6 +213,14 @@
     <symbol id="i-star" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
     </symbol>
+    <symbol id="i-grip-vertical" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <circle cx="9" cy="5" r="1"/>
+        <circle cx="9" cy="12" r="1"/>
+        <circle cx="9" cy="19" r="1"/>
+        <circle cx="15" cy="5" r="1"/>
+        <circle cx="15" cy="12" r="1"/>
+        <circle cx="15" cy="19" r="1"/>
+    </symbol>
     <symbol id="i-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>
     </symbol>
