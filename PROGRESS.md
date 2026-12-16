@@ -9,6 +9,29 @@
 
 ## NEXT
 
+0y. **Reseeded the Supreme Ideas logo files with the correct wordmark font.** Owner flagged that
+   `public/brand/supreme-ideas-light.png`/`supreme-ideas-dark.png`'s "Supreme Ideas" text wasn't
+   set in the real current brand font, with a (low-res, 183x49) reference screenshot showing the
+   correct one. Rather than upscale that blurry reference (which would look soft at any real
+   display size) or guess a close-enough Google Font, built the new lockup from real assets:
+   - Cropped the actual colorful icon mark at full resolution from the live site's own high-res
+     logo export (`supremeideas.agency`'s `Supreme-ideas-Logo-2025-Landscape-1-scaled.webp`,
+     2560x765) — the icon itself was never wrong, only the wordmark font next to it.
+   - Typeset "Supreme Ideas" + "mastermind behind your brand..." using the platform's OWN existing
+     custom brand font, `public/fonts/supreme-display.ttf` (the "Supreme Display" font already
+     registered as `--font-display` in `app.css` and used for headings site-wide) — confirmed
+     correct by the owner directly ("Yes this font") after an initial attempt with a close-looking
+     Google Font (Baloo 2) was correctly rejected ("this is not the font... use our custom font of
+     this platform").
+   - Composited icon + text into new high-resolution PNGs (1714x420, transparent background),
+     black text for `supreme-ideas-light.png`, white text for `supreme-ideas-dark.png` — crisp at
+     any in-app display size, no upscale blur.
+   - Verified live via Playwright (screenshot of the actual rendered `.ns-more__brand` element in
+     both themes on `/adminheavens`) rather than just eyeballing the source PNGs. Same password
+     reset/restore discipline as the two entries above.
+   - The favicon (`supreme-ideas-favicon.png`, icon-only, no text) was never affected and needed
+     no change.
+
 0x. **Dashboard theme v2: navy-blue/black dark mode, sky-blue/milk-white light mode, aurora
    accent spectrum sampled straight from the logo itself.** Owner follow-up to `0w` below, after
    seeing the live dashboard still read too flat/teal: *"Please supreme ideas dashboard should be
