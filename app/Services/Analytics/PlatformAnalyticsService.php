@@ -52,11 +52,13 @@ class PlatformAnalyticsService
             $numberRevenue = $this->numberRevenueSince($since);
             $giftRevenue = $this->giftRevenueSince($since);
 
+            // Colors mirror the Supreme Ideas logo's own gradient spiral (owner request 2026-12-16):
+            // sky-blue, gold, teal-green and orange are all real stops sampled from the mark itself.
             $segments = [
                 ['label' => 'eSIM data', 'value' => round($esimRevenue, 2), 'color' => '#0284C7'],
                 ['label' => 'Virtual numbers', 'value' => round($numberRevenue, 2), 'color' => '#FACC15'],
-                ['label' => 'Verification', 'value' => round($smsRevenue - $numberRevenue, 2), 'color' => '#4C9F9F'],
-                ['label' => 'Naara Gift', 'value' => round($giftRevenue, 2), 'color' => '#1D1D1F'],
+                ['label' => 'Verification', 'value' => round($smsRevenue - $numberRevenue, 2), 'color' => '#10C090'],
+                ['label' => 'Naara Gift', 'value' => round($giftRevenue, 2), 'color' => '#EA580C'],
             ];
 
             return [

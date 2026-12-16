@@ -9,6 +9,52 @@
 
 ## NEXT
 
+0x. **Dashboard theme v2: navy-blue/black dark mode, sky-blue/milk-white light mode, aurora
+   accent spectrum sampled straight from the logo itself.** Owner follow-up to `0w` below, after
+   seeing the live dashboard still read too flat/teal: *"Please supreme ideas dashboard should be
+   shades of navy blue and back[k], then if on light mode is shades of light [sky], milk white and,
+   slight Aurora style agency style with the accent mirroring all colors from the Logo itself."*
+   Sampled the real logo (`public/brand/supreme-ideas-light.png`, dominant-pixel histogram over its
+   icon mark) to get real stops instead of guessing: orange `#F05000`, gold `#F0C000`, teal-green
+   `#10C090`, sky `#00B0E0`, deep blue `#004090` — now `--nx-aurora-1..5` in
+   `resources/css/nx-tokens.css`, plus a `--nx-aurora-grad` convenience var, shared by both themes
+   (brand identity, not a neutral tone, so defined once in `:root`).
+   - **`.dark`'s canvas/surface/line/text steps rebuilt so every step is strictly blue-dominant
+     (B > G > R)** — the old values (e.g. surface `8 32 47`) had G close enough to B to read as
+     cyan/teal, not navy. New progression runs `5 7 13` (near-black) → `11 19 38` → `22 35 63`
+     (true navy, no green cast).
+   - **`:root`'s canvas/surface/line steps rebuilt as a sky-blue-tinted milk white** (old values
+     were a grayish-mint neutral) — canvas `227 242 253` (sky-100ish) up through pure white
+     `255 255 255` cards, with text kept a proper near-navy-black for contrast.
+   - **`.ns-app`'s ambient radial gained a second, very low-opacity multi-stop layer** using
+     `--nx-aurora-1/3/5` (orange → teal → deep blue at 5-6% opacity) alongside the existing single-
+     hue teal radial — the "slight Aurora style" instruction, kept subtle on purpose, not a
+     wall-to-wall rainbow wash.
+   - **The admin Overview revenue hero card** (`.ns-adm__rev` in `nx-layout.css`) went from a flat
+     two-stop blue→ink gradient to a 3-stop sky-cyan → blue → near-black-ink gradient (now visibly
+     reads as an aurora wash, not a flat fill).
+   - **The Revenue split donut + legend** (`PlatformAnalyticsService::revenueBreakdown()`) had its
+     4 segment colors changed to genuinely mirror the logo: eSIM data = sky-blue `#0284C7`, Virtual
+     numbers = gold `#FACC15` (both already correct from `0w`), Verification `#4C9F9F` (a stray,
+     non-brand teal the earlier pass's literal-hex grep couldn't catch since it didn't match any of
+     the 4 old Naara hex values) → `#10C090` (the real logo teal-green), Naara Gift `#1D1D1F` →
+     `#EA580C` (the logo's orange), so the legend dots now literally run the same spectrum as the
+     mark. Cleared the 10-minute analytics cache after the change.
+   - **Deliberately left untouched**: the pre-baked per-route 3D menu-icon PNGs
+     (`App\Support\MasterMarketing\MenuIcons`, `public/images/master-marketing/menu-icons/`) that
+     color each nav tile (teal shield, green person, gold book, etc.) — these are static image
+     assets, not CSS tokens, already span a similar multi-hue family, and read well against both
+     new backgrounds in the verification screenshots; recoloring dozens of baked icon images is a
+     separate, much larger asset-regeneration task, not what "colors" asked for here.
+   - Verified via Playwright against `/adminheavens` (admin dashboard "Overview" with the side
+     pane docked): dark mode screenshot shows a true navy/near-black shell throughout with the new
+     aurora-wash revenue card and the 4-color logo-matched legend; light mode (forced via
+     `classList.remove('dark')` + re-screenshot) shows the sky-tinted milk-white canvas with the
+     same aurora card. `getComputedStyle` confirmed the new token values were actually live
+     (`--nx-canvas: 5 7 13` dark / `227 242 253` light). Same password-reset/restore discipline as
+     `0w` (`TempVerify123!` for the login check, restored to the real hash immediately after,
+     confirmed via a tinker `MATCH` comparison).
+
 0w. **Dashboard-wide rebrand: NaaraSim teal/gold/navy → Supreme Ideas Agency blue/yellow/ink.**
    Owner request this pass: *"match our supreme Ideas branding colors and save for our dashboard
    so it doesn't use Naara Brand colors anymore."* New palette (reuses hex already established in

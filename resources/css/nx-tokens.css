@@ -5,10 +5,12 @@
    primary action, gold = money committed, one tone tint per card. Nothing here changes a view until that view uses the
    tokens, so existing pages are untouched. */
 :root {
-    --nx-canvas: 235 242 244; --nx-canvas-2: 244 248 249;
-    --nx-surface: 255 255 255; --nx-surface-2: 244 248 249; --nx-surface-3: 230 239 242;
-    --nx-line: 213 227 231; --nx-line-strong: 160 195 203; --nx-hi: 255 255 255;
-    --nx-text: 10 36 49; --nx-text-2: 70 96 109; --nx-text-3: 87 113 126;
+    /* Light = sky blue + milk white (owner request 2026-12-16): a soft sky-tinted canvas rising to pure
+       milk-white cards, never the old grayish-mint neutral. */
+    --nx-canvas: 227 242 253; --nx-canvas-2: 240 249 255;
+    --nx-surface: 255 255 255; --nx-surface-2: 245 251 255; --nx-surface-3: 232 244 253;
+    --nx-line: 203 228 245; --nx-line-strong: 125 189 224; --nx-hi: 255 255 255;
+    --nx-text: 9 23 42; --nx-text-2: 65 90 120; --nx-text-3: 85 108 135;
     --nx-teal: 14 165 233; --nx-cta-a: 2 132 199; --nx-cta-b: 29 78 216; --nx-teal-ink: 3 105 161;
     --nx-gold: 242 185 59; --nx-gold-2: 226 152 8; --nx-gold-ink: 115 79 0; --nx-on-gold: 38 28 0;
     --nx-edge: 106 122 138; --nx-ok: 3 96 69; --nx-warn: 106 72 0; --nx-bad: 158 20 20;
@@ -21,12 +23,20 @@
     /* Typeface dial. `naara` = the platform's own bundled fonts; the other stops are system stacks (no web fonts). */
     --nx-font-display: var(--font-display), 'Figtree', system-ui, sans-serif;
     --nx-font-num: var(--font-sans), 'Figtree', system-ui, sans-serif;
+    /* Aurora accent spectrum (owner request 2026-12-16): sampled straight from the Supreme Ideas logo's own
+       gradient spiral (orange -> gold -> teal-green -> sky -> deep blue). Same five stops in both themes — this
+       is brand identity, not a neutral surface tone. Used sparingly (ambient washes, data-viz, "slight Aurora
+       style" glows), never as a wall-to-wall rainbow. */
+    --nx-aurora-1: 240 80 0; --nx-aurora-2: 240 192 0; --nx-aurora-3: 16 192 144; --nx-aurora-4: 0 176 224; --nx-aurora-5: 0 64 144;
+    --nx-aurora-grad: linear-gradient(135deg, rgb(var(--nx-aurora-1)), rgb(var(--nx-aurora-2)), rgb(var(--nx-aurora-3)), rgb(var(--nx-aurora-4)), rgb(var(--nx-aurora-5)));
 }
 .dark {
-    --nx-canvas: 3 17 30; --nx-canvas-2: 4 25 40;
-    --nx-surface: 8 32 47; --nx-surface-2: 11 41 58; --nx-surface-3: 16 54 72;
-    --nx-line: 23 68 82; --nx-line-strong: 36 110 122;
-    --nx-text: 234 244 248; --nx-text-2: 158 184 199; --nx-text-3: 118 147 165;
+    /* Dark = navy blue deepening to black (owner request 2026-12-16) — every step stays blue-dominant
+       (B > G > R) so it reads as navy, never the old cyan-leaning surface. */
+    --nx-canvas: 5 7 13; --nx-canvas-2: 7 11 22;
+    --nx-surface: 11 19 38; --nx-surface-2: 16 27 51; --nx-surface-3: 22 35 63;
+    --nx-line: 31 44 71; --nx-line-strong: 51 72 104;
+    --nx-text: 238 242 250; --nx-text-2: 159 176 204; --nx-text-3: 124 141 179;
     --nx-teal: 14 165 233; --nx-cta-a: 2 132 199; --nx-cta-b: 37 99 235; --nx-teal-ink: 125 211 252;
     --nx-gold-ink: 242 185 59;
     --nx-edge: 148 163 184; --nx-ok: 52 211 153; --nx-warn: 242 185 59; --nx-bad: 248 113 113;
@@ -49,7 +59,7 @@
 .ns-app {
     color: rgb(var(--nx-text));
     border-radius: 34px; border: 1px solid rgb(var(--nx-line));
-    background: radial-gradient(120% 40% at 50% 0, rgb(var(--nx-teal) / .1), transparent 70%), linear-gradient(rgb(var(--nx-canvas-2)), rgb(var(--nx-canvas)) 320px);
+    background: radial-gradient(120% 40% at 50% 0, rgb(var(--nx-teal) / .1), transparent 70%), linear-gradient(120deg, rgb(var(--nx-aurora-1) / .05), rgb(var(--nx-aurora-3) / .05) 45%, rgb(var(--nx-aurora-5) / .06) 100%), linear-gradient(rgb(var(--nx-canvas-2)), rgb(var(--nx-canvas)) 320px);
     container-type: inline-size;
     line-height: normal;    /* the wireframe body sets none; Tailwind's 1.5 would inflate every component */
 }
