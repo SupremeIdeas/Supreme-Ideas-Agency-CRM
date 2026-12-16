@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             AgencyServiceSeeder::class, // real "What We Do" service-detail page content (owner request, 2026-12-13)
             AgencyFaqSeeder::class,     // real supremeideas.agency FAQ knowledge base — 9 topics, 92 Q&A (owner request, 2026-12-13)
             AgencyBlogSeeder::class,    // real supremeideas.agency blog — 29 real posts (owner request, 2026-12-13)
+            AgencyLegalPageSeeder::class, // real supremeideas.agency legal/governance pages — 14 real pages (owner request, 2026-12-13)
             BusinessRoleSeeder::class,  // Business Suite Prompt 13 §2: owner/admin/agent/viewer
             PricingSettingsSeeder::class,
             AdminPathSeeder::class,     // seeds admin_path from config('admin.path') (Prompt 22)

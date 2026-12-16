@@ -9,6 +9,53 @@
 
 ## NEXT
 
+0aa. **Built the 14 real Supreme Ideas Agency legal/governance pages (task #26's remaining gap).**
+   The page-by-page live-site review (`0b` below) found these existed on the live site but were
+   only `/resources/{slug}` coming-soon stubs in this fork. Per CLAUDE.md's standing rule — never
+   fabricate legal text — built them from the real site's own extracted text (already captured in
+   a prior session's scratchpad), not invented copy:
+   - **New model** `App\Models\AgencyLegalPage` (table `agency_legal_pages`, migration
+     `2026_12_16_075100_create_agency_legal_pages_table`) — deliberately separate from the
+     generic inherited NaaraSim `App\Support\LegalContent` module, since these pages have
+     genuinely different real content/voice/structure. One `sections` JSON schema serves both the
+     "original 8" statement-style pages (Terms & Conditions, Privacy & Policy, Cookie & Consent,
+     Cancellation & Refund Policy, The Honest Disclaimer, Security & Compliance Policy, IP/DMCA
+     Policy, Acceptable Use Policy) and the 6 "editorial standards" numbered-style pages
+     (Publishing Principles, Feedback Policy, Diversity Report, Corrections Policy, Ethics Policy,
+     Diversity Policy) via a `style` column (`statement`/`numbered`).
+   - `AgencyLegalPageSeeder::class` added to `DatabaseSeeder`, ran via
+     `php artisan db:seed --class=AgencyLegalPageSeeder --force` — verified 14 rows.
+   - **Public routes** registered dynamically at `/resources/{realSlug}` — one named route per
+     published slug via `->defaults('slug', $slug)` (the path is a literal string per route, not
+     a `{slug}` placeholder, so Laravel's implicit binding needs the default supplied explicitly)
+     — registered BEFORE the existing `/resources/{slug}` coming-soon catch-all so order doesn't
+     break it. `AgencyLegalShowController` + `resources/views/agency/legal-show.blade.php` render
+     the page (hero with eyebrow/title/intro/meta, rounded-seam body with numbered sections and
+     an italic pull-quote, optional closing CTA, "more legal pages" chip nav).
+   - **Admin CRUD** at `App\Livewire\Admin\AgencyLegalManager` (`/{adminPath}/agency-legal`,
+     "More Apps" nav entry, same shape as Portfolio/AgencyBlog/AgencyFaq) with a repeatable
+     sections editor (add/remove/move-up/move-down per section row).
+   - **Verified end-to-end**: `php -l` on both new files; `route:list --name=agency.legal` shows
+     all 14 real routes ahead of the catch-all; curl confirmed all 14 real slugs return 200 and an
+     unknown slug still falls through to coming-soon; Playwright confirmed the public page renders
+     correctly in light + dark mode (after fixing two bugs found this way — see below); a full
+     logged-in admin Playwright pass (password reset to a temp value then restored and confirmed
+     via tinker, per this project's standing discipline) confirmed the list (14 rows), the edit
+     form (all sections/fields populate correctly from a real record), and a full
+     create-page → public-page-200 → delete smoke cycle with no server errors.
+   - **Two bugs caught and fixed during verification, not before shipping**: (1) a route
+     registered from a literal path string has no `{slug}` placeholder to bind, so the controller
+     threw `ArgumentCountError` until `->defaults('slug', $legalSlug)` was added; (2) the new
+     Blade view's "Back home" link used `route('agency.home')`, which doesn't exist — per
+     CLAUDE.md, the homepage keeps its original route name `home` even though it serves an
+     `agency/*` view now.
+   - **Deliberately deferred, not forgotten**: Career, Become A Partner, Affiliate Program,
+     Ownership & Funding, Client & Customer Stories — 5 larger, bespoke marketing pages (not
+     legal/governance content) also found in the same live-site review, left on the generic
+     coming-soon fallback for a future pass. Task #26 stays in-progress until those (plus the
+     smaller `0b` gaps: per-case-study accent colors, the accessibility widget, a real 404 page)
+     are addressed.
+
 0z. **Fixed the reseeded logo's tagline position/scale to match the original lockup.** Follow-up to
    `0y` below — after the font-corrected lockup shipped, owner flagged the tagline ("mastermind
    behind your brand...") sat flush-left under "Supreme" and read small: *"Position the tagline

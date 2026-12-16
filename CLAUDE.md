@@ -264,6 +264,45 @@ separate since they solve different shapes of content:
   wait for `#nx-preloader` to detach (and/or pre-seed `sessionStorage.naara_splash_shown`) before
   judging a screenshot, that overlay is working as designed, not a bug.
 
+### Real legal/governance pages are admin-manageable (owner correction, 2026-12-13, done 2026-12-16)
+
+The page-by-page live-site review (task #25/#26) found 14 real Supreme Ideas Agency legal/
+governance pages that existed on the live site but were only coming-soon stubs in this fork.
+Per this file's own standing rule — *never fabricate legal policy text* — these were built from
+the real site's own extracted text, not invented: Terms & Conditions, Privacy & Policy, Cookie &
+Consent, Cancellation & Refund Policy, The Honest Disclaimer, Security & Compliance Policy,
+Intellectual Property (IP/DMCA) Policy, Acceptable Use Policy (the "original 8", statement style),
+plus Publishing Principles, Feedback Policy, Diversity Report (staffing), Corrections Policy,
+Ethics Policy, Diversity Policy (6 "editorial standards" pages, numbered/coded style).
+
+- **`App\Models\AgencyLegalPage`** (table `agency_legal_pages`) is a separate, new model —
+  **not** the generic inherited NaaraSim `App\Support\LegalContent` module (5 generic "best
+  practice, not legal advice" docs at `/legal/*`). The agency's own 14 pages have genuinely
+  different content, voice, slugs and structure, so they get their own model; `LegalContent` is
+  untouched and still serves its own generic routes.
+- Two styles share one `sections` JSON schema (`number`, `code`, `heading`, `body` per row):
+  `STYLE_STATEMENT` (eyebrow + 2-line title + intro + last-updated/contact meta + pull-quote +
+  plain-numbered sections, numbers sometimes skip exactly as the live site's own numbering) and
+  `STYLE_NUMBERED` (same shell, plus a short all-caps `code` tag per section and a `#Hashtag`
+  closing eyebrow + all-caps `closing_statement`). `AgencyLegalPage::bodyBlocks()` parses a
+  section's plain-text `body` into paragraphs/bullets at render time (blank line = new
+  paragraph, a line starting `"- "` = a bullet) — the same "plain text in, parsed blocks out"
+  convention as `AgencyContent`, so the admin form is one textarea per section, not nested JSON.
+- Public routes are registered dynamically at `/resources/{realSlug}` (one named route per
+  published page, via `->defaults('slug', ...)` since the slug is baked into the literal path,
+  not a `{slug}` placeholder) **before** the existing `/resources/{slug}` coming-soon catch-all —
+  route order matters here. `AgencyLegalShowController` + `agency/legal-show.blade.php` render
+  the page; the homepage link in its hero uses `route('home')` (NOT `agency.home` — the
+  homepage keeps its original route name per this file's Public Site section above).
+- Admin CRUD at `App\Livewire\Admin\AgencyLegalManager` (`/{adminPath}/agency-legal`, "More
+  Apps" nav, same pattern as Portfolio/AgencyBlog/AgencyFaq), with a repeatable sections editor
+  (add/remove/reorder rows). Verified end-to-end via Playwright: list (14 rows), edit form (all
+  sections populate correctly), and a full create → public-page-200 → delete smoke cycle.
+- **Deliberately out of scope for this pass** (left as coming-soon stubs, same
+  `/resources/{slug}` fallback): Career, Become A Partner, Affiliate Program, Ownership &
+  Funding, Client & Customer Stories — these 5 are substantial bespoke marketing pages, not
+  legal/governance pages, and a different, larger build than this one.
+
 ## Tech stack (inherited from NaaraSim — do not substitute)
 
 - **Laravel 12** (PHP 8.2+), TALL stack: **Livewire 3** + **Alpine.js 3** + **Tailwind 3.4** (`darkMode: 'class'`)

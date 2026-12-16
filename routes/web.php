@@ -231,6 +231,20 @@ foreach (\App\Support\AgencyServices::slugs() as $serviceSlug) {
         'service' => \App\Support\AgencyServices::find($serviceSlug),
     ]))->name('agency.service.'.$serviceSlug);
 }
+// Real legal/governance pages (owner correction, 2026-12-13 page-by-page review
+// surfaced these — see PROGRESS.md "0b"/AgencyLegalPageSeeder). DB-backed, real
+// site text, admin-editable. Must be registered before the /resources/{slug}
+// catch-all below.
+try {
+    $legalSlugs = \App\Models\AgencyLegalPage::published()->pluck('slug')->all();
+} catch (\Throwable) {
+    $legalSlugs = [];
+}
+foreach ($legalSlugs as $legalSlug) {
+    Route::get('/resources/'.$legalSlug, \App\Http\Controllers\AgencyLegalShowController::class)
+        ->defaults('slug', $legalSlug)
+        ->name('agency.legal.'.$legalSlug);
+}
 Route::get('/resources/{slug}', fn (string $slug) => view('agency.coming-soon', ['slug' => $slug]))
     ->where('slug', '[a-z0-9-]+')->name('agency.coming-soon');
 Route::get('/how-it-works', fn () => view('marketing.how-it-works', ['sections' => SiteContent::page('how-it-works')]))->name('how-it-works');
@@ -916,6 +930,7 @@ Route::middleware(['admin.gateway', 'admin', 'throttle:admin'])
             Route::get('/agency-purchases', \App\Livewire\Admin\ServicePurchasesManager::class)->name('agency-purchases');
             Route::get('/agency-faq', \App\Livewire\Admin\AgencyFaqManager::class)->name('agency-faq');
             Route::get('/agency-blog', \App\Livewire\Admin\AgencyBlogManager::class)->name('agency-blog');
+            Route::get('/agency-legal', \App\Livewire\Admin\AgencyLegalManager::class)->name('agency-legal');
             Route::get('/resource-library', \App\Livewire\Admin\ResourceLibraryManager::class)->name('resource-library');
             Route::get('/forms', \App\Livewire\Admin\FormsManager::class)->name('forms');
             Route::get('/forms/{form}/submissions', \App\Livewire\Admin\FormSubmissionManager::class)->name('forms.submissions');
