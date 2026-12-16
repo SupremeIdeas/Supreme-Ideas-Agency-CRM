@@ -55,9 +55,9 @@ class MerchantWhiteLabel extends Component
     // Brand identity — mirrors how Naara's own on-brand palette (Deep Teal +
     // Warm Gold) drives every themed surface; the merchant picks the same
     // two-tone pairing for their own white-label.
-    public string $intakeBrandPrimaryColor = '#0A6E6E';
+    public string $intakeBrandPrimaryColor = '#0284C7';
 
-    public string $intakeBrandAccentColor = '#D4A017';
+    public string $intakeBrandAccentColor = '#FACC15';
 
     public $intakeLogoUpload = null;
 
@@ -361,8 +361,8 @@ class MerchantWhiteLabel extends Component
         }
         $this->validate($rules, [
             'intakeLogoDesignReference.required_without' => 'Upload a logo, or describe/link a design reference for our team to work from.',
-            'intakeBrandPrimaryColor.regex' => 'Use a hex colour like #0A6E6E.',
-            'intakeBrandAccentColor.regex' => 'Use a hex colour like #D4A017.',
+            'intakeBrandPrimaryColor.regex' => 'Use a hex colour like #0284C7.',
+            'intakeBrandAccentColor.regex' => 'Use a hex colour like #FACC15.',
         ]);
 
         if ($this->intakeIsSelfHosted && ! $this->intakeHostingDisclaimerAcknowledged) {

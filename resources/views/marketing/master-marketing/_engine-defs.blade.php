@@ -1,8 +1,8 @@
 {{-- Style + gradients of the White Label engine illustration (MASTER-ONLY). Included once per layout, so each <svg> carries its own ids. --}}
   <style>
-    .{{ $u }} { --c-bg1: #F1F9F9; --c-bg2: #FFFFFF; --c-card: #FFFFFF; --c-line: #B9CFD2; --c-ink: #0D1B2A; --c-ink2: #46606A; --c-teal: #0A9B94; --c-tealink: #006762; --c-goldink: #6B4D00; --c-gold: #D4A017; --c-chip: #EEF6F6;
+    .{{ $u }} { --c-bg1: #F1F9F9; --c-bg2: #FFFFFF; --c-card: #FFFFFF; --c-line: #B9CFD2; --c-ink: #1D1D1F; --c-ink2: #46606A; --c-teal: #0A9B94; --c-tealink: #006762; --c-goldink: #6B4D00; --c-gold: #FACC15; --c-chip: #EEF6F6;
            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    .dark .{{ $u }} { --c-bg1: #11263B; --c-bg2: #0D1B2A; --c-card: #16263F; --c-line: #3B556C; --c-ink: #F1F5F9; --c-ink2: #AFC0CE; --c-tealink: #5EEAD4; --c-goldink: #F2B93B; --c-chip: #1B2F4A; }
+    .dark .{{ $u }} { --c-bg1: #11263B; --c-bg2: #1D1D1F; --c-card: #16263F; --c-line: #3B556C; --c-ink: #F1F5F9; --c-ink2: #AFC0CE; --c-tealink: #5EEAD4; --c-goldink: #F2B93B; --c-chip: #1B2F4A; }
     .{{ $u }} .panel { fill: url(#{{ $u }}-bg); stroke: var(--c-line); stroke-opacity: .6; }
     .{{ $u }} .grid { stroke: var(--c-line); stroke-opacity: .2; }
     .{{ $u }} .card { fill: var(--c-card); stroke: var(--c-line); stroke-opacity: .75; }
@@ -26,16 +26,16 @@
   </style>
   <defs>
     <linearGradient id="{{ $u }}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c-bg1)"/><stop offset="1" style="stop-color:var(--c-bg2)"/></linearGradient>
-    <linearGradient id="{{ $u }}-flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A9B94"/><stop offset="1" stop-color="#D4A017"/></linearGradient>
-    <linearGradient id="{{ $u }}-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7F7A"/><stop offset="1" stop-color="#0D1B2A"/></linearGradient>
+    <linearGradient id="{{ $u }}-flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A9B94"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
+    <linearGradient id="{{ $u }}-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7F7A"/><stop offset="1" stop-color="#1D1D1F"/></linearGradient>
     <linearGradient id="{{ $u }}-mark" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3DDBD0"/><stop offset=".6" stop-color="#F2B93B"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
     <linearGradient id="{{ $u }}-pa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
     <linearGradient id="{{ $u }}-pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#0F5F63"/></linearGradient>
     <linearGradient id="{{ $u }}-pc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#9F1239"/></linearGradient>
-    <linearGradient id="{{ $u }}-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4A017" stop-opacity=".38"/><stop offset="1" stop-color="#D4A017" stop-opacity="0"/></linearGradient>
+    <linearGradient id="{{ $u }}-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FACC15" stop-opacity=".38"/><stop offset="1" stop-color="#FACC15" stop-opacity="0"/></linearGradient>
     <radialGradient id="{{ $u }}-glow1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0A9B94" stop-opacity=".28"/><stop offset="1" stop-color="#0A9B94" stop-opacity="0"/></radialGradient>
-    <radialGradient id="{{ $u }}-glow2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D4A017" stop-opacity=".26"/><stop offset="1" stop-color="#D4A017" stop-opacity="0"/></radialGradient>
-    <filter id="{{ $u }}-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0D1B2A" flood-opacity=".18"/></filter>
+    <radialGradient id="{{ $u }}-glow2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FACC15" stop-opacity=".26"/><stop offset="1" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+    <filter id="{{ $u }}-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1D1D1F" flood-opacity=".18"/></filter>
     <symbol id="{{ $u }}-i-signal" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
     <symbol id="{{ $u }}-i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
     <symbol id="{{ $u }}-i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></symbol>

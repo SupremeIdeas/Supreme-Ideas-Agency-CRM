@@ -81,7 +81,7 @@ if (root) {
 
     function applyTheme() {
         const dark = prefs.theme === 'dark' || (prefs.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-        const c = prefs.theme === 'sepia' ? { bg: '#F4ECD8', fg: '#3B2F1E' } : dark ? { bg: '#0D1B2A', fg: '#E6EDF5' } : { bg: '#FFFFFF', fg: '#111827' };
+        const c = prefs.theme === 'sepia' ? { bg: '#F4ECD8', fg: '#3B2F1E' } : dark ? { bg: '#1D1D1F', fg: '#E6EDF5' } : { bg: '#FFFFFF', fg: '#111827' };
         root.dataset.theme = prefs.theme === 'sepia' ? 'sepia' : dark ? 'dark' : 'light';
         root.querySelectorAll('[data-pref]').forEach((b) => b.classList.toggle('is-on', String(prefs[b.dataset.pref]) === b.dataset.value));
         if (rendition) {

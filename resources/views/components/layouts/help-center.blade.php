@@ -69,7 +69,7 @@
     {{-- Help Center's own bottom nav — Home / Chat / Help. Deliberately NOT
          the global app bottom nav: this hub is reachable signed-out too, and
          "Help" here opens the FAQ in place rather than navigating away. --}}
-    <nav class="nx-bottomnav ns-ring fixed inset-x-3 bottom-3 z-40 rounded-[1.75rem] border border-[rgb(var(--nx-line)/0.7)] bg-[rgb(var(--nx-surface))] shadow-[0_10px_40px_rgba(13,27,42,0.16)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+    <nav class="nx-bottomnav ns-ring fixed inset-x-3 bottom-3 z-40 rounded-[1.75rem] border border-[rgb(var(--nx-line)/0.7)] bg-[rgb(var(--nx-surface))] shadow-[0_10px_40px_rgba(29,29,31,0.16)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
          style="padding-bottom: env(safe-area-inset-bottom);">
         <div class="mx-auto grid max-w-md grid-cols-3 items-center px-2 py-1">
             @php($hcOn = request()->routeIs('help.center'))

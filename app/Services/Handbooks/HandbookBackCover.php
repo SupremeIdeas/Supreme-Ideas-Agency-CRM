@@ -106,7 +106,7 @@ class HandbookBackCover
                 return (string) file_get_contents($tmp);       // already closed
             }
             $ns = 'http://www.idpf.org/2007/opf';
-            $zip->addFromString($dir.'naara-back-cover.xhtml', '<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"/><title>Back cover</title><style>html,body{margin:0;padding:0;background:#0D1B2A;text-align:center}img{display:block;margin:0 auto;max-width:100%;max-height:100vh;height:auto}</style></head><body><img src="naara-back-cover.'.$ext.'" alt="Back cover: about this book and the Naara Family"/></body></html>');
+            $zip->addFromString($dir.'naara-back-cover.xhtml', '<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"/><title>Back cover</title><style>html,body{margin:0;padding:0;background:#1D1D1F;text-align:center}img{display:block;margin:0 auto;max-width:100%;max-height:100vh;height:auto}</style></head><body><img src="naara-back-cover.'.$ext.'" alt="Back cover: about this book and the Naara Family"/></body></html>');
             $zip->addFile($imageFile, $dir.'naara-back-cover.'.$ext);
             $img = $opf->createElementNS($ns, 'item');
             $img->setAttribute('id', 'naara-back-cover-img');
@@ -158,7 +158,7 @@ class HandbookBackCover
                 [$w, $h] = [(float) $size['width'], (float) $size['height']];
             }
             $pdf->AddPage($w > $h ? 'L' : 'P', [$w, $h]);
-            $pdf->SetFillColor(13, 27, 42);
+            $pdf->SetFillColor(29, 29, 31);
             $pdf->Rect(0, 0, $w, $h, 'F');
             [$iw, $ih] = getimagesize($jpg);
             $scale = min($w / $iw, $h / $ih);

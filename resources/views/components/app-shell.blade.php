@@ -139,7 +139,7 @@
     {{-- Numbers section nav (Numbers overhaul §2) — shown ONLY on /numbers/*,
          mutually exclusive with the global nav above via the same $inNumbers. --}}
     @if ($inNumbers)
-    <nav class="nx-bottomnav ns-ring fixed inset-x-3 bottom-3 z-40 rounded-[1.75rem] border border-slate-200/70 bg-white shadow-[0_10px_40px_rgba(13,27,42,0.16)] lg:hidden dark:border-white/10 dark:bg-navy dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
+    <nav class="nx-bottomnav ns-ring fixed inset-x-3 bottom-3 z-40 rounded-[1.75rem] border border-slate-200/70 bg-white shadow-[0_10px_40px_rgba(29,29,31,0.16)] lg:hidden dark:border-white/10 dark:bg-navy dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
          style="padding-bottom: env(safe-area-inset-bottom);">
         <div class="mx-auto grid max-w-md grid-cols-5 items-center px-1 pt-1.5">
             @foreach ([$numbersNav[0], $numbersNav[1]] as $item)

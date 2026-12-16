@@ -168,18 +168,18 @@ html[data-a11y-pause="true"] .agency-faq-page .af-badge-dot { animation: none; }
     border: none; border-radius: 999px;
     padding: 0.4rem 0.4rem 0.4rem 1.25rem;
     box-shadow:
-        0 24px 44px -12px rgba(13, 27, 42, 0.32),
-        0 3px 8px rgba(13, 27, 42, 0.12),
-        inset 0 -7px 11px -3px rgba(13, 27, 42, 0.09),
+        0 24px 44px -12px rgba(29, 29, 31, 0.32),
+        0 3px 8px rgba(29, 29, 31, 0.12),
+        inset 0 -7px 11px -3px rgba(29, 29, 31, 0.09),
         inset 0 7px 11px -3px rgba(255, 255, 255, 0.95);
     transition: box-shadow 0.3s cubic-bezier(0.32, 0.72, 0, 1), transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .agency-faq-page .af-search-inner:focus-within {
     transform: translateY(-2px);
     box-shadow:
-        0 30px 52px -12px rgba(13, 27, 42, 0.38),
-        0 4px 10px rgba(13, 27, 42, 0.14),
-        inset 0 -7px 11px -3px rgba(13, 27, 42, 0.1),
+        0 30px 52px -12px rgba(29, 29, 31, 0.38),
+        0 4px 10px rgba(29, 29, 31, 0.14),
+        inset 0 -7px 11px -3px rgba(29, 29, 31, 0.1),
         inset 0 7px 11px -3px rgba(255, 255, 255, 0.95),
         0 0 0 4px rgba(14, 165, 233, 0.16);
 }

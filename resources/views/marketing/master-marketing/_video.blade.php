@@ -34,7 +34,7 @@
                 @endif
 
                 {{-- Poster + play (the only thing a visitor loads from YouTube or Vimeo before pressing play is this thumbnail) --}}
-                <div x-show="!started" class="absolute inset-0 flex items-center justify-center" style="background: linear-gradient(135deg, #0D1B2A, color-mix(in srgb, var(--mm-accent) 55%, #0D1B2A))">
+                <div x-show="!started" class="absolute inset-0 flex items-center justify-center" style="background: linear-gradient(135deg, #1D1D1F, color-mix(in srgb, var(--mm-accent) 55%, #1D1D1F))">
                     @if ($v['kind'] !== 'file' && $v['poster'] !== '')
                         <img src="{{ $v['poster'] }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
                     @endif

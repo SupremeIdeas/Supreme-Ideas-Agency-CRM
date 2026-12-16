@@ -182,7 +182,7 @@ class BusinessCardService
             'category' => $brand->category ?: null,
             'logo' => $brand->logo_path ?: null,
             'hero' => $brand->hero_image_path ?: $brand->fallback_image ?: null,
-            'color' => preg_match('/^#[0-9a-fA-F]{6}$/', (string) $brand->background_color) ? $brand->background_color : '#0A6E6E',
+            'color' => preg_match('/^#[0-9a-fA-F]{6}$/', (string) $brand->background_color) ? $brand->background_color : '#0284C7',
             'followers' => (int) $brand->naara_followers_count,
             'pro' => $brand->isNaaraPro(),
             'links' => $links,

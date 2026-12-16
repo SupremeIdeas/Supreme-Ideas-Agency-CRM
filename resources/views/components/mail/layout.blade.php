@@ -1,7 +1,7 @@
 {{-- Branded transactional-email shell (Module 22). Inline styles only — email
      clients strip <style>/external CSS and don't support dark: variants, so we
      use a light, high-contrast brand palette that renders everywhere. Brand:
-     Deep Teal #0A6E6E, Warm Gold #D4A017, Midnight Navy #0D1B2A. --}}
+     Supreme Sky #0284C7, Supreme Yellow #FACC15, Supreme Ink #1D1D1F. --}}
 @props(['heading' => null, 'accent' => null, 'templateKey' => 'global'])
 @php($appName = config('app.name', 'Supreme Ideas CRM'))
 @php($accentColor = $accent ?: \App\Support\MailTemplates::accent($templateKey))
@@ -25,7 +25,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <td style="padding:32px;color:#0D1B2A;font-size:15px;line-height:1.6;">
+                        <td style="padding:32px;color:#1D1D1F;font-size:15px;line-height:1.6;">
                             {{ $slot }}
                         </td>
                     </tr>

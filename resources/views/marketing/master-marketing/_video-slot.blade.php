@@ -24,7 +24,7 @@
                 <template x-if="on"><iframe src="{{ $v['embed'] }}" title="{{ $it['title'] }}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="absolute inset-0 h-full w-full border-0"></iframe></template>
                 <button type="button" x-show="!on" @click="on = true" class="absolute inset-0 flex items-center justify-center bg-cover bg-center" @if ($v['poster'] !== '') style="background-image:url('{{ $v['poster'] }}')" @endif aria-label="Play {{ $it['title'] }}">
                     <span class="absolute inset-0 bg-black/35" aria-hidden="true"></span>
-                    <span class="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-[#0A6E6E] shadow-xl"><x-icon name="play" class="h-7 w-7 translate-x-0.5" /></span>
+                    <span class="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-[#0284C7] shadow-xl"><x-icon name="play" class="h-7 w-7 translate-x-0.5" /></span>
                 </button>
             @endif
         </div>

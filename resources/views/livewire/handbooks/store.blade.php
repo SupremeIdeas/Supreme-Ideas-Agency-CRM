@@ -27,8 +27,8 @@
                 <div class="space-y-7 text-slate-800 dark:text-slate-200">
                     <fieldset><legend class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Country</legend>
                         <div class="max-h-60 space-y-1 overflow-y-auto pr-1">
-                            <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5"><input type="radio" wire:model.live="country" value="" class="accent-[#0A6E6E]"> All countries</label>
-                            @foreach ($countries as $c)<label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5"><input type="radio" wire:model.live="country" value="{{ $c->country_code }}" class="accent-[#0A6E6E]"><x-country-flag :country="$c->country_code" class="h-3.5 w-5 rounded-sm" />{{ \App\Support\CountryNames::name($c->country_code) }}<span class="ml-auto text-xs text-slate-400">{{ $c->n }}</span></label>@endforeach
+                            <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5"><input type="radio" wire:model.live="country" value="" class="accent-[#0284C7]"> All countries</label>
+                            @foreach ($countries as $c)<label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-white/5"><input type="radio" wire:model.live="country" value="{{ $c->country_code }}" class="accent-[#0284C7]"><x-country-flag :country="$c->country_code" class="h-3.5 w-5 rounded-sm" />{{ \App\Support\CountryNames::name($c->country_code) }}<span class="ml-auto text-xs text-slate-400">{{ $c->n }}</span></label>@endforeach
                         </div>
                     </fieldset>
                     @if ($categories->isNotEmpty())

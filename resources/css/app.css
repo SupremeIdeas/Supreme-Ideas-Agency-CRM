@@ -80,23 +80,30 @@
    whole platform at runtime — no rebuild. --brand-radius scales button/input
    roundness. */
 :root {
-    --brand-primary: 10 110 110;      /* Deep Teal   #0A6E6E */
-    --brand-primary-dark: 8 85 85;    /* Teal Dark   #085555 */
-    --brand-accent: 212 160 23;       /* Warm Gold   #D4A017 */
+    /* Supreme Ideas Agency brand (owner request, 2026-12-16: stop defaulting
+       to NaaraSim's own Deep Teal/Warm Gold/Midnight Navy/Coral Red palette
+       on the CRM dashboard/auth/account/email surfaces). Reuses the exact
+       hex already established for the real agency brand elsewhere in this
+       repo (agency-brand.css's --agency-sky/yellow/ink/red, and the already
+       -shipped nx-accents-agency.css "agency" accent preset's --nx-cta-a),
+       so pre-auth pages, admin/customer dashboards and the agency site read
+       as one consistent brand instead of two different ones. */
+    --brand-primary: 2 132 199;       /* Supreme Sky  #0284C7 */
+    --brand-primary-dark: 2 103 155;  /* Sky Dark     #02679B (darken() × .78) */
+    --brand-accent: 250 204 21;       /* Supreme Yellow #FACC15 */
     /* Text/icon-safe darkened accent (color-system skill, §05 "Badges, tags
        and status pills"): the raw accent value is tuned to look good as a
        FILL (buttons, gradient orbs, hero glows), not as small text or an
-       icon directly on a white/near-white surface — measured contrast for
-       --brand-accent on white is ~2.4:1, well under the WCAG 4.5:1 text /
-       3:1 UI-component floor. --brand-accent-dark is the same hue mixed
-       toward black until it clears 4.5:1 on white (30% for the shipped
-       gold); every `text-accent`/`fill-accent` instance that sits on a
-       plain or lightly-tinted light surface should use `-dark` instead,
-       reserving the bare accent for use on dark/saturated backgrounds
-       (navy cards, primary gradients) where it already contrasts well. */
-    --brand-accent-dark: 148 112 16;
-    --brand-navy: 13 27 42;           /* Midnight Navy #0D1B2A */
-    --brand-action: 232 65 42;        /* Coral Red   #E8412A */
+       icon directly on a white/near-white surface. --brand-accent-dark is
+       the same hue mixed toward black until it clears 4.5:1 on white
+       (verified by hand against WCAG relative luminance); every
+       `text-accent`/`fill-accent` instance that sits on a plain or
+       lightly-tinted light surface should use `-dark` instead, reserving
+       the bare accent for use on dark/saturated backgrounds (navy cards,
+       primary gradients) where it already contrasts well. */
+    --brand-accent-dark: 133 77 14;   /* Amber 800    #854D0E */
+    --brand-navy: 29 29 31;           /* Supreme Ink  #1D1D1F */
+    --brand-action: 239 68 68;        /* Supreme Red  #EF4444 */
     --brand-radius: 0.5rem;           /* default control roundness */
 
     /* Site-wide font override (admin Branding page). Defaults to the shipped
@@ -185,7 +192,7 @@
     background-clip: content-box;
 }
 *::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(10 110 110 / 0.65);            /* brand teal on hover */
+    background-color: rgb(2 132 199 / 0.65);              /* brand primary on hover */
     background-clip: content-box;
 }
 *::-webkit-scrollbar-corner {

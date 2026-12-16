@@ -18,7 +18,7 @@
     <rect class="chip" x="13" y="94" width="90" height="29" rx="9"/><rect class="chip" x="13" y="130" width="90" height="29" rx="9"/><rect class="chip" x="13" y="166" width="90" height="29" rx="9"/>
     <circle cx="29" cy="108.5" r="7" fill="url(#{{ $u }}-pb)"/><circle cx="29" cy="144.5" r="7" fill="url(#{{ $u }}-pb)"/><circle cx="29" cy="180.5" r="7" fill="url(#{{ $u }}-pb)"/>
     <rect x="38" y="104" width="44" height="6" rx="3" fill="var(--c-line)" fill-opacity=".7"/><rect x="38" y="140" width="52" height="6" rx="3" fill="var(--c-line)" fill-opacity=".7"/><rect x="38" y="176" width="36" height="6" rx="3" fill="var(--c-line)" fill-opacity=".7"/>
-    <rect x="22" y="208" width="72" height="14" rx="7" fill="#D4A017"/>
+    <rect x="22" y="208" width="72" height="14" rx="7" fill="#FACC15"/>
   </g></g>
   <text class="t" x="704" y="338" text-anchor="middle" font-size="13">{{ $t('art_d1') }}</text>
   <text class="t" x="810" y="338" text-anchor="middle" font-size="13">{{ $t('art_d2') }}</text>
@@ -32,5 +32,5 @@
   <text class="t" x="662" y="451" font-size="17">{{ $t('art_earn') }}</text>
   <text class="s" x="662" y="474" font-size="14">{{ $t('art_earn_sub') }}</text>
   <path d="M826 486 850 474 872 480 896 458 920 450 948 428V492H826Z" fill="url(#{{ $u }}-area)"/>
-  <path d="M826 486 850 474 872 480 896 458 920 450 948 428" fill="none" stroke="#D4A017" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="halo" cx="948" cy="428" r="10" style="fill:#D4A017"/><circle cx="948" cy="428" r="5" fill="#D4A017"/>
+  <path d="M826 486 850 474 872 480 896 458 920 450 948 428" fill="none" stroke="#FACC15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="halo" cx="948" cy="428" r="10" style="fill:#FACC15"/><circle cx="948" cy="428" r="5" fill="#FACC15"/>

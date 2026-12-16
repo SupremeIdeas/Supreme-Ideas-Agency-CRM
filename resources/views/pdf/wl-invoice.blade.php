@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <style>
-    body { font-family: DejaVu Sans, Helvetica, Arial, sans-serif; font-size: 11px; color: #0D1B2A; }
+    body { font-family: DejaVu Sans, Helvetica, Arial, sans-serif; font-size: 11px; color: #1D1D1F; }
     .head { width: 100%; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 14px; }
     .head td { vertical-align: middle; }
     .logo { max-height: 44px; max-width: 160px; }
-    h1 { font-size: 20px; margin: 0 0 2px; color: #0A6E6E; }
+    h1 { font-size: 20px; margin: 0 0 2px; color: #0284C7; }
     .muted { color: #666; }
     table.t { width: 100%; border-collapse: collapse; margin: 12px 0; }
-    table.t th { text-align: left; border-bottom: 2px solid #D4A017; padding: 6px 4px; font-size: 10px; text-transform: uppercase; }
+    table.t th { text-align: left; border-bottom: 2px solid #FACC15; padding: 6px 4px; font-size: 10px; text-transform: uppercase; }
     table.t td { border-bottom: 1px solid #eee; padding: 6px 4px; vertical-align: top; }
     .r { text-align: right; }
     .box { border: 1px solid #ddd; padding: 8px; }
-    .stamp { display: inline-block; border: 2px solid #0A6E6E; color: #0A6E6E; padding: 2px 10px; font-weight: bold; letter-spacing: 1px; }
+    .stamp { display: inline-block; border: 2px solid #0284C7; color: #0284C7; padding: 2px 10px; font-weight: bold; letter-spacing: 1px; }
     .stamp.due { border-color: #B45309; color: #B45309; }
     .stamp.void { border-color: #B91C1C; color: #B91C1C; }
 </style>

@@ -50,7 +50,7 @@ class BusinessChannels extends Component
 
     public string $wcGreeting = '';
 
-    public string $wcColor = '#0A6E6E';
+    public string $wcColor = '#0284C7';
 
     public ?string $error = null;
 

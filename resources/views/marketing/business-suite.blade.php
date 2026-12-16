@@ -133,7 +133,7 @@
             @foreach (range('a', 'z') as $i => $l)
                 @continue(empty($az[$l.'_title']))
                 <li data-reveal style="--reveal-delay: {{ ($i % 4) * 0.05 }}s" class="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-[#16233d]">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-lg font-extrabold text-white dark:bg-accent dark:text-[#0D1B2A]" aria-hidden="true">{{ strtoupper($l) }}</span>
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-lg font-extrabold text-white dark:bg-accent dark:text-[#1D1D1F]" aria-hidden="true">{{ strtoupper($l) }}</span>
                     <span>
                         <b class="block text-sm text-slate-900 dark:text-white"><span class="sr-only">{{ strtoupper($l) }}: </span>{{ $az[$l.'_title'] }}</b>
                         <span class="mt-1 block text-[13px] leading-snug text-slate-600 dark:text-slate-300">{{ $az[$l.'_text'] }}</span>
@@ -155,7 +155,7 @@
     <ol class="mt-12 grid gap-5 md:grid-cols-2">
         @foreach ([1, 2, 3, 4] as $n)
             <li data-reveal style="--reveal-delay: {{ $n * 0.05 }}s" class="flex gap-4 rounded-3xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#16233d]">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-white dark:bg-accent dark:text-[#0D1B2A]">{{ $n }}</span>
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-bold text-white dark:bg-accent dark:text-[#1D1D1F]">{{ $n }}</span>
                 <span><b class="block text-slate-900 dark:text-white">{{ $hw["s{$n}_title"] }}</b><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $hw["s{$n}_text"] }}</span></span>
             </li>
         @endforeach
@@ -211,7 +211,7 @@
                 @php $p = $row['plan'] @endphp
                 @php $popular = $plans->count() > 2 && $i === 1 @endphp
                 <div data-reveal style="--reveal-delay: {{ $i * 0.07 }}s" class="relative flex flex-col rounded-3xl border bg-white p-7 dark:bg-[#16233d] {{ $popular ? 'border-primary shadow-2xl ring-2 ring-primary/20 dark:border-accent dark:ring-accent/20' : 'border-slate-200 dark:border-white/10' }}">
-                    @if ($popular)<span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-xs font-bold text-[#0D1B2A]">{{ $pl['popular'] }}</span>@endif
+                    @if ($popular)<span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-xs font-bold text-[#1D1D1F]">{{ $pl['popular'] }}</span>@endif
                     <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ $p->name }}</h3>
                     <p class="mt-3 text-4xl font-extrabold text-slate-900 dark:text-white">${{ number_format($p->price_usd_per_month, 0) }}<small class="text-base font-medium text-slate-500 dark:text-slate-400">/mo</small></p>
                     <ul class="mt-6 flex-1 space-y-2.5 text-sm text-slate-700 dark:text-slate-200" data-pro-bullets>
@@ -235,7 +235,7 @@
 {{-- Matter.js pills (same playground as the About page) --}}
 @if (! empty($pi))
 @php
-    $colors = [['#0A6E6E', '#fff'], ['#5eead4', '#0D1B2A'], ['#E8412A', '#fff'], ['#fff', '#0D1B2A'], ['#1A2840', '#fff'], ['#D4A017', '#0D1B2A'], ['#0A6E6E', '#fff'], ['rgba(255,255,255,.1)', '#fff'], ['#2dd4bf', '#0D1B2A'], ['#fff', '#0A6E6E'], ['#1A2840', '#5eead4'], ['#E8412A', '#fff']];
+    $colors = [['#0284C7', '#fff'], ['#5eead4', '#1D1D1F'], ['#EF4444', '#fff'], ['#fff', '#1D1D1F'], ['#1A2840', '#fff'], ['#FACC15', '#1D1D1F'], ['#0284C7', '#fff'], ['rgba(255,255,255,.1)', '#fff'], ['#2dd4bf', '#1D1D1F'], ['#fff', '#0284C7'], ['#1A2840', '#5eead4'], ['#EF4444', '#fff']];
     $labels = collect(range(1, 40))->map(fn ($n) => trim((string) ($pi["pill_$n"] ?? '')))->filter()->values();
 @endphp
 <section class="bg-[#0F2033] px-4 py-20">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <style>
     @page { margin: 0; }
-    body { margin: 0; font-family: DejaVu Sans, Helvetica, Arial, sans-serif; color: #0D1B2A; }
+    body { margin: 0; font-family: DejaVu Sans, Helvetica, Arial, sans-serif; color: #1D1D1F; }
     .band { height: 118px; background: {{ $f['color'] }}; }
     .band img { width: 100%; height: 118px; }
     .wrap { padding: 0 18px; }
@@ -12,7 +12,7 @@
     h1 { font-size: 18px; margin: 6px 0 2px; }
     .cat { font-size: 10px; color: #666; margin: 0 0 6px; }
     .blurb { font-size: 10px; line-height: 1.45; color: #333; margin: 0 0 8px; }
-    .links { font-size: 9px; color: #0A6E6E; margin: 0 0 8px; }
+    .links { font-size: 9px; color: #0284C7; margin: 0 0 8px; }
     .qr { width: 96px; height: 96px; }
     .foot { font-size: 8px; color: #666; }
 </style>

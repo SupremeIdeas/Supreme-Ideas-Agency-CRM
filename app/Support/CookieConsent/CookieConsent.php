@@ -98,9 +98,9 @@ class CookieConsent
     public static function cssVars(array $design): string
     {
         $c = match ($design['theme']) {
-            'navy' => ['bg' => '#0D1B2A', 'text' => '#F1F5F9', 'button' => '#D4A017', 'button_text' => '#0D1B2A'],
-            'teal' => ['bg' => '#0A6E6E', 'text' => '#FFFFFF', 'button' => '#FFFFFF', 'button_text' => '#0A6E6E'],
-            'light' => ['bg' => '#FFFFFF', 'text' => '#0F172A', 'button' => '#0A6E6E', 'button_text' => '#FFFFFF'],
+            'navy' => ['bg' => '#1D1D1F', 'text' => '#F1F5F9', 'button' => '#FACC15', 'button_text' => '#1D1D1F'],
+            'teal' => ['bg' => '#0284C7', 'text' => '#FFFFFF', 'button' => '#FFFFFF', 'button_text' => '#0284C7'],
+            'light' => ['bg' => '#FFFFFF', 'text' => '#0F172A', 'button' => '#0284C7', 'button_text' => '#FFFFFF'],
             'custom' => $design['custom'],
             default => null,
         };

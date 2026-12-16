@@ -125,7 +125,7 @@ class BrandTrialService
                     'brand_name' => $owner->name ?: 'My brand',
                     'listing_status' => BrandPartner::STATUS_PENDING,
                     'is_featured' => false,
-                    'background_color' => '#0A6E6E',
+                    'background_color' => '#0284C7',
                     'current_plan_id' => $convertTo->id,
                     'is_active' => true,
                     'gate_version' => BrandVisibility::newBrandVersion(),

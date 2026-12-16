@@ -19,7 +19,7 @@ final class WhiteLabelContent
         'neo' => ['Neo', 'Bold outlines and hard offset shadows, unmistakably confident.', '#A78BFA'],
         'aurora' => ['Aurora', 'Glow, orbit rings and a signature motif on every card.', '#8B5CF6'],
         'ankara' => ['Ankara', 'A bold woven-print band across every card.', '#34D399'],
-        'vault' => ['Vault', 'Black and champagne foil with engraved lines.', '#D4A017'],
+        'vault' => ['Vault', 'Black and champagne foil with engraved lines.', '#FACC15'],
     ];
 
     /** The nine screens of the hero wall: [skin, screen]. Cell n shows images/marketing/skins/{skin}/{screen}.webp unless the admin replaces it. */

@@ -24,9 +24,9 @@ class WlFunnelPurchase extends Component
 
     public string $palette_key = '';
 
-    public ?string $primary = '#0A6E6E';
+    public ?string $primary = '#0284C7';
 
-    public ?string $accent = '#D4A017';
+    public ?string $accent = '#FACC15';
 
     public string $hosting_choice = 'supreme_ideas_server';
 
@@ -63,7 +63,7 @@ class WlFunnelPurchase extends Component
         }
         $d = (array) $inst->draft;
         $this->fill([
-            'brand_name' => (string) ($d['brand_name'] ?? ''), 'palette_key' => (string) ($d['palette_key'] ?? ''), 'primary' => $d['primary'] ?? '#0A6E6E', 'accent' => $d['accent'] ?? '#D4A017',
+            'brand_name' => (string) ($d['brand_name'] ?? ''), 'palette_key' => (string) ($d['palette_key'] ?? ''), 'primary' => $d['primary'] ?? '#0284C7', 'accent' => $d['accent'] ?? '#FACC15',
             'hosting_choice' => (string) ($d['hosting_choice'] ?? 'supreme_ideas_server'), 'disclaimer' => ! empty($d['hosting_disclaimer_ack']),
             'contact_preference' => (string) ($d['contact_preference'] ?? 'notification'), 'whatsapp' => (string) ($d['whatsapp'] ?? ''), 'whatsapp_consent' => ! empty($d['whatsapp_consent']),
             'billing_name' => (string) ($d['billing_name'] ?? $user->name), 'billing_address' => (string) ($d['billing_address'] ?? ''), 'billing_country' => (string) ($d['billing_country'] ?? strtoupper((string) $user->country_code)),

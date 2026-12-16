@@ -83,7 +83,7 @@ class Player {
 
   colors() {
     const key = document.documentElement.className + '|' + (document.documentElement.dataset.nxSkin || '') + '|' + (this.cv.closest('.ncb') ? this.cv.closest('.ncb').className : '');
-    if (key !== this.colKey || !this.col) { this.colKey = key; this.col = { on: cssColor(this.cv, '--nvp-on', '#0a6e6e'), off: cssColor(this.cv, '--nvp-off', 'rgba(100,116,139,.6)') }; }
+    if (key !== this.colKey || !this.col) { this.colKey = key; this.col = { on: cssColor(this.cv, '--nvp-on', '#0284c7'), off: cssColor(this.cv, '--nvp-off', 'rgba(100,116,139,.6)') }; }
     return this.col;
   }
 

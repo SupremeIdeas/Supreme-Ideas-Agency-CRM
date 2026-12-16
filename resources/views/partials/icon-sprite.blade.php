@@ -8,8 +8,8 @@
          via <x-icon gradient /> or the .nx-grad-icon class; active items stay solid. --}}
     <defs>
         <linearGradient id="nx-icon-gradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="rgb(var(--brand-primary, 10 110 110))"/>
-            <stop offset="100%" stop-color="rgb(var(--brand-accent, 212 160 23))"/>
+            <stop offset="0%" stop-color="rgb(var(--brand-primary, 2 132 199))"/>
+            <stop offset="100%" stop-color="rgb(var(--brand-accent, 250 204 21))"/>
         </linearGradient>
     </defs>
     <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

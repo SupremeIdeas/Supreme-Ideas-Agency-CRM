@@ -929,7 +929,7 @@ export class Composer {
        preview plays. Colours are read from the composer's own CSS variables so every skin and both modes are covered. */
     paintPrep() {
         const cv = this.refs.vCanvas;
-        this.wcol = { on: cssColor(cv, '--cc-accent', '#0a6e6e'), off: cssColor(cv, '--cc-muted', '#94a3b8') };
+        this.wcol = { on: cssColor(cv, '--cc-accent', '#0284c7'), off: cssColor(cv, '--cc-muted', '#94a3b8') };
     }
 
     startWave() {
@@ -943,7 +943,7 @@ export class Composer {
     }
 
     drawWave() {
-        const v = this.voice; if (!v) return; const cv = this.refs.vCanvas; const c = this.wcol || { on: '#0a6e6e', off: '#94a3b8' };
+        const v = this.voice; if (!v) return; const cv = this.refs.vCanvas; const c = this.wcol || { on: '#0284c7', off: '#94a3b8' };
         if (v.state === 'active') {
             const shift = Math.min(1, (performance.now() - (v.lastSampleAt || performance.now())) / SAMPLE_MS);
             drawBars(cv, { mode: 'live', bars: v.levels, current: v.level, shift, on: c.on, off: c.off });

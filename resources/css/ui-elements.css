@@ -60,21 +60,21 @@
 .nx-btn--primary {
     background: var(--ui-primary);
     color: #fff;
-    box-shadow: 0 4px 14px rgb(10 110 110 / 0.35);
+    box-shadow: 0 4px 14px rgb(2 132 199 / 0.35);
 }
 .nx-btn--primary:hover:not(:disabled) {
     background: var(--ui-primary-dark);
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgb(10 110 110 / 0.45);
+    box-shadow: 0 6px 20px rgb(2 132 199 / 0.45);
 }
 .nx-btn--primary:active:not(:disabled) { transform: translateY(0); }
 
 .nx-btn--gold {
     background: linear-gradient(135deg, var(--ui-accent), #b8860b);
     color: var(--ui-navy);
-    box-shadow: 0 4px 14px rgb(212 160 23 / 0.4);
+    box-shadow: 0 4px 14px rgb(250 204 21 / 0.4);
 }
-.nx-btn--gold:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgb(212 160 23 / 0.5); }
+.nx-btn--gold:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgb(250 204 21 / 0.5); }
 
 .nx-btn--ghost {
     background: transparent;
@@ -82,7 +82,7 @@
     box-shadow: inset 0 0 0 1.5px var(--ui-primary);
 }
 .dark .nx-btn--ghost { color: #5eead4; box-shadow: inset 0 0 0 1.5px rgb(94 234 212 / 0.6); }
-.nx-btn--ghost:hover:not(:disabled) { background: rgb(10 110 110 / 0.08); }
+.nx-btn--ghost:hover:not(:disabled) { background: rgb(2 132 199 / 0.08); }
 .dark .nx-btn--ghost:hover:not(:disabled) { background: rgb(94 234 212 / 0.08); }
 
 .nx-btn--danger {
@@ -102,7 +102,7 @@
 .nx-btn--glow {
     background: var(--ui-primary);
     color: #fff;
-    box-shadow: 0 4px 14px rgb(10 110 110 / 0.35);
+    box-shadow: 0 4px 14px rgb(2 132 199 / 0.35);
     z-index: 0;
 }
 .nx-btn--glow::before {
@@ -158,11 +158,11 @@
     color: var(--ui-navy);
     background: linear-gradient(110deg, var(--ui-accent), var(--ui-primary), var(--ui-accent), #f0c96b, var(--ui-accent));
     background-size: 300% 100%;
-    box-shadow: 0 4px 16px rgb(212 160 23 / 0.4);
+    box-shadow: 0 4px 16px rgb(250 204 21 / 0.4);
     animation: nx-premium-pan 6s linear infinite;
 }
 .dark .nx-btn--premium { color: #06201f; }
-.nx-btn--premium:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 22px rgb(212 160 23 / 0.5); }
+.nx-btn--premium:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 22px rgb(250 204 21 / 0.5); }
 @keyframes nx-premium-pan { to { background-position: 300% 0; } }
 @media (prefers-reduced-motion: reduce) { .nx-btn--premium { animation: none; } }
 
@@ -201,7 +201,7 @@
     border-radius: 999px;
     background: var(--ui-navy);
     color: #fff;
-    box-shadow: 0 2px 10px rgb(13 27 42 / 0.25);
+    box-shadow: 0 2px 10px rgb(29 29 31 / 0.25);
     white-space: nowrap;
     transition: width 0.35s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s, box-shadow 0.3s;
 }
@@ -261,12 +261,12 @@
     height: 1.25rem;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 2px 6px rgb(13 27 42 / 0.35);
+    box-shadow: 0 2px 6px rgb(29 29 31 / 0.35);
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .nx-switch input:checked + .nx-switch__track { background: var(--ui-primary); }
 .nx-switch input:checked + .nx-switch__track::before { transform: translateX(1.3rem); }
-.nx-switch input:focus-visible + .nx-switch__track { box-shadow: 0 0 0 3px rgb(212 160 23 / 0.55); }
+.nx-switch input:focus-visible + .nx-switch__track { box-shadow: 0 0 0 3px rgb(250 204 21 / 0.55); }
 .nx-switch input:disabled + .nx-switch__track { opacity: 0.5; }
 
 /* --------------------------------------------------------------- checkbox --
@@ -315,7 +315,7 @@
     border-color: var(--ui-primary);
 }
 .nx-check input:checked + .nx-check__box::after { transform: rotate(45deg) scale(1); }
-.nx-check input:focus-visible + .nx-check__box { box-shadow: 0 0 0 3px rgb(212 160 23 / 0.55); }
+.nx-check input:focus-visible + .nx-check__box { box-shadow: 0 0 0 3px rgb(250 204 21 / 0.55); }
 
 /* ------------------------------------------------------------------ toast --
    Slide-in notification toasts (success/error/info). Adapted from the toast
@@ -328,13 +328,13 @@
     max-width: calc(100vw - 2rem);
     padding: 0.7rem 0.85rem;
     border-radius: 0.9rem;
-    border: 1px solid rgb(13 27 42 / 0.06);
+    border: 1px solid rgb(29 29 31 / 0.06);
     /* Toasts pop up constantly — an opaque surface (no backdrop-filter) is the
        cheap, glitch-free choice. Blur here forced a full-page GPU repaint on
        every toast; a solid card reads just as clean and never stutters. */
     background: #ffffff;
-    box-shadow: 0 10px 30px rgb(13 27 42 / 0.16);
-    color: #0D1B2A;
+    box-shadow: 0 10px 30px rgb(29 29 31 / 0.16);
+    color: #1D1D1F;
     font-size: 0.85rem;
     line-height: 1.35;
     animation: nx-toast-in 0.4s cubic-bezier(0.21, 1.02, 0.73, 1);
@@ -350,9 +350,9 @@
     display: flex; flex-shrink: 0; align-items: center; justify-content: center;
     width: 1.5rem; height: 1.5rem; border-radius: 9999px; color: #fff;
 }
-.nx-toast__glyph--success { background-image: linear-gradient(135deg, #14b8a6, #0A6E6E); }
-.nx-toast__glyph--error { background-image: linear-gradient(135deg, #fb7185, #E8412A); }
-.nx-toast__glyph--info { background-image: linear-gradient(135deg, #38bdf8, #0A6E6E); }
+.nx-toast__glyph--success { background-image: linear-gradient(135deg, #14b8a6, #0284C7); }
+.nx-toast__glyph--error { background-image: linear-gradient(135deg, #fb7185, #EF4444); }
+.nx-toast__glyph--info { background-image: linear-gradient(135deg, #38bdf8, #0284C7); }
 
 /* --------------------------------------------------------------- hero toast --
    A big, CENTRED success/status moment (fintech-style) for money/activity
@@ -369,9 +369,9 @@
     max-width: calc(100vw - 2rem);
     padding: 2rem 1.5rem 1.6rem;
     border-radius: 1.5rem;
-    border: 1px solid rgb(13 27 42 / 0.06);
+    border: 1px solid rgb(29 29 31 / 0.06);
     background: #ffffff;
-    box-shadow: 0 30px 70px rgb(13 27 42 / 0.35);
+    box-shadow: 0 30px 70px rgb(29 29 31 / 0.35);
 }
 .dark .nx-hero { background: #16233d; border-color: rgb(255 255 255 / 0.08); box-shadow: 0 30px 70px rgb(0 0 0 / 0.6); }
 .nx-hero-enter { animation: nx-hero-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -391,15 +391,15 @@
     border: 2px solid currentColor; opacity: 0.18;
 }
 @keyframes nx-hero-pop { from { transform: scale(0); } to { transform: scale(1); } }
-.nx-hero__glyph--success { background-image: linear-gradient(135deg, #14b8a6, #0A6E6E); }
-.nx-hero__glyph--error { background-image: linear-gradient(135deg, #fb7185, #E8412A); }
+.nx-hero__glyph--success { background-image: linear-gradient(135deg, #14b8a6, #0284C7); }
+.nx-hero__glyph--error { background-image: linear-gradient(135deg, #fb7185, #EF4444); }
 .nx-hero__glyph--pending { background-image: linear-gradient(135deg, #94a3b8, #64748b); }
-.nx-hero__glyph--info { background-image: linear-gradient(135deg, #38bdf8, #0A6E6E); }
+.nx-hero__glyph--info { background-image: linear-gradient(135deg, #38bdf8, #0284C7); }
 .nx-hero__draw { width: 3rem; height: 3rem; }
 .nx-hero__tick { stroke: #fff; stroke-dasharray: 60; stroke-dashoffset: 60; animation: nx-hero-draw 0.45s 0.2s ease forwards; }
 .nx-hero__spin { width: 2.4rem; height: 2.4rem; animation: nx-spin 0.9s linear infinite; }
 @keyframes nx-hero-draw { to { stroke-dashoffset: 0; } }
-.nx-hero__title { font-weight: 800; font-size: 1.15rem; line-height: 1.25; color: #0D1B2A; }
+.nx-hero__title { font-weight: 800; font-size: 1.15rem; line-height: 1.25; color: #1D1D1F; }
 .dark .nx-hero__title { color: #f1f5f9; }
 .nx-hero__msg { margin-top: 0.1rem; font-size: 0.9rem; line-height: 1.45; color: #64748b; }
 .dark .nx-hero__msg { color: #cbd5e1; }
@@ -407,29 +407,29 @@
 .nx-hero__cta {
     display: block; width: 100%; margin-top: 1rem; padding: 0.7rem 1rem;
     border-radius: 0.9rem; font-size: 0.9rem; font-weight: 600; text-align: center;
-    text-decoration: none; color: #fff; background-image: linear-gradient(135deg, #0A6E6E, #085555);
-    box-shadow: 0 8px 20px rgb(10 110 110 / 0.30); transition: filter 0.15s;
+    text-decoration: none; color: #fff; background-image: linear-gradient(135deg, #0284C7, #085555);
+    box-shadow: 0 8px 20px rgb(2 132 199 / 0.30); transition: filter 0.15s;
 }
 .nx-hero__cta:hover { filter: brightness(1.06); }
-.nx-hero--error .nx-hero__cta { background-image: linear-gradient(135deg, #E8412A, #b91c1c); box-shadow: 0 8px 20px rgb(232 65 42 / 0.30); }
+.nx-hero--error .nx-hero__cta { background-image: linear-gradient(135deg, #EF4444, #b91c1c); box-shadow: 0 8px 20px rgb(239 68 68 / 0.30); }
 /* Inline wired actions (Tier 5 #11 Phase B) — e.g. Accept/Decline a shared-
    wallet invite without leaving the page. First action keeps the solid CTA
    look; any further action (Decline) is a muted, secondary button beside it. */
 .nx-hero__actions { display: flex; gap: 0.6rem; width: 100%; margin-top: 1rem; }
 .nx-hero__actions .nx-hero__cta { margin-top: 0; flex: 1; border: none; cursor: pointer; }
 .nx-hero__cta--muted {
-    color: #475569; background-image: none; background-color: rgb(13 27 42 / 0.06);
+    color: #475569; background-image: none; background-color: rgb(29 29 31 / 0.06);
     box-shadow: none;
 }
 .dark .nx-hero__cta--muted { color: #cbd5e1; background-color: rgb(255 255 255 / 0.08); }
-.nx-hero__cta--muted:hover { filter: none; background-color: rgb(13 27 42 / 0.1); }
+.nx-hero__cta--muted:hover { filter: none; background-color: rgb(29 29 31 / 0.1); }
 .dark .nx-hero__cta--muted:hover { background-color: rgb(255 255 255 / 0.14); }
 .nx-hero__close {
     position: absolute; top: 0.75rem; right: 0.75rem; display: flex; align-items: center;
     justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 9999px;
     color: #94a3b8; opacity: 0.7; transition: opacity 0.15s, background-color 0.15s;
 }
-.nx-hero__close:hover { opacity: 1; background: rgb(13 27 42 / 0.06); }
+.nx-hero__close:hover { opacity: 1; background: rgb(29 29 31 / 0.06); }
 .dark .nx-hero__close:hover { background: rgb(255 255 255 / 0.08); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -690,10 +690,10 @@
 }
 .nx-alert--info { background: #f0fdfa; border-color: #99f6e4; color: #134e4a; }
 .nx-alert--info::before { background: var(--ui-primary); }
-.dark .nx-alert--info { background: rgb(10 110 110 / 0.12); border-color: rgb(15 118 110 / 0.5); color: #99f6e4; }
+.dark .nx-alert--info { background: rgb(2 132 199 / 0.12); border-color: rgb(15 118 110 / 0.5); color: #99f6e4; }
 .nx-alert--warning { background: #fffbeb; border-color: #fcd34d; color: #78350f; }
 .nx-alert--warning::before { background: var(--ui-accent); }
-.dark .nx-alert--warning { background: rgb(212 160 23 / 0.1); border-color: rgb(212 160 23 / 0.4); color: #fde68a; }
+.dark .nx-alert--warning { background: rgb(250 204 21 / 0.1); border-color: rgb(250 204 21 / 0.4); color: #fde68a; }
 .nx-alert--danger { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
 .nx-alert--danger::before { background: var(--ui-danger); }
 .dark .nx-alert--danger { background: rgb(220 38 38 / 0.12); border-color: rgb(153 27 27 / 0.6); color: #fecaca; }
@@ -718,7 +718,7 @@
 .dark .nx-tag--soon { background: rgb(148 163 184 / 0.12); color: #94a3b8; }
 .nx-tag--soon .nx-tag__dot { background: #94a3b8; }
 .nx-tag--gold { background: #fffbeb; color: #92400e; }
-.dark .nx-tag--gold { background: rgb(212 160 23 / 0.14); color: #fcd34d; }
+.dark .nx-tag--gold { background: rgb(250 204 21 / 0.14); color: #fcd34d; }
 .nx-tag--gold .nx-tag__dot { background: var(--ui-accent); }
 @keyframes nx-pulse {
     0%, 100% { box-shadow: 0 0 0 0 rgb(22 163 74 / 0.45); }
@@ -743,8 +743,8 @@
     transition: border-color 0.25s, background 0.25s, transform 0.25s;
 }
 .dark .nx-upload { border-color: #2d4060; background: rgb(36 51 82 / 0.4); }
-.nx-upload:hover { border-color: var(--ui-primary); background: rgb(10 110 110 / 0.04); }
-.dark .nx-upload:hover { background: rgb(10 110 110 / 0.12); }
+.nx-upload:hover { border-color: var(--ui-primary); background: rgb(2 132 199 / 0.04); }
+.dark .nx-upload:hover { background: rgb(2 132 199 / 0.12); }
 .nx-upload input[type="file"] {
     position: absolute;
     inset: 0;
@@ -778,8 +778,8 @@
     transition: background-color 0.8s ease, color 0.8s ease;
     background-color: #F8F9FA;
 }
-.dark .mkt-bg { background-color: #0D1B2A; }
-.mkt-bg.bg-navy-scene { background-color: #0D1B2A; color: #e2e8f0; }
+.dark .mkt-bg { background-color: #1D1D1F; }
+.mkt-bg.bg-navy-scene { background-color: #1D1D1F; color: #e2e8f0; }
 .mkt-bg.bg-teal-scene { background-color: #07403f; color: #ccfbf1; }
 
 /* Premium 30px top-corner curve — owner request (2026-09-21): "add top right
@@ -812,7 +812,7 @@ main > * + section { margin-top: -30px; }
     top: 5.5rem;
     border-radius: 1.25rem;
     padding: 2rem;
-    box-shadow: 0 18px 40px rgb(13 27 42 / 0.16);
+    box-shadow: 0 18px 40px rgb(29 29 31 / 0.16);
 }
 
 /* Premium card (feature/testimonial): glassmorphism + lift + gradient edge glow
@@ -827,7 +827,7 @@ main > * + section { margin-top: -30px; }
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
     border: 1px solid rgb(255 255 255 / 0.6);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 6px 20px rgb(13 27 42 / 0.06);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 6px 20px rgb(29 29 31 / 0.06);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
 }
 .dark .nx-card {
@@ -847,7 +847,7 @@ main > * + section { margin-top: -30px; }
     inset: -1px;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgb(10 110 110 / 0), rgb(10 110 110 / 0.65), rgb(212 160 23 / 0.55));
+    background: linear-gradient(135deg, rgb(2 132 199 / 0), rgb(2 132 199 / 0.65), rgb(250 204 21 / 0.55));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -859,7 +859,7 @@ main > * + section { margin-top: -30px; }
     transition: opacity 0.35s;
     pointer-events: none;
 }
-.nx-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgb(13 27 42 / 0.14); }
+.nx-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgb(29 29 31 / 0.14); }
 .nx-card:hover::before, .nx-card:focus-within::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
     .nx-card, .nx-card:hover { transform: none; }
@@ -874,7 +874,7 @@ main > * + section { margin-top: -30px; }
     backdrop-filter: blur(16px) saturate(150%);
     border: 1px solid rgb(255 255 255 / 0.55);
     border-radius: 1.25rem;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 8px 24px rgb(13 27 42 / 0.07);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 8px 24px rgb(29 29 31 / 0.07);
 }
 .dark .nx-glass {
     background: rgb(16 27 42 / 0.55);
@@ -936,8 +936,8 @@ main > * + section { margin-top: -30px; }
     border-radius: 1.5rem;
     padding: 1.75rem;
     color: #fff;
-    background: linear-gradient(135deg, #0a6e6e 0%, #085555 45%, #0d1b2a 100%);
-    box-shadow: 0 18px 40px rgb(10 110 110 / 0.25);
+    background: linear-gradient(135deg, #0284c7 0%, #085555 45%, #1d1d1f 100%);
+    box-shadow: 0 18px 40px rgb(2 132 199 / 0.25);
 }
 .nx-aurora__glow {
     position: absolute;
@@ -948,7 +948,7 @@ main > * + section { margin-top: -30px; }
 }
 .nx-aurora__glow--1 {
     width: 16rem; height: 16rem; top: -6rem; right: -4rem;
-    background: rgb(212 160 23 / 0.35);
+    background: rgb(250 204 21 / 0.35);
 }
 .nx-aurora__glow--2 {
     width: 14rem; height: 14rem; bottom: -7rem; left: -3rem;
@@ -968,13 +968,13 @@ main > * + section { margin-top: -30px; }
     position: relative;
     border-radius: 1.5rem;
     padding: 2px; /* the moving border lives in this gap */
-    background: linear-gradient(115deg, #0a6e6e, #d4a017, #4c9f9f, #0a6e6e);
+    background: linear-gradient(115deg, #0284c7, #facc15, #4c9f9f, #0284c7);
     background-size: 300% 300%;
     animation: nx-border-flow 8s linear infinite;
 }
 .nx-anim-card__inner {
     border-radius: calc(1.5rem - 2px);
-    background: linear-gradient(150deg, #10243c 0%, #0d1b2a 70%);
+    background: linear-gradient(150deg, #10243c 0%, #1d1d1f 70%);
     padding: 1.5rem;
     height: 100%;
 }
@@ -986,8 +986,8 @@ main > * + section { margin-top: -30px; }
 .nx-anim-card__bar {
     height: var(--bar-h, 8%);
     border-radius: 0.375rem 0.375rem 0.2rem 0.2rem;
-    background: linear-gradient(180deg, #d4a017, rgb(212 160 23 / 0.45));
-    box-shadow: 0 0 12px rgb(212 160 23 / 0.25);
+    background: linear-gradient(180deg, #facc15, rgb(250 204 21 / 0.45));
+    box-shadow: 0 0 12px rgb(250 204 21 / 0.25);
     transform-origin: bottom;
     animation: nx-bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--bar-delay, 0ms);
@@ -1207,7 +1207,7 @@ main > * + section { margin-top: -30px; }
     padding: 1.5rem;
     transform-style: preserve-3d;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s;
-    box-shadow: 0 10px 24px rgb(13 27 42 / 0.08);
+    box-shadow: 0 10px 24px rgb(29 29 31 / 0.08);
 }
 .dark .nx-card3d__body {
     border-color: rgb(255 255 255 / 0.1);
@@ -1215,7 +1215,7 @@ main > * + section { margin-top: -30px; }
 }
 .nx-card3d:hover .nx-card3d__body {
     transform: rotateX(7deg) rotateY(-7deg) translateY(-6px);
-    box-shadow: 0 26px 48px rgb(10 110 110 / 0.22);
+    box-shadow: 0 26px 48px rgb(2 132 199 / 0.22);
 }
 .nx-card3d__glass {
     position: absolute;
@@ -1239,8 +1239,8 @@ main > * + section { margin-top: -30px; }
     justify-content: center;
     border-radius: 1rem;
     color: #fff;
-    background: linear-gradient(140deg, #0a6e6e, #085555);
-    box-shadow: 0 8px 18px rgb(10 110 110 / 0.35);
+    background: linear-gradient(140deg, #0284c7, #085555);
+    box-shadow: 0 8px 18px rgb(2 132 199 / 0.35);
     transform: translateZ(40px);
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1276,7 +1276,7 @@ main > * + section { margin-top: -30px; }
     overflow: hidden;
     border-radius: 1.25rem;
     padding: 1.25rem;
-    background: linear-gradient(150deg, #10243c, #0d1b2a);
+    background: linear-gradient(150deg, #10243c, #1d1d1f);
     border: 1px solid rgb(255 255 255 / 0.08);
 }
 .nx-float-card__light {
@@ -1286,7 +1286,7 @@ main > * + section { margin-top: -30px; }
     width: 10rem;
     height: 10rem;
     border-radius: 9999px;
-    background: radial-gradient(circle, rgb(212 160 23 / 0.5), transparent 65%);
+    background: radial-gradient(circle, rgb(250 204 21 / 0.5), transparent 65%);
     animation: nx-float-drift 6s ease-in-out infinite alternate;
     pointer-events: none;
 }
@@ -1297,7 +1297,7 @@ main > * + section { margin-top: -30px; }
     width: 9rem;
     height: 9rem;
     border-radius: 9999px;
-    border: 1.5px solid rgb(10 110 110 / 0.5);
+    border: 1.5px solid rgb(2 132 199 / 0.5);
     animation: nx-float-drift 7s ease-in-out infinite alternate-reverse;
     pointer-events: none;
 }
@@ -1321,7 +1321,7 @@ main > * + section { margin-top: -30px; }
 }
 .nx-theme-scene.is-night {
     border-color: rgb(45 64 96);
-    background: linear-gradient(160deg, #0d1b2a 0%, #10243c 70%);
+    background: linear-gradient(160deg, #1d1d1f 0%, #10243c 70%);
 }
 .nx-theme-scene__sky { position: absolute; inset: 0; pointer-events: none; }
 .nx-theme-scene__orb {
@@ -1331,8 +1331,8 @@ main > * + section { margin-top: -30px; }
     width: 2.6rem;
     height: 2.6rem;
     border-radius: 9999px;
-    background: radial-gradient(circle at 35% 35%, #f4c430, #d4a017);
-    box-shadow: 0 0 24px rgb(212 160 23 / 0.55);
+    background: radial-gradient(circle at 35% 35%, #f4c430, #facc15);
+    box-shadow: 0 0 24px rgb(250 204 21 / 0.55);
     transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.7s, box-shadow 0.7s;
 }
 .is-night .nx-theme-scene__orb {
@@ -1377,7 +1377,7 @@ main > * + section { margin-top: -30px; }
 }
 .is-night .nx-theme-scene__switch {
     border-color: rgb(45 64 96);
-    background: rgb(13 27 42 / 0.85);
+    background: rgb(29 29 31 / 0.85);
 }
 .nx-theme-scene__knob {
     display: flex;
@@ -1388,7 +1388,7 @@ main > * + section { margin-top: -30px; }
     border-radius: 9999px;
     margin-left: 0.2rem;
     background: #fff;
-    box-shadow: 0 1px 4px rgb(13 27 42 / 0.25);
+    box-shadow: 0 1px 4px rgb(29 29 31 / 0.25);
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s;
 }
 .is-night .nx-theme-scene__knob {
@@ -1488,7 +1488,7 @@ main > * + section { margin-top: -30px; }
 .nx-callctl-off { display: none; }
 .nx-callctl[aria-pressed="true"] .nx-callctl-on { display: none; }
 .nx-callctl[aria-pressed="true"] .nx-callctl-off { display: inline; }
-.nx-callctl[aria-pressed="true"] .nx-callctl-btn { background: #ffffff; color: #0D1B2A; }
+.nx-callctl[aria-pressed="true"] .nx-callctl-btn { background: #ffffff; color: #1D1D1F; }
 .nx-callctl[aria-pressed="true"] { color: #ffffff; }
 
 /* Theme toggle presets moved to their own file — see theme-toggle.css
@@ -1680,7 +1680,7 @@ main > * + section { margin-top: -30px; }
   mask-image: linear-gradient(to left, #000 80%, transparent 100%);
   animation: nx-gift-float 5s ease-in-out infinite;
 }
-.dark .nx-gift-stage__box { filter: drop-shadow(0 0 26px rgb(212 160 23 / .28)) drop-shadow(0 14px 22px rgb(0 0 0 / .5)); }
+.dark .nx-gift-stage__box { filter: drop-shadow(0 0 26px rgb(250 204 21 / .28)) drop-shadow(0 14px 22px rgb(0 0 0 / .5)); }
 /* a bright band that only paints where the box is (the box image is its own mask) */
 .nx-gift-stage__shine {
   position: absolute;
@@ -1705,7 +1705,7 @@ main > * + section { margin-top: -30px; }
   width: 78%;
   aspect-ratio: 1;
   border-radius: 9999px;
-  background: radial-gradient(closest-side, rgb(212 160 23 / .45), rgb(212 160 23 / .12) 55%, transparent 72%);
+  background: radial-gradient(closest-side, rgb(250 204 21 / .45), rgb(250 204 21 / .12) 55%, transparent 72%);
   opacity: 0;
   animation: nx-gift-halo var(--gift-t) ease-in-out infinite;
 }

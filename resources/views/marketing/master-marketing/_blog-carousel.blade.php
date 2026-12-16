@@ -27,7 +27,7 @@
             @foreach ($posts as $post)
                 {{-- compact card: a small picture on one side, title and a short line on the other --}}
                 <a href="{{ route('blog.show', $post) }}" wire:navigate class="group flex w-[86%] shrink-0 snap-start items-center gap-3 rounded-2xl bg-white/[0.05] p-2.5 ring-1 ring-white/10 transition duration-200 hover:bg-white/[0.09] hover:ring-white/25 sm:w-[48%] lg:w-[32%] xl:w-[24%]" data-post="{{ $post->id }}">
-                    <span class="relative block h-[76px] w-[96px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-[#0D1B2A] to-[#0A6E6E]">
+                    <span class="relative block h-[76px] w-[96px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-[#1D1D1F] to-[#0284C7]">
                         @if ($post->cover_image_url)<img src="{{ $post->cover_image_url }}" alt="" loading="lazy" decoding="async" draggable="false" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" x-on:error="$el.remove()">@endif
                         <span class="absolute bottom-1 left-1 right-1 truncate rounded-full px-1.5 py-px text-center text-[9px] font-semibold uppercase tracking-wide text-white" style="background: {{ $post->accentColor() }}d9">{{ $post->category }}</span>
                     </span>
@@ -40,7 +40,7 @@
             @endforeach
         </div>
 
-        <div class="mt-2 h-0.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true"><div class="h-full rounded-full bg-gradient-to-r from-[#0A6E6E] via-teal-300 to-[#D4A017] transition-[width] duration-200" :style="'width:' + progress + '%'"></div></div>
+        <div class="mt-2 h-0.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true"><div class="h-full rounded-full bg-gradient-to-r from-[#0284C7] via-teal-300 to-[#FACC15] transition-[width] duration-200" :style="'width:' + progress + '%'"></div></div>
     </div>
 </section>
 @once

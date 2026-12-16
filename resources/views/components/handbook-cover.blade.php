@@ -1,7 +1,7 @@
 {{-- A handbook cover (MASTER-ONLY). The real cover when there is one; otherwise a typeset cover in the Naara palette (never an empty box). 3:4, rounded, with a spine highlight. --}}
 @props(['book', 'eager' => false, 'class' => ''])
 @php
-    $palettes = [['#0A6E6E', '#0D1B2A'], ['#0D1B2A', '#1D4E89'], ['#7A4E00', '#D4A017'], ['#12433F', '#13A39B'], ['#3B1F5C', '#0A6E6E'], ['#1F3A2E', '#4C9F70']];
+    $palettes = [['#0284C7', '#1D1D1F'], ['#1D1D1F', '#1D4E89'], ['#7A4E00', '#FACC15'], ['#12433F', '#13A39B'], ['#3B1F5C', '#0284C7'], ['#1F3A2E', '#4C9F70']];
     $pal = $palettes[crc32((string) $book->slug) % count($palettes)];
 @endphp
 <span {{ $attributes->merge(['class' => 'hbk '.$class]) }} style="--hbk-a: {{ $pal[0] }}; --hbk-b: {{ $pal[1] }}">

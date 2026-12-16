@@ -15,11 +15,11 @@ class StatusComposer extends Component
 {
     use WithFileUploads;
 
-    public const PALETTE = ['#0A6E6E', '#0D1B2A', '#D4A017', '#B8A91F', '#8BA32D', '#2E9E5B', '#1F8FB8', '#2F5BD9', '#6B4CE6', '#B33FB3', '#E0457B', '#E8663D', '#7A4B2A', '#475569'];
+    public const PALETTE = ['#0284C7', '#1D1D1F', '#FACC15', '#B8A91F', '#8BA32D', '#2E9E5B', '#1F8FB8', '#2F5BD9', '#6B4CE6', '#B33FB3', '#E0457B', '#E8663D', '#7A4B2A', '#475569'];
 
     public string $text = '';
 
-    public string $bg = '#0A6E6E';
+    public string $bg = '#0284C7';
 
     public string $font = 'sans';
 

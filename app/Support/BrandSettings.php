@@ -64,12 +64,18 @@ class BrandSettings
     /** Preloader visual styles the admin can pick (blueprint audit §7). */
     public const PRELOADER_STYLES = ['pulse-logo', 'spinner', 'bars', 'progress'];
 
-    /** Brand default hex palette (mirrors app.css :root — CLAUDE.md Section 2). */
+    /**
+     * Brand default hex palette (mirrors app.css :root — CLAUDE.md Section 2).
+     * Supreme Ideas Agency's own real brand (owner request, 2026-12-16),
+     * reusing the exact hex already shipped in agency-brand.css + the
+     * "agency" nx-accent preset — not NaaraSim's inherited Teal/Gold/Navy/
+     * Coral Red.
+     */
     public const COLOR_DEFAULTS = [
-        'primary' => '#0A6E6E',
-        'accent' => '#D4A017',
-        'navy' => '#0D1B2A',
-        'action' => '#E8412A',
+        'primary' => '#0284C7',
+        'accent' => '#FACC15',
+        'navy' => '#1D1D1F',
+        'action' => '#EF4444',
     ];
 
     /**
@@ -211,6 +217,7 @@ class BrandSettings
      * @var array<string, array{primary:string, accent:string, navy:string, action:string}>
      */
     public const PALETTES = [
+        'Supreme Ideas' => ['primary' => '#0284C7', 'accent' => '#FACC15', 'navy' => '#1D1D1F', 'action' => '#EF4444'],
         'Naara Teal' => ['primary' => '#0A6E6E', 'accent' => '#D4A017', 'navy' => '#0D1B2A', 'action' => '#E8412A'],
         'Midnight Indigo' => ['primary' => '#4F46E5', 'accent' => '#F59E0B', 'navy' => '#111827', 'action' => '#EF4444'],
         'Royal Violet' => ['primary' => '#7C3AED', 'accent' => '#F5B301', 'navy' => '#1E1B2E', 'action' => '#EC4899'],
@@ -308,6 +315,9 @@ class BrandSettings
                 $lines[] = "--{$cssVar}: {$rgb};";
                 if ($cssVar === 'brand-primary') {
                     $lines[] = '--brand-primary-dark: '.self::darken($hex).';';
+                }
+                if ($cssVar === 'brand-accent') {
+                    $lines[] = '--brand-accent-dark: '.self::darken($hex).';';
                 }
             }
         }

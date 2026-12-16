@@ -105,9 +105,9 @@ class ThemePresetSeeder extends Seeder
             ['slug' => 'naara-official'],
             [
                 'name' => 'Naara Official',
-                'persona' => 'Current shipped look — deep teal, warm gold, midnight navy, 3D icons. Permanent default.',
+                'persona' => 'Current shipped look — Supreme sky blue, sunshine yellow, near-black ink, 3D icons. Permanent default.',
                 'tokens' => [
-                    'colors' => ['primary' => '10 110 110', 'primary_dark' => '8 85 85', 'accent' => '212 160 23', 'accent_dark' => '148 112 16', 'navy' => '13 27 42', 'action' => '232 65 42'],
+                    'colors' => ['primary' => '2 132 199', 'primary_dark' => '2 103 155', 'accent' => '250 204 21', 'accent_dark' => '133 77 14', 'navy' => '29 29 31', 'action' => '239 68 68'],
                     'radius' => ['control' => '0.5rem', 'card' => '1.5rem', 'pill' => '9999px'],
                     'typography' => ['display' => 'Supreme Display', 'sans' => 'Didact Gothic'],
                     'surface' => ['card_shadow' => 'sm', 'card_border_opacity' => '0.6'],

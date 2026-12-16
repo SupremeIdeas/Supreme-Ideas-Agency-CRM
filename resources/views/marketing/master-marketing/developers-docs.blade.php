@@ -56,7 +56,7 @@
 
                 @if ($isRef)
                     <div class="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/5" data-dv-endpoint>
-                        <span class="rounded-lg px-2.5 py-1 text-xs font-bold {{ $page['method'] === 'GET' ? 'bg-primary text-white' : 'bg-accent text-[#0D1B2A]' }}">{{ $page['method'] }}</span>
+                        <span class="rounded-lg px-2.5 py-1 text-xs font-bold {{ $page['method'] === 'GET' ? 'bg-primary text-white' : 'bg-accent text-[#1D1D1F]' }}">{{ $page['method'] }}</span>
                         <code class="font-mono text-sm font-semibold text-slate-900 dark:text-white">/api/v1{{ $page['path'] }}</code>
                         <span class="ml-auto inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-200"><x-icon name="key" class="h-3.5 w-3.5" /> Scope: <code class="dv-inline">{{ $page['scope'] }}</code></span>
                     </div>

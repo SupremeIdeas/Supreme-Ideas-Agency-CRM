@@ -11,7 +11,7 @@
         </span>
     @endif
     @if (! is_null($online))
-        <span class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-[#0D1B2A] {{ $online ? 'bg-emerald-500' : 'bg-slate-400' }}"
+        <span class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-[#1D1D1F] {{ $online ? 'bg-emerald-500' : 'bg-slate-400' }}"
               aria-label="{{ $online ? 'Online' : 'Offline' }}"></span>
     @endif
 </span>

@@ -1,6 +1,6 @@
   <style>
     .{{ $u }} { --c-bg1: rgb(var(--nx-surface-2, 244 249 249)); --c-bg2: rgb(var(--nx-surface, 255 255 255)); --c-card: rgb(var(--nx-surface, 255 255 255)); --c-line: rgb(var(--nx-line-strong, 190 208 210));
-          --c-ink: rgb(var(--nx-text, 13 27 42)); --c-ink2: rgb(var(--nx-text-2, 84 104 112)); --c-teal: rgb(var(--nx-teal, 10 155 148)); --c-tealink: rgb(var(--nx-teal-ink, 0 103 98)); --c-gold: rgb(var(--nx-gold, 212 160 23));
+          --c-ink: rgb(var(--nx-text, 29 29 31)); --c-ink2: rgb(var(--nx-text-2, 84 104 112)); --c-teal: rgb(var(--nx-teal, 10 155 148)); --c-tealink: rgb(var(--nx-teal-ink, 0 103 98)); --c-gold: rgb(var(--nx-gold, 250 204 21));
           --c-goldink: rgb(var(--nx-gold-ink, 138 98 0)); --c-code: rgb(var(--nx-surface-3, 232 240 241));
           font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     .{{ $u }} .panel { fill: url(#{{ $u }}-bg); stroke: var(--c-line); stroke-opacity: .55; }
@@ -27,10 +27,10 @@
   </style>
   <defs>
     <linearGradient id="{{ $u }}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c-bg1)"/><stop offset="1" style="stop-color:var(--c-bg2)"/></linearGradient>
-    <linearGradient id="{{ $u }}-flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A9B94"/><stop offset="1" stop-color="#D4A017"/></linearGradient>
-    <linearGradient id="{{ $u }}-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7F7A"/><stop offset="1" stop-color="#0D1B2A"/></linearGradient>
+    <linearGradient id="{{ $u }}-flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A9B94"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
+    <linearGradient id="{{ $u }}-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7F7A"/><stop offset="1" stop-color="#1D1D1F"/></linearGradient>
     <linearGradient id="{{ $u }}-mark" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3DDBD0"/><stop offset=".6" stop-color="#F2B93B"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
-    <filter id="{{ $u }}-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#0D1B2A" flood-opacity=".16"/></filter>
+    <filter id="{{ $u }}-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#1D1D1F" flood-opacity=".16"/></filter>
     <symbol id="{{ $u }}-i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
     <symbol id="{{ $u }}-i-quote" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5C17 4.5 14.8 3 12 3S7 4.5 7 6.5 9 9.7 12 10.5s5 2 5 4-2.200 3.500-5 3.500-5-1.500-5-3.500"/></symbol>
     <symbol id="{{ $u }}-i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>

@@ -53,10 +53,10 @@ class PlatformAnalyticsService
             $giftRevenue = $this->giftRevenueSince($since);
 
             $segments = [
-                ['label' => 'eSIM data', 'value' => round($esimRevenue, 2), 'color' => '#0A6E6E'],
-                ['label' => 'Virtual numbers', 'value' => round($numberRevenue, 2), 'color' => '#D4A017'],
+                ['label' => 'eSIM data', 'value' => round($esimRevenue, 2), 'color' => '#0284C7'],
+                ['label' => 'Virtual numbers', 'value' => round($numberRevenue, 2), 'color' => '#FACC15'],
                 ['label' => 'Verification', 'value' => round($smsRevenue - $numberRevenue, 2), 'color' => '#4C9F9F'],
-                ['label' => 'Naara Gift', 'value' => round($giftRevenue, 2), 'color' => '#0D1B2A'],
+                ['label' => 'Naara Gift', 'value' => round($giftRevenue, 2), 'color' => '#1D1D1F'],
             ];
 
             return [

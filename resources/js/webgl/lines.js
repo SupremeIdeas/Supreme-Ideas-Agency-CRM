@@ -1,8 +1,8 @@
 // Thick, theme-aware connection lines for the WebGL scenes. Plain `THREE.Line` is always 1 px wide (the GPU ignores `linewidth`), which is why the planet's
 // connective lines read as hairlines. These use three's fat-line classes (screen-space quads), so the width is real, in CSS pixels.
 //
-//   light surface: deep teal lattice + dark amber arcs (strong contrast on a pale hero)
-//   dark surface : the light mint scent colour (+ a warm light gold arc), glowing against navy
+//   light surface: deep sky-blue lattice + dark amber arcs (strong contrast on a pale hero)
+//   dark surface : a light sky-blue glow colour (+ a warm light gold arc), glowing against navy
 import * as THREE from 'three';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
@@ -11,8 +11,8 @@ import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 
 const PALETTE = {
-    light: { lattice: 0x0b5c5c, latticeOpacity: 0.78, arc: 0x9a6a00, arcMin: 0.65, arcMax: 1 },
-    dark: { lattice: 0x5eead4, latticeOpacity: 0.9, arc: 0xffd54f, arcMin: 0.55, arcMax: 1 },
+    light: { lattice: 0x0369a1, latticeOpacity: 0.78, arc: 0x9a6a00, arcMin: 0.65, arcMax: 1 },
+    dark: { lattice: 0x7dd3fc, latticeOpacity: 0.9, arc: 0xffd54f, arcMin: 0.55, arcMax: 1 },
 };
 
 /** Is the page in dark mode right now? (`.dark` on <html>, which the theme toggle flips.) */

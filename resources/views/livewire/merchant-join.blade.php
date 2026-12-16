@@ -1,6 +1,6 @@
 {{-- nx:converted (skin tokens; legacy palette classes removed 2026-10-05) --}}
 <div class="mx-auto max-w-2xl px-4 py-16">
-    @php($accent = {{-- nx:allow:start merchant brand default --}}$merchant->brand_color ?: '#0A6E6E'{{-- nx:allow:end --}})
+    @php($accent = {{-- nx:allow:start merchant brand default --}}$merchant->brand_color ?: '#0284C7'{{-- nx:allow:end --}})
     <div class="overflow-hidden rounded-3xl border border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface))] shadow-xl">
         {{-- Merchant hero (co-brand accent) --}}
         <div class="relative px-8 py-12 text-center"

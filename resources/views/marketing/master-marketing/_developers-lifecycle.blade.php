@@ -5,7 +5,7 @@
         ['Charge balance', 'Your prepaid API balance is debited. Too low returns 402.', 'bg-slate-100 text-slate-900 dark:bg-white/10 dark:text-white'],
         ['Fulfil at provider', 'No provider available returns 502 and refunds you.', 'bg-slate-100 text-slate-900 dark:bg-white/10 dark:text-white'],
         ['Save the order', 'A failed save returns 500 and refunds you.', 'bg-slate-100 text-slate-900 dark:bg-white/10 dark:text-white'],
-        ['201 processing', 'Poll GET /orders/{reference} until completed.', 'bg-accent text-[#0D1B2A]'],
+        ['201 processing', 'Poll GET /orders/{reference} until completed.', 'bg-accent text-[#1D1D1F]'],
     ];
 @endphp
 <ol class="grid gap-3 sm:grid-cols-5" aria-label="Order lifecycle" data-dv-lifecycle>

@@ -19,9 +19,9 @@ final class AuthFooterTone
 
     public static function primaryHex(): string
     {
-        $hex = ThemePreset::browserThemeColor() ?? (string) AppExport::get('theme_color', '#0A6E6E');
+        $hex = ThemePreset::browserThemeColor() ?? (string) AppExport::get('theme_color', '#0284C7');
 
-        return preg_match('/^#[0-9a-f]{6}$/i', $hex) === 1 ? strtolower($hex) : '#0a6e6e';
+        return preg_match('/^#[0-9a-f]{6}$/i', $hex) === 1 ? strtolower($hex) : '#0284c7';
     }
 
     /** The footer / browser-chrome colour as #rrggbb. */

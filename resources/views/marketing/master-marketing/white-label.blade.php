@@ -87,7 +87,7 @@
 
 {{-- A reflection of the official platform --}}
 @if (! empty($rf))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#0D1B2A] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#1D1D1F] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
         <div>
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-accent">{{ $rf['eyebrow'] }}</p>
@@ -137,7 +137,7 @@
 
 {{-- What you get --}}
 @if (! empty($kit))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#0D1B2A]" data-bg="light">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#1D1D1F]" data-bg="light">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-[#6B4D00] dark:text-accent">{{ $kit['eyebrow'] }}</p>
@@ -147,7 +147,7 @@
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach (WC::KIT_ICONS as $n => $icon)
                 <div data-reveal style="--reveal-delay: {{ ($n % 3) * 0.06 }}s" class="group rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 dark:border-white/10 dark:bg-[#16233d]">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:bg-accent/15 dark:text-accent dark:group-hover:bg-accent dark:group-hover:text-[#0D1B2A]"><x-icon :name="$icon" class="h-5 w-5" /></span>
+                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:bg-accent/15 dark:text-accent dark:group-hover:bg-accent dark:group-hover:text-[#1D1D1F]"><x-icon :name="$icon" class="h-5 w-5" /></span>
                     <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">{{ $kit["k{$n}_title"] }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $kit["k{$n}_text"] }}</p>
                 </div>
@@ -160,7 +160,7 @@
 {{-- The portfolio: eight skins, each a case study --}}
 @if (! empty($sc))
 @php($skinKeys = array_keys(WC::SKINS))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#0D1B2A] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark"
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#1D1D1F] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark"
          x-data="{ open: null, keys: @js($skinKeys), step(d) { const i = this.keys.indexOf(this.open); this.open = this.keys[(i + d + this.keys.length) % this.keys.length]; } }"
          @keydown.escape.window="open = null">
     <div class="mx-auto max-w-6xl">
@@ -217,7 +217,7 @@
     <div x-show="open" x-cloak x-transition.opacity.duration.200ms class="fixed inset-0 z-[70] flex items-center justify-center bg-[#050d16]/90 p-3 text-white backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" @click.self="open = null"
          x-effect="if (open) $nextTick(() => $refs.close && $refs.close.focus())">
         @foreach (WC::SKINS as $key => [$skinName, $skinLine, $tint])
-            <div x-show="open === '{{ $key }}'" x-cloak class="relative max-h-full w-full max-w-5xl overflow-y-auto rounded-[2rem] border border-white/15 bg-[#0D1B2A] p-5 shadow-2xl shadow-black/60 sm:p-8" style="--tint: {{ $tint }}">
+            <div x-show="open === '{{ $key }}'" x-cloak class="relative max-h-full w-full max-w-5xl overflow-y-auto rounded-[2rem] border border-white/15 bg-[#1D1D1F] p-5 shadow-2xl shadow-black/60 sm:p-8" style="--tint: {{ $tint }}">
                 <span class="pointer-events-none absolute inset-0 rounded-[2rem]" style="background: radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--tint) 30%, transparent), transparent 70%)" aria-hidden="true"></span>
                 <div class="relative flex items-start justify-between gap-4">
                     <div>
@@ -248,7 +248,7 @@
 
 {{-- Licenses: the full comparison --}}
 @if (! empty($cp))
-<section id="licenses" class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#0D1B2A]" data-bg="light">
+<section id="licenses" class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#1D1D1F]" data-bg="light">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-[#6B4D00] dark:text-accent">{{ $cp['eyebrow'] }}</p>
@@ -264,7 +264,7 @@
                         @foreach ($columns as $col)
                             @php($star = $col['key'] === WhiteLabelLicensePlan::KEY_EXTENDED)
                             <th scope="col" class="p-5 align-bottom {{ $star ? 'bg-primary/[0.06] dark:bg-accent/[0.08]' : '' }}">
-                                @if ($star)<span class="mb-2 inline-block rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#0D1B2A]">{{ $cp['recommended_label'] }}</span>@endif
+                                @if ($star)<span class="mb-2 inline-block rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#1D1D1F]">{{ $cp['recommended_label'] }}</span>@endif
                                 <span class="block text-lg font-bold text-slate-900 dark:text-white">{{ $col['name'] }}</span>
                                 @if ($col['tagline'])<span class="mt-1 block text-xs font-normal leading-snug text-slate-500 dark:text-slate-400">{{ $col['tagline'] }}</span>@endif
                             </th>
@@ -376,7 +376,7 @@
 
 {{-- Agency customisation --}}
 @if (! empty($ag))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#0D1B2A] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#1D1D1F] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-accent">{{ $ag['eyebrow'] }}</p>
@@ -410,7 +410,7 @@
 
 {{-- The honest disclaimer --}}
 @if (! empty($dc))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 -mt-8 dark:bg-[#0D1B2A]" data-bg="light">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 -mt-8 dark:bg-[#1D1D1F]" data-bg="light">
     <div data-reveal class="mx-auto max-w-3xl rounded-3xl border border-[#E3C25A] bg-[#FFF6DB] p-8 sm:p-10 dark:border-accent/40 dark:bg-accent/10">
         <p class="text-xs font-semibold uppercase tracking-[0.25em] text-[#6B4D00] dark:text-accent">{{ $dc['eyebrow'] }}</p>
         <h2 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">{{ $dc['headline'] }}</h2>
@@ -448,7 +448,7 @@
 
 {{-- Call to action --}}
 @if (! empty($ct))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-gradient-to-br from-primary via-[#0B5C66] to-[#0D1B2A] px-4 py-20 text-center text-white -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-gradient-to-br from-primary via-[#0B5C66] to-[#1D1D1F] px-4 py-20 text-center text-white -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto max-w-2xl">
         <h2 data-reveal class="text-3xl font-bold sm:text-4xl">{{ $ct['headline'] }}</h2>
         <p data-reveal class="mt-4 text-lg text-white/80">{{ $ct['subtext'] }}</p>

@@ -9,6 +9,66 @@
 
 ## NEXT
 
+0w. **Dashboard-wide rebrand: NaaraSim teal/gold/navy → Supreme Ideas Agency blue/yellow/ink.**
+   Owner request this pass: *"match our supreme Ideas branding colors and save for our dashboard
+   so it doesn't use Naara Brand colors anymore."* New palette (reuses hex already established in
+   `agency-brand.css`'s `--agency-sky`/`--agency-yellow`/`--agency-ink`/`--agency-red` tokens and
+   the already-shipped `nx-accents-agency.css` preset): `--brand-primary #0284C7` (sky-600),
+   `--brand-primary-dark #02679B`, `--brand-accent #FACC15`, `--brand-accent-dark #854D0E`
+   (WCAG-checked 4.5:1 on white), `--brand-navy #1D1D1F`, `--brand-action #EF4444`. Turned out to
+   be THREE independent color systems, not one — each only surfaced once the previous was fixed:
+   1. **`app.css`'s `:root` + `BrandSettings::COLOR_DEFAULTS`/`PALETTES`** (added a new `'Supreme
+      Ideas'` palette entry, kept `'Naara Teal'`/`'Graphite Gold'` as legitimate alternate presets;
+      added `--brand-accent-dark` auto-emission to `themeCss()`, mirroring the existing
+      `-primary-dark` pattern, for when `color_accent` is ever overridden via admin).
+   2. **`nx-tokens.css`'s base `:root`/`.dark` tokens** (`--nx-teal`/`--nx-cta-a/b`/`--nx-acc-a/b/c`)
+      — the real driver behind the `x-nx.*` skin-kit buttons/CTAs on every page including
+      pre-auth/guest ones; the existing `nx-accents-agency.css` "agency" preset only applies once
+      `data-nx-accent="agency"` is set, which never happens for a guest, so the base tokens
+      themselves had to change to the same agency values for consistency everywhere.
+   3. **Three.js login scene** (`resources/js/webgl/login-scene.js` + shared `webgl/lines.js`) —
+      hardcoded hex *numbers* in JS, invisible to any CSS/PHP grep; only caught by actually looking
+      at a rendered screenshot (still-teal 3D globe after all CSS fixes). Fixed the named
+      `TEAL`/`TEAL_LIGHT`/`GOLD` constants, a stray un-named `AmbientLight(0x0d1b2a,...)` literal,
+      and `lines.js`'s separate lattice-wireframe palette.
+   Two real **DB-side** fixes were also needed (correcting an earlier assumption that none would
+   be): re-seeded `theme_presets`' built-in `naara-official` row (`ThemePresetSeeder`, idempotent
+   `updateOrCreate`) with the new `tokens.colors`, and found+corrected a genuine stored override
+   in the `Setting` row for key `'appexport'` (`theme_color`/`background_color` were saved as
+   `#0A6E6E`/`#0D1B2A`, not just defaulted) — this is what was still feeding the login page's
+   `<meta name="theme-color">` tag (via `AuthFooterTone::primaryHex()`) even after every code
+   default was fixed. Also swept ~90 further "LIVE" files (confirmed reachable by a background
+   audit agent, vs. genuinely dormant/orphaned NaaraSim marketing pages which were left alone —
+   see exclusions below) for the same 4 literal hex/rgb values across PHP/Blade/CSS/JS: chart.js
+   palettes (`lines-analytics-charts.js`, `usage-chart.js`), the shared Composer/N2N voice-color
+   fallbacks, mail templates, PDF exports, error-page shell, and dozens of `master-marketing/*`
+   partials.
+   - **Deliberately left untouched** (not bugs, don't re-touch without re-reading this entry):
+     `app/Console/Commands/MasterMarketingSeedBrandsCommand.php` (seeds a demo brand literally
+     named "Naara" with a matching color — changing the color alone would desync the seed data);
+     `BrandSettings::PALETTES`' `'Naara Teal'`/`'Graphite Gold'` entries (real alternate presets);
+     everything under `marketing/home*`, `marketing/about.blade.php`,
+     `master-marketing/gift.blade.php`/`_about-infrastructure.blade.php`, and
+     `webgl/hero-scene.js` (all confirmed DORMANT — orphaned since `/`/`/about` now serve
+     `agency.*` views, GiftCards routes commented out per Phase 1); the WordPress plugin bundles
+     under `resources/omni/wordpress/` and `resources/merchant-widget/wordpress/` (out of scope,
+     separate distribution artifacts); migration files' literal column `->default('#0A6E6E')`
+     values (historical record of what a column defaulted to at creation time, not a live-render
+     path — editing these after the fact changes nothing for existing rows).
+   - Verified via: Playwright screenshots + `getComputedStyle` at `/login` (guest) and
+     `/dashboard` (authenticated, `/adminheavens`) showing full blue/yellow/ink theming with no
+     residual teal/gold anywhere in chrome, buttons, or the WebGL scene; `php -l` on every
+     touched `.php` file (all clean — `vendor/bin/phpunit` isn't installed in this checkout, so
+     this plus live browser verification stood in for the test suite); a tinker byte-comparison
+     confirming the temporarily-reset admin password (`TempVerify123!`, used only for the
+     Playwright login check) was correctly restored to its real hash afterward.
+   - **Explicitly NOT done, flagged for the owner as a separate decision**: the login/marketing
+     pages still show the literal "Naara" wordmark/logo image, the "Stay Connected. No Borders.
+     No Swaps." tagline, eSIM/Numbers product copy, and a "© 2026 Naara. Made with love by
+     Supreme Ideas Agency." footer line — all name/logo/copy content, not a color-token issue, so
+     left alone pending an explicit go-ahead (a Supreme Ideas logo asset already exists at
+     `BrandSettings::LOGO_DEFAULTS['agency_light'/'agency_dark']` if/when that's approved).
+
 0v. **Phase 6 is now fully built (§1-5 all done) — the Cohurt Funding & Licensing blueprint has
    nothing left outstanding.** Two things happened this pass, in order:
    1. **Fixed a real revenue-recognition gap in the §1-3 work committed in `0u` below**, found

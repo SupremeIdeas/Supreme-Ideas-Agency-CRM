@@ -83,12 +83,12 @@ class ChannelConnector
             throw new ChannelSendException('Add the website address where the chat will appear, for example https://yourshop.com.');
         }
         if ($color !== '' && ! preg_match('/^#[0-9a-fA-F]{6}$/', $color)) {
-            throw new ChannelSendException('Pick the chat colour as a six-digit hex such as #0A6E6E.');
+            throw new ChannelSendException('Pick the chat colour as a six-digit hex such as #0284C7.');
         }
         $conn = ChannelConnection::create([
             'wallet_group_id' => $group->id, 'channel' => ChannelConnection::WEBCHAT, 'external_id' => 'wc-'.Str::lower(Str::random(16)),
             'label' => trim($label) !== '' ? Str::limit(trim($label), 60, '') : 'Website chat',
-            'credentials' => ['allowed_origins' => array_values(array_unique($clean)), 'greeting' => Str::limit(trim($greeting), 160, '') ?: 'Hi! How can we help?', 'color' => $color ?: '#0A6E6E'],
+            'credentials' => ['allowed_origins' => array_values(array_unique($clean)), 'greeting' => Str::limit(trim($greeting), 160, '') ?: 'Hi! How can we help?', 'color' => $color ?: '#0284C7'],
             'webhook_secret' => Str::random(40), 'status' => ChannelConnection::ACTIVE, 'last_error' => null,
         ]);
         $conn->forceFill(['public_id' => (string) Str::uuid()])->save();

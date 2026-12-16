@@ -5,32 +5,32 @@
    convention) via the block at the bottom.
    ================================================ */
 .faq-page {
-    --ef-dark: #0D1B2A;
+    --ef-dark: #1D1D1F;
     --ef-deep: #085555;
-    --ef-forest: #0A6E6E;
+    --ef-forest: #0284C7;
     --ef-mid: #0C8080;
     --ef-fresh: #17A398;
     --ef-lime: #2dd4bf;
-    --ef-yellow: #D4A017;
+    --ef-yellow: #FACC15;
     --ef-lemon: #E6B93A;
 
-    --ef-grad-full: linear-gradient(135deg, #0D1B2A 0%, #0A6E6E 35%, #2dd4bf 75%, #E6B93A 100%);
-    --ef-grad-text: linear-gradient(135deg, #0A6E6E 0%, #17A398 50%, #D4A017 100%);
+    --ef-grad-full: linear-gradient(135deg, #1D1D1F 0%, #0284C7 35%, #2dd4bf 75%, #E6B93A 100%);
+    --ef-grad-text: linear-gradient(135deg, #0284C7 0%, #17A398 50%, #FACC15 100%);
     --ef-grad-btn: linear-gradient(135deg, #0C8080 0%, #2dd4bf 100%);
-    --ef-grad-hero: linear-gradient(135deg, #0D1B2A 0%, #085555 55%, #0A6E6E 100%);
-    --ef-grad-accent: linear-gradient(90deg, #0A6E6E, #2dd4bf, #E6B93A);
+    --ef-grad-hero: linear-gradient(135deg, #1D1D1F 0%, #085555 55%, #0284C7 100%);
+    --ef-grad-accent: linear-gradient(90deg, #0284C7, #2dd4bf, #E6B93A);
 
-    --ef-green-5: rgba(10,110,110,0.05);
-    --ef-green-8: rgba(10,110,110,0.08);
-    --ef-green-12: rgba(10,110,110,0.12);
-    --ef-border: rgba(10,110,110,0.15);
-    --ef-border-2: rgba(10,110,110,0.08);
+    --ef-green-5: rgba(2,132,199,0.05);
+    --ef-green-8: rgba(2,132,199,0.08);
+    --ef-green-12: rgba(2,132,199,0.12);
+    --ef-border: rgba(2,132,199,0.15);
+    --ef-border-2: rgba(2,132,199,0.08);
 
     --ef-white: #ffffff;
     --ef-off: #F5FAFA;
     --ef-muted: #587072;
     --ef-muted-2: #8AA0A2;
-    --ef-dark-text: #0D1B2A;
+    --ef-dark-text: #1D1D1F;
     --ef-body-text: #1E3438;
 
     --r-sm: 12px;
@@ -93,7 +93,7 @@ html.dark .faq-page .ef-hero-lightlift { display: none; }
     background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.14) 60%, #ffffff 100%);
 }
 html.dark .faq-page .ef-hero-overlay {
-    background: linear-gradient(180deg, rgba(13,27,42,0.12) 0%, rgba(13,27,42,0.45) 65%, #0D1B2A 100%);
+    background: linear-gradient(180deg, rgba(29,29,31,0.12) 0%, rgba(29,29,31,0.45) 65%, #1D1D1F 100%);
 }
 /* Soft glass panel behind the title/description only (not the whole hero) —
    keeps the image visible at full strength everywhere else while
@@ -105,10 +105,10 @@ html.dark .faq-page .ef-hero-overlay {
     padding: 1.75rem 2rem; border-radius: 28px; max-width: 44rem;
     background: rgba(255,255,255,0.55);
     backdrop-filter: blur(18px);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 20px 50px -24px rgba(13,27,42,0.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 20px 50px -24px rgba(29,29,31,0.35);
 }
 html.dark .faq-page .ef-hero-copy {
-    background: rgba(13,27,42,0.38);
+    background: rgba(29,29,31,0.38);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 20px 50px -24px rgba(0,0,0,0.6);
 }
 .faq-page .ef-hero-glow {
@@ -133,7 +133,7 @@ html.dark .faq-page .ef-hero-copy {
     padding: 0.4rem 1.1rem; border-radius: 999px;
     background: rgba(255,255,255,0.92); border: 1px solid var(--ef-border);
     font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--ef-forest); box-shadow: 0 4px 16px rgba(10,110,110,0.12);
+    color: var(--ef-forest); box-shadow: 0 4px 16px rgba(2,132,199,0.12);
 }
 .faq-page .ef-badge-dot {
     width: 7px; height: 7px; border-radius: 50%;
@@ -165,23 +165,23 @@ html:not(.dark) .faq-page .ef-hero-title { color: var(--ef-dark-text); }
     display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
     padding: 0.55rem 1.4rem; border-radius: 999px;
     background: rgba(255,255,255,0.6); backdrop-filter: blur(10px);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 8px 24px -14px rgba(13,27,42,0.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 8px 24px -14px rgba(29,29,31,0.3);
 }
 html.dark .faq-page .ef-hero-stats {
-    background: rgba(13,27,42,0.32); backdrop-filter: blur(8px);
+    background: rgba(29,29,31,0.32); backdrop-filter: blur(8px);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 24px -14px rgba(0,0,0,0.4);
 }
 .faq-page .ef-stat { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; color: var(--ef-dark-text); }
 html.dark .faq-page .ef-stat { color: #eef7f7; }
 .faq-page .ef-stat-icon {
     width: 1.75rem; height: 1.75rem; border-radius: 50%;
-    background: rgba(10,110,110,0.1); border: 1px solid rgba(10,110,110,0.18);
+    background: rgba(2,132,199,0.1); border: 1px solid rgba(2,132,199,0.18);
     display: flex; align-items: center; justify-content: center; color: var(--ef-forest);
 }
 html.dark .faq-page .ef-stat-icon { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); color: #fff; }
 .faq-page .ef-stat strong { color: var(--ef-mid); font-weight: 700; }
 html.dark .faq-page .ef-stat strong { color: var(--ef-lime); }
-.faq-page .ef-stat-divider { width: 1px; height: 1.75rem; background: rgba(10,110,110,0.15); }
+.faq-page .ef-stat-divider { width: 1px; height: 1.75rem; background: rgba(2,132,199,0.15); }
 html.dark .faq-page .ef-stat-divider { background: rgba(255,255,255,0.2); }
 
 .faq-page .ef-search-wrap { width: 100%; max-width: 40rem; }
@@ -189,7 +189,7 @@ html.dark .faq-page .ef-stat-divider { background: rgba(255,255,255,0.2); }
     display: flex; align-items: center; background: var(--ef-white);
     border: 1.5px solid var(--ef-border); border-radius: 999px;
     padding: 0.4rem 0.4rem 0.4rem 1.25rem;
-    box-shadow: 0 8px 24px rgba(10,110,110,0.15);
+    box-shadow: 0 8px 24px rgba(2,132,199,0.15);
 }
 .faq-page .ef-search-inner svg { width: 1rem; height: 1rem; color: var(--ef-muted-2); flex-shrink: 0; margin-right: 0.6rem; }
 .faq-page .ef-search-inner input {
@@ -238,7 +238,7 @@ html.dark .faq-page .ef-stat-divider { background: rgba(255,255,255,0.2); }
 }
 .faq-page .ef-sidebar-link:hover { color: var(--ef-forest); background: var(--ef-green-5); }
 .faq-page .ef-sidebar-link.active { color: var(--ef-dark-text); background: var(--ef-green-12); border-color: var(--ef-border); font-weight: 600; }
-.faq-page .ef-sidebar-link .chip { font-size: 0.66rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 999px; background: rgba(10,110,110,0.07); color: var(--ef-muted); }
+.faq-page .ef-sidebar-link .chip { font-size: 0.66rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 999px; background: rgba(2,132,199,0.07); color: var(--ef-muted); }
 .faq-page .ef-sidebar-link.active .chip { background: var(--ef-grad-btn); color: #fff; }
 .faq-page .ef-sidebar-services { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--ef-border-2); }
 .faq-page .ef-sidebar-services p { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ef-muted-2); padding: 0 0.7rem; margin-bottom: 0.6rem; }
@@ -255,7 +255,7 @@ html.dark .faq-page .ef-stat-divider { background: rgba(255,255,255,0.2); }
         opacity: 0; pointer-events: none; transition: transform 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.45s ease;
         z-index: 45; background: var(--ef-white); border: 1px solid var(--ef-border); border-right: none;
         border-radius: 22px 0 0 22px; padding: 0.8rem 0.4rem; max-height: 70vh; overflow-y: auto; scrollbar-width: none;
-        box-shadow: -6px 0 24px rgba(10,110,110,0.1);
+        box-shadow: -6px 0 24px rgba(2,132,199,0.1);
     }
     .faq-page .ef-scrubber::-webkit-scrollbar { display: none; }
     .faq-page .ef-scrubber.is-visible { transform: translateY(-50%) translateX(0); opacity: 1; pointer-events: auto; }
@@ -322,7 +322,7 @@ mark.ef-mark { background: rgba(230,185,58,0.35); color: var(--ef-forest); paddi
 
 /* ---- CTA ---- */
 .faq-page .ef-cta-section {
-    background: linear-gradient(135deg, #0D1B2A 0%, #085555 40%, #0A6E6E 75%, #0C8080 100%);
+    background: linear-gradient(135deg, #1D1D1F 0%, #085555 40%, #0284C7 75%, #0C8080 100%);
     border-radius: var(--r-xl); padding: 4rem 2rem; margin: 3rem 1.5rem 6rem; text-align: center; position: relative; overflow: hidden;
 }
 /* Premium glow blooms — same teal+gold floating-glow signature as the
@@ -361,7 +361,7 @@ mark.ef-mark { background: rgba(230,185,58,0.35); color: var(--ef-forest); paddi
    same "Premium Glass" signature as the timed-tab-switcher's dark cards —
    a flat solid panel here read as cheap next to that component. */
 html.dark .faq-page {
-    --ef-white: #0D1B2A; --ef-off: #0F2033; --ef-muted: #9FB6B9; --ef-muted-2: #7F969A;
+    --ef-white: #1D1D1F; --ef-off: #0F2033; --ef-muted: #9FB6B9; --ef-muted-2: #7F969A;
     --ef-dark-text: #EAF4F4; --ef-body-text: #C9DADC; --ef-border: rgba(45,212,191,.20); --ef-border-2: rgba(45,212,191,.10);
     --ef-green-5: rgba(45,212,191,.06); --ef-green-8: rgba(45,212,191,.09); --ef-green-12: rgba(45,212,191,.14);
 }
@@ -379,7 +379,7 @@ html.dark .faq-page .ef-faq-item[open] {
     background: linear-gradient(135deg, rgba(23,163,152,0.09), rgba(230,185,58,0.05));
     border-color: rgba(45,212,191,0.4);
 }
-html.dark .faq-page .ef-overlap { background: #0D1B2A; }
+html.dark .faq-page .ef-overlap { background: #1D1D1F; }
 html.dark .faq-page .scrub-node {
     background: rgba(255,255,255,0.04); border-color: rgba(45,212,191,0.18);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);

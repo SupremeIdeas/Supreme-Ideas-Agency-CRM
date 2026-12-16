@@ -8,7 +8,7 @@ namespace App\Support;
  */
 class MerchantWidgetBrand
 {
-    public const DEFAULT = '#0A6E6E';
+    public const DEFAULT = '#0284C7';
 
     public static function color(?string $hex): string
     {
@@ -22,7 +22,7 @@ class MerchantWidgetBrand
         $lin = fn (int $c) => ($c /= 255) <= 0.03928 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4;
         $l = 0.2126 * $lin(hexdec(substr($hex, 0, 2))) + 0.7152 * $lin(hexdec(substr($hex, 2, 2))) + 0.0722 * $lin(hexdec(substr($hex, 4, 2)));
 
-        return $l > 0.4 ? '#0d1b2a' : '#ffffff';
+        return $l > 0.4 ? '#1d1d1f' : '#ffffff';
     }
 
     /** Best-effort shopper currency from the browser's language region (en-NG -> NGN); null when there is no clear signal. */

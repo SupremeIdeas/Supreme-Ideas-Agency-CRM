@@ -2,7 +2,7 @@
      Expects $brand (hex) and $theme ('auto'|'light'|'dark'). Light is the default; dark follows the shopper's device unless the widget forced a theme. --}}
 @php $ink = \App\Support\MerchantWidgetBrand::ink($brand); @endphp
 <style>
-:root{--brand:{{ $brand }};--on-brand:{{ $ink }};--bg:#e8eef3;--fg:#0d1b2a;--muted:#43566a;--line:rgba(13,27,42,.12);--field:#eef3f7;--ok:#067647;--bad:#b42318;
+:root{--brand:{{ $brand }};--on-brand:{{ $ink }};--bg:#e8eef3;--fg:#1d1d1f;--muted:#43566a;--line:rgba(29,29,31,.12);--field:#eef3f7;--ok:#067647;--bad:#b42318;
  --card:linear-gradient(145deg,#fff,#eef3f7);--raise:10px 12px 24px -10px rgba(10,36,49,.28),-8px -8px 18px #fff,inset 2px 2px 4px #fff,inset -3px -3px 6px rgba(10,36,49,.06);
  --press:inset 3px 4px 8px rgba(10,36,49,.14),inset -3px -3px 7px #fff;--soft:6px 8px 16px -8px rgba(10,36,49,.22),-5px -5px 12px #fff}
 </style>

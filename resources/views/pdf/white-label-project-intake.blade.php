@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <style>
-    body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: #0D1B2A; }
-    h1 { font-size: 20px; color: #0A6E6E; margin-bottom: 0; }
+    body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: #1D1D1F; }
+    h1 { font-size: 20px; color: #0284C7; margin-bottom: 0; }
     .subtitle { color: #666; margin-top: 2px; margin-bottom: 20px; }
     table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
     td { padding: 6px 8px; vertical-align: top; border-bottom: 1px solid #eee; }
-    .label { font-weight: bold; width: 180px; color: #0A6E6E; }
+    .label { font-weight: bold; width: 180px; color: #0284C7; }
     .swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid #ccc; margin-right: 4px; }
-    .section-title { font-size: 14px; font-weight: bold; color: #0A6E6E; margin-top: 20px; margin-bottom: 6px; border-bottom: 2px solid #D4A017; padding-bottom: 4px; }
-    .credential-box { background: #fff8e6; border: 1px solid #D4A017; padding: 10px; margin-top: 6px; }
+    .section-title { font-size: 14px; font-weight: bold; color: #0284C7; margin-top: 20px; margin-bottom: 6px; border-bottom: 2px solid #FACC15; padding-bottom: 4px; }
+    .credential-box { background: #fff8e6; border: 1px solid #FACC15; padding: 10px; margin-top: 6px; }
 </style>
 </head>
 <body>

@@ -39,7 +39,7 @@ class BrandSetupWizard extends Component
 
     public string $description = '';
 
-    public string $color = '#0A6E6E';
+    public string $color = '#0284C7';
 
     public $logoImage = null;
 
@@ -93,7 +93,7 @@ class BrandSetupWizard extends Component
         $this->brandName = (string) $b->brand_name;
         $this->category = (string) $b->category;
         $this->description = (string) $b->short_description;
-        $this->color = $b->background_color ?: '#0A6E6E';
+        $this->color = $b->background_color ?: '#0284C7';
         $this->cardSlug = (string) ($b->card_slug ?? '');
     }
 

@@ -384,8 +384,8 @@
                         $balance = \App\Models\WhiteLabelLicensePlan::balanceToExtended($plan);
                         $isV2Plan = $plan->support_level === \App\Models\WhiteLabelLicensePlan::SUPPORT_PRIORITY;
                         $gradient = $isV2Plan
-                            ? 'from-[#0D1B2A] to-[#3a2f0a]'
-                            : ($plan->tier === \App\Models\WhiteLabelInstance::TIER_EXTENDED ? 'from-[#0A6E6E] to-[#7a5b0c]' : 'from-[#0A6E6E] to-[#0A6E6E]/60');
+                            ? 'from-[#1D1D1F] to-[#3a2f0a]'
+                            : ($plan->tier === \App\Models\WhiteLabelInstance::TIER_EXTENDED ? 'from-[#0284C7] to-[#7a5b0c]' : 'from-[#0284C7] to-[#0284C7]/60');
                     @endphp
                     {{-- nx:allow:end --}}
                     <div wire:key="plan-card-{{ $plan->id }}" class="w-[80%] shrink-0 snap-center overflow-hidden rounded-2xl border border-[rgb(var(--nx-line))] nx-glass-tile sm:w-64 {{ $open ? '' : 'opacity-60' }}">

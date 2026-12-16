@@ -12,8 +12,8 @@
 <nav class="nx-bottomnav ns-ring fixed z-40 border border-slate-200/70 bg-white transition-all duration-300 lg:hidden dark:border-white/10 dark:bg-navy"
      x-show="$store.sectionNav.globalVisible()" x-transition.opacity.duration.300ms
      :class="navFloating
-        ? 'inset-x-3 bottom-3 rounded-[1.75rem] shadow-[0_10px_40px_rgba(13,27,42,0.16)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)]'
-        : 'inset-x-0 bottom-0 rounded-t-3xl border-b-0 shadow-[0_-10px_30px_rgba(13,27,42,0.10)] dark:shadow-[0_-10px_30px_rgba(0,0,0,0.4)]'"
+        ? 'inset-x-3 bottom-3 rounded-[1.75rem] shadow-[0_10px_40px_rgba(29,29,31,0.16)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)]'
+        : 'inset-x-0 bottom-0 rounded-t-3xl border-b-0 shadow-[0_-10px_30px_rgba(29,29,31,0.10)] dark:shadow-[0_-10px_30px_rgba(0,0,0,0.4)]'"
      style="padding-bottom: env(safe-area-inset-bottom);">
 
     <div class="mx-auto grid max-w-md grid-cols-5 items-center px-1 pt-1.5">

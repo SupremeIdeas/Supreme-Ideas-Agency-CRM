@@ -11,7 +11,7 @@
                     <th scope="col" class="p-3 text-center align-bottom {{ $current && (int) $current === (int) $p->id ? 'bg-primary/10 dark:bg-accent/10' : '' }}">
                         <span class="block text-sm font-bold text-slate-900 dark:text-white">{{ $p->name }}</span>
                         <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">${{ number_format((float) $p->price_usd_per_month, 0) }}/mo</span>
-                        @if ($current && (int) $current === (int) $p->id)<span class="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-white dark:bg-accent dark:text-[#0D1B2A]">Your plan</span>@endif
+                        @if ($current && (int) $current === (int) $p->id)<span class="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-white dark:bg-accent dark:text-[#1D1D1F]">Your plan</span>@endif
                     </th>
                 @endforeach
             </tr>

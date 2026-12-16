@@ -11,7 +11,7 @@
         <p class="mt-1 line-clamp-1 {{ $p }} text-white/80">{{ $hb['description'] }}</p>
     </div>
     <a href="{{ $hb['href'] }}" wire:navigate data-esim-hero-handbook-cta aria-label="{{ $hb['cta'] }}"
-       class="pointer-events-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white {{ $btn }} font-semibold text-[#0D1B2A] shadow transition hover:bg-[#F2C94C]">
+       class="pointer-events-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white {{ $btn }} font-semibold text-[#1D1D1F] shadow transition hover:bg-[#F2C94C]">
         {{ $hb['cta'] }} <x-icon name="arrow-right" class="h-4 w-4" />
     </a>
 @else

@@ -50,9 +50,9 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 @foreach ([
                     {{-- nx:allow:start literal preview backdrops for the logo --}}'product_logo_light' => ['Product logo (light)', '#F8F9FA'],
-                    'product_logo_dark' => ['Product logo (dark)', '#0D1B2A'],
+                    'product_logo_dark' => ['Product logo (dark)', '#1D1D1F'],
                     'brand_logo_light' => ['Brand logo (light)', '#F8F9FA'],
-                    'brand_logo_dark' => ['Brand logo (dark)', '#0D1B2A'],{{-- nx:allow:end --}}
+                    'brand_logo_dark' => ['Brand logo (dark)', '#1D1D1F'],{{-- nx:allow:end --}}
                 ] as $field => [$label, $preview])
                     <div wire:key="logo-{{ $field }}">
                         <label class="mb-1 block text-xs font-medium text-[rgb(var(--nx-text-2))]">{{ $label }}</label>
@@ -61,7 +61,7 @@
                                 @if ($$field)
                                     <img src="{{ $$field }}" alt="{{ $label }}" class="max-h-9 max-w-[3.5rem] object-contain">
                                 @else
-                                    <x-icon name="package" class="h-4 w-4 {{ str_contains($preview, '0D1B2A') ? 'text-white/85' : 'text-black/70' }}" />
+                                    <x-icon name="package" class="h-4 w-4 {{ str_contains($preview, '1D1D1F') ? 'text-white/85' : 'text-black/70' }}" />
                                 @endif
                             </div>
                             <div class="min-w-0 flex-1">

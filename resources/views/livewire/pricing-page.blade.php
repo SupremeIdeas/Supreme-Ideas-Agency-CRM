@@ -10,7 +10,7 @@
          stylesheet. Curved rounded-top seam into the plans grid below,
          per the "no flat section divider" rule. --}}
 {{-- nx:allow:start (marketing hero: brand-owned artwork) --}}
-    <section class="relative overflow-hidden bg-gradient-to-br from-[#0D1B2A] via-[#085555] to-[#0A6E6E] px-4 pb-16 pt-24 text-center text-white sm:pt-28">
+    <section class="relative overflow-hidden bg-gradient-to-br from-[#1D1D1F] via-[#085555] to-[#0284C7] px-4 pb-16 pt-24 text-center text-white sm:pt-28">
 {{-- nx:allow:end --}}
 {{-- nx:allow:start (marketing hero: brand-owned artwork) --}}
         <div class="pointer-events-none absolute bottom-[-10%] left-1/2 h-2/3 w-[90%] -translate-x-1/2 rounded-full bg-teal-400/20 blur-3xl"></div>

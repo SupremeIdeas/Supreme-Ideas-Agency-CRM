@@ -1,19 +1,23 @@
-// NaaraSim — premium login WebGL scene.
+// Supreme Ideas CRM — premium login WebGL scene.
 //
 // A brand-tuned adaptation of the "procedural low-poly planet" idea: a faceted
-// teal world wrapped in a gold connectivity lattice, orbited by glowing nodes —
-// literally "Stay Connected. No Borders." It is bundled through Vite (never a
-// CDN, so it's CSP-safe) and dynamic-imported ONLY on auth pages, so Three.js
-// never touches the main bundle. The caller guards prefers-reduced-motion; this
-// module handles WebGL support, DPR capping, resize, pointer parallax, and full
-// teardown so nothing leaks when the SPA navigates away.
+// sky-blue world wrapped in a gold connectivity lattice, orbited by glowing
+// nodes — literally "Stay Connected. No Borders." It is bundled through Vite
+// (never a CDN, so it's CSP-safe) and dynamic-imported ONLY on auth pages, so
+// Three.js never touches the main bundle. The caller guards
+// prefers-reduced-motion; this module handles WebGL support, DPR capping,
+// resize, pointer parallax, and full teardown so nothing leaks when the SPA
+// navigates away.
 
 import * as THREE from 'three';
 import { fatLattice, syncResolution } from './lines.js';
 
-const TEAL = 0x0a6e6e;
-const TEAL_LIGHT = 0x2dd4bf;
-const GOLD = 0xd4a017;
+// Supreme Ideas Agency brand (owner request, 2026-12-16): Supreme Sky, a
+// lighter sky tint for the glow/key-light, and Supreme Yellow — matches
+// resources/css/app.css's --brand-primary/--brand-accent defaults.
+const TEAL = 0x0284c7;
+const TEAL_LIGHT = 0x38bdf8;
+const GOLD = 0xfacc15;
 
 export function mountLoginScene(canvas) {
     let renderer;
@@ -65,7 +69,7 @@ export function mountLoginScene(canvas) {
     scene.add(nodes);
 
     // Lighting — cool key, warm gold rim.
-    scene.add(new THREE.AmbientLight(0x0d1b2a, 1.1));
+    scene.add(new THREE.AmbientLight(0x1d1d1f, 1.1));
     const key = new THREE.DirectionalLight(TEAL_LIGHT, 2.2);
     key.position.set(-3, 2, 4);
     scene.add(key);

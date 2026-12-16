@@ -16,7 +16,7 @@ final class DemoEpubBuilder
         $z->addFromString('mimetype', 'application/epub+zip');
         $z->setCompressionName('mimetype', ZipArchive::CM_STORE);
         $z->addFromString('META-INF/container.xml', '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
-        $z->addFromString('OEBPS/style.css', 'body{font-family:Georgia,serif;line-height:1.65}h1{font-size:1.7em;margin:1.2em 0 .5em}h2{font-size:1.2em;margin:1.4em 0 .4em}p{margin:.8em 0}figure{margin:1.2em 0;text-align:center}figure img{max-width:100%;height:auto}figcaption{font-size:.85em;opacity:.7;margin-top:.4em}.note{border-left:4px solid #0A6E6E;padding:.4em 1em;background:rgba(10,110,110,.08);border-radius:4px}');
+        $z->addFromString('OEBPS/style.css', 'body{font-family:Georgia,serif;line-height:1.65}h1{font-size:1.7em;margin:1.2em 0 .5em}h2{font-size:1.2em;margin:1.4em 0 .4em}p{margin:.8em 0}figure{margin:1.2em 0;text-align:center}figure img{max-width:100%;height:auto}figcaption{font-size:.85em;opacity:.7;margin-top:.4em}.note{border-left:4px solid #0284C7;padding:.4em 1em;background:rgba(2,132,199,.08);border-radius:4px}');
         $manifest = '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="style.css" media-type="text/css"/>';
         $spine = '';
         $navLis = '';

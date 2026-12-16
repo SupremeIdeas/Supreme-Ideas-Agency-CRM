@@ -94,7 +94,7 @@ class StatusService
         }
 
         $post = StatusPost::query()->create([
-            'user_id' => $user->id, 'kind' => 'text', 'body' => $text, 'bg' => self::cleanColor($bg) ?? '#0A6E6E', 'font' => in_array($font, self::FONTS, true) ? $font : 'sans',
+            'user_id' => $user->id, 'kind' => 'text', 'body' => $text, 'bg' => self::cleanColor($bg) ?? '#0284C7', 'font' => in_array($font, self::FONTS, true) ? $font : 'sans',
             'expires_at' => now()->addHours(S::HOURS),
         ]);
         $this->mention($post, $user, $mentionIds);

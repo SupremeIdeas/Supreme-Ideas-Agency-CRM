@@ -68,7 +68,7 @@
                 <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16 {{ $n % 2 === 0 ? 'lg:[&>div:first-child]:order-last' : '' }}">
                     <div data-reveal>
                         <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-accent">
-                            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[13px] font-bold text-white dark:bg-accent dark:text-[#0D1B2A]">{{ $n }}</span>{{ $hw["s{$n}_label"] }}
+                            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[13px] font-bold text-white dark:bg-accent dark:text-[#1D1D1F]">{{ $n }}</span>{{ $hw["s{$n}_label"] }}
                         </p>
                         <h3 class="mt-4 text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">{{ $hw["s{$n}_title"] }}</h3>
                         <p class="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">{{ $hw["s{$n}_text"] }}</p>
@@ -87,7 +87,7 @@
 
 {{-- Depth --}}
 @if (! empty($dp))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#0D1B2A] nx-ambient" data-bg="light">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#1D1D1F] nx-ambient" data-bg="light">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-[#6B4D00] dark:text-accent">{{ $dp['eyebrow'] }}</p>
@@ -97,7 +97,7 @@
         <div class="mt-12 grid gap-4 md:grid-cols-3">
             @foreach (BC::DEPTH_ICONS as $n => $icon)
                 <div data-reveal style="--reveal-delay: {{ $n * 0.05 }}s" class="group rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 dark:border-white/10 dark:bg-[#16233d]">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:bg-accent/15 dark:text-accent dark:group-hover:bg-accent dark:group-hover:text-[#0D1B2A]"><x-icon :name="$icon" class="h-5 w-5" /></span>
+                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:bg-accent/15 dark:text-accent dark:group-hover:bg-accent dark:group-hover:text-[#1D1D1F]"><x-icon :name="$icon" class="h-5 w-5" /></span>
                     <p class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-accent">{{ $dp["d{$n}_label"] }}</p>
                     <h3 class="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{{ $dp["d{$n}_title"] }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $dp["d{$n}_text"] }}</p>
@@ -113,7 +113,7 @@
 
 {{-- Honest about today --}}
 @if (! empty($td))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#0D1B2A] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#1D1D1F] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-accent">{{ $td['eyebrow'] }}</p>
@@ -126,7 +126,7 @@
             </figure>
         @endif
         <div class="mt-10 grid gap-4 md:grid-cols-2">
-            @foreach ([['now', 'check', 'border-accent/30 bg-accent/10', 'bg-accent text-[#0D1B2A]', 'now_label'], ['soon', 'clock', 'border-white/10 bg-white/5', 'bg-white/15 text-white', 'soon_label']] as [$key, $icon, $card, $pill, $labelKey])
+            @foreach ([['now', 'check', 'border-accent/30 bg-accent/10', 'bg-accent text-[#1D1D1F]', 'now_label'], ['soon', 'clock', 'border-white/10 bg-white/5', 'bg-white/15 text-white', 'soon_label']] as [$key, $icon, $card, $pill, $labelKey])
                 <div data-reveal class="rounded-3xl border p-6 backdrop-blur {{ $card }}">
                     <h3 class="flex items-center gap-2 text-lg font-semibold"><x-icon :name="$icon" class="h-5 w-5 text-accent" />{{ $td["{$key}_title"] }}</h3>
                     <ul class="mt-4 space-y-3">
@@ -146,7 +146,7 @@
 
 {{-- Trust --}}
 @if (! empty($tr))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#0D1B2A]" data-bg="light">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#1D1D1F]" data-bg="light">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-[#6B4D00] dark:text-accent">{{ $tr['eyebrow'] }}</p>
@@ -193,7 +193,7 @@
 
 {{-- Call to action --}}
 @if (! empty($ct))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-gradient-to-br from-primary via-[#0B5C66] to-[#0D1B2A] px-4 py-20 text-center text-white -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-gradient-to-br from-primary via-[#0B5C66] to-[#1D1D1F] px-4 py-20 text-center text-white -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto max-w-2xl">
         <h2 data-reveal class="text-3xl font-bold sm:text-4xl">{{ $ct['headline'] }}</h2>
         <p data-reveal class="mt-4 text-lg text-white/80">{{ $ct['subtext'] }}</p>

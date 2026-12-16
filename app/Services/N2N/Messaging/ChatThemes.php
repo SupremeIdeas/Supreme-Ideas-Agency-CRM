@@ -12,14 +12,14 @@ class ChatThemes
 {
     public const MIN_RATIO = 4.5;
 
-    private const INK = '#0d1b2a';
+    private const INK = '#1d1d1f';
 
     private const PAPER = '#ffffff';
 
     /** @var array<string, array{label: string, hex: string}> */
     public const ACCENTS = [
-        'teal' => ['label' => 'Teal', 'hex' => '#0A6E6E'],
-        'gold' => ['label' => 'Gold', 'hex' => '#D4A017'],
+        'teal' => ['label' => 'Teal', 'hex' => '#0284C7'],
+        'gold' => ['label' => 'Gold', 'hex' => '#FACC15'],
         'navy' => ['label' => 'Navy', 'hex' => '#1F3A5F'],
         'ocean' => ['label' => 'Ocean', 'hex' => '#0369A1'],
         'forest' => ['label' => 'Forest', 'hex' => '#166534'],
@@ -34,8 +34,8 @@ class ChatThemes
     public static function wallpapers(): array
     {
         $svg = fn (string $s) => 'url("data:image/svg+xml,'.rawurlencode($s).'")';
-        $ankaraL = $svg('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><g fill="none" stroke="rgb(10,110,110)" stroke-opacity=".14" stroke-width="2"><circle cx="48" cy="48" r="10"/><circle cx="48" cy="48" r="22"/><circle cx="48" cy="48" r="34"/><path d="M0 48h14M82 48h14M48 0v14M48 82v14"/></g><g fill="rgb(212,160,23)" fill-opacity=".18"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45 0 0)"/><rect x="92" y="-4" width="8" height="8" transform="rotate(45 96 0)"/><rect x="-4" y="92" width="8" height="8" transform="rotate(45 0 96)"/><rect x="92" y="92" width="8" height="8" transform="rotate(45 96 96)"/></g></svg>');
-        $ankaraD = $svg('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><g fill="none" stroke="rgb(120,220,220)" stroke-opacity=".10" stroke-width="2"><circle cx="48" cy="48" r="10"/><circle cx="48" cy="48" r="22"/><circle cx="48" cy="48" r="34"/><path d="M0 48h14M82 48h14M48 0v14M48 82v14"/></g><g fill="rgb(212,160,23)" fill-opacity=".14"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45 0 0)"/><rect x="92" y="-4" width="8" height="8" transform="rotate(45 96 0)"/><rect x="-4" y="92" width="8" height="8" transform="rotate(45 0 96)"/><rect x="92" y="92" width="8" height="8" transform="rotate(45 96 96)"/></g></svg>');
+        $ankaraL = $svg('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><g fill="none" stroke="rgb(2,132,199)" stroke-opacity=".14" stroke-width="2"><circle cx="48" cy="48" r="10"/><circle cx="48" cy="48" r="22"/><circle cx="48" cy="48" r="34"/><path d="M0 48h14M82 48h14M48 0v14M48 82v14"/></g><g fill="rgb(250,204,21)" fill-opacity=".18"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45 0 0)"/><rect x="92" y="-4" width="8" height="8" transform="rotate(45 96 0)"/><rect x="-4" y="92" width="8" height="8" transform="rotate(45 0 96)"/><rect x="92" y="92" width="8" height="8" transform="rotate(45 96 96)"/></g></svg>');
+        $ankaraD = $svg('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><g fill="none" stroke="rgb(120,220,220)" stroke-opacity=".10" stroke-width="2"><circle cx="48" cy="48" r="10"/><circle cx="48" cy="48" r="22"/><circle cx="48" cy="48" r="34"/><path d="M0 48h14M82 48h14M48 0v14M48 82v14"/></g><g fill="rgb(250,204,21)" fill-opacity=".14"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45 0 0)"/><rect x="92" y="-4" width="8" height="8" transform="rotate(45 96 0)"/><rect x="-4" y="92" width="8" height="8" transform="rotate(45 0 96)"/><rect x="92" y="92" width="8" height="8" transform="rotate(45 96 96)"/></g></svg>');
         $topoL = $svg('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><g fill="none" stroke="rgb(31,58,95)" stroke-opacity=".12" stroke-width="1.6"><path d="M0 40c30-20 50 20 80 0s60-20 120 10"/><path d="M0 70c30-20 50 20 80 0s60-20 120 10"/><path d="M0 100c30-20 50 20 80 0s60-20 120 10"/><path d="M0 130c30-20 50 20 80 0s60-20 120 10"/><path d="M0 160c30-20 50 20 80 0s60-20 120 10"/><path d="M0 190c30-20 50 20 80 0s60-20 120 10"/></g></svg>');
         $topoD = $svg('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><g fill="none" stroke="rgb(160,190,230)" stroke-opacity=".10" stroke-width="1.6"><path d="M0 40c30-20 50 20 80 0s60-20 120 10"/><path d="M0 70c30-20 50 20 80 0s60-20 120 10"/><path d="M0 100c30-20 50 20 80 0s60-20 120 10"/><path d="M0 130c30-20 50 20 80 0s60-20 120 10"/><path d="M0 160c30-20 50 20 80 0s60-20 120 10"/><path d="M0 190c30-20 50 20 80 0s60-20 120 10"/></g></svg>');
         $wavesL = $svg('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40"><path d="M0 20q15-14 30 0t30 0 30 0 30 0" fill="none" stroke="rgb(3,105,161)" stroke-opacity=".14" stroke-width="2"/></svg>');
@@ -47,11 +47,11 @@ class ChatThemes
             'lagoon' => ['label' => 'Lagoon', 'light' => 'radial-gradient(70% 55% at 85% 8%,rgba(20,184,184,.28),transparent 62%),radial-gradient(80% 60% at 8% 95%,rgba(3,105,161,.22),transparent 62%),linear-gradient(180deg,#eaf7f7,#dff0f4)', 'dark' => 'radial-gradient(70% 55% at 85% 8%,rgba(20,184,184,.22),transparent 62%),radial-gradient(80% 60% at 8% 95%,rgba(3,105,161,.28),transparent 62%),linear-gradient(180deg,#07181e,#0a2230)'],
             'aurora' => ['label' => 'Aurora', 'light' => 'radial-gradient(60% 40% at 20% 15%,rgba(109,40,217,.20),transparent 65%),radial-gradient(60% 40% at 85% 30%,rgba(20,184,184,.24),transparent 65%),radial-gradient(70% 45% at 50% 100%,rgba(190,24,93,.16),transparent 65%),linear-gradient(180deg,#f4f0fb,#eaf4f6)', 'dark' => 'radial-gradient(60% 40% at 20% 15%,rgba(139,92,246,.30),transparent 65%),radial-gradient(60% 40% at 85% 30%,rgba(20,184,184,.26),transparent 65%),radial-gradient(70% 45% at 50% 100%,rgba(236,72,153,.18),transparent 65%),linear-gradient(180deg,#0e0a1c,#08171d)'],
             'harmattan' => ['label' => 'Harmattan', 'light' => 'linear-gradient(180deg,#f3ece0 0%,#e9dfd0 45%,#ddd0bd 100%)', 'dark' => 'linear-gradient(180deg,#181410 0%,#221c15 50%,#2b231a 100%)'],
-            'dots' => ['label' => 'Dots', 'light' => 'radial-gradient(rgba(10,110,110,.20) 1.3px,transparent 1.6px) 0 0/20px 20px,#eef7f6', 'dark' => 'radial-gradient(rgba(120,220,220,.14) 1.3px,transparent 1.6px) 0 0/20px 20px,#08171b'],
+            'dots' => ['label' => 'Dots', 'light' => 'radial-gradient(rgba(2,132,199,.20) 1.3px,transparent 1.6px) 0 0/20px 20px,#eef7f6', 'dark' => 'radial-gradient(rgba(120,220,220,.14) 1.3px,transparent 1.6px) 0 0/20px 20px,#08171b'],
             'ankara' => ['label' => 'Ankara', 'light' => $ankaraL.' 0 0/96px 96px,#fbf7ee', 'dark' => $ankaraD.' 0 0/96px 96px,#0d1b22'],
             'topo' => ['label' => 'Topo', 'light' => $topoL.' 0 0/200px 200px,#eef2f8', 'dark' => $topoD.' 0 0/200px 200px,#0b1420'],
             'waves' => ['label' => 'Waves', 'light' => $wavesL.' 0 0/120px 40px,#eaf5fb', 'dark' => $wavesD.' 0 0/120px 40px,#071822'],
-            'kente' => ['label' => 'Kente', 'light' => 'repeating-linear-gradient(90deg,rgba(212,160,23,.22) 0 8px,transparent 8px 30px),repeating-linear-gradient(0deg,rgba(10,110,110,.14) 0 6px,transparent 6px 38px),#faf3e2', 'dark' => 'repeating-linear-gradient(90deg,rgba(212,160,23,.16) 0 8px,transparent 8px 30px),repeating-linear-gradient(0deg,rgba(20,184,184,.12) 0 6px,transparent 6px 38px),#14110b'],
+            'kente' => ['label' => 'Kente', 'light' => 'repeating-linear-gradient(90deg,rgba(250,204,21,.22) 0 8px,transparent 8px 30px),repeating-linear-gradient(0deg,rgba(2,132,199,.14) 0 6px,transparent 6px 38px),#faf3e2', 'dark' => 'repeating-linear-gradient(90deg,rgba(250,204,21,.16) 0 8px,transparent 8px 30px),repeating-linear-gradient(0deg,rgba(20,184,184,.12) 0 6px,transparent 6px 38px),#14110b'],
         ];
     }
 

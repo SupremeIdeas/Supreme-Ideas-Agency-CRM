@@ -61,8 +61,8 @@ class AppExport
             'download_enabled' => false,      // public /download page live
             'app_name' => config('app.name', 'Supreme Ideas CRM'),
             'short_name' => 'SI CRM',
-            'theme_color' => '#0A6E6E',
-            'background_color' => '#0D1B2A',
+            'theme_color' => '#0284C7',
+            'background_color' => '#1D1D1F',
             'version' => '1.0.0',
             'build_number' => 1,
             'changelog' => '',

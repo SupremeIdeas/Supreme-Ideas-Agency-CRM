@@ -164,10 +164,10 @@ class Branding extends Component
             'preloader_style' => 'required|in:'.implode(',', BrandSettings::PRELOADER_STYLES),
         ], [
             'brand_word.regex' => 'Use a plain brand word (letters, numbers, spaces).',
-            'color_primary.regex' => 'Use a 6-digit hex colour like #0A6E6E.',
-            'color_accent.regex' => 'Use a 6-digit hex colour like #D4A017.',
-            'color_navy.regex' => 'Use a 6-digit hex colour like #0D1B2A.',
-            'color_action.regex' => 'Use a 6-digit hex colour like #E8412A.',
+            'color_primary.regex' => 'Use a 6-digit hex colour like #0284C7.',
+            'color_accent.regex' => 'Use a 6-digit hex colour like #FACC15.',
+            'color_navy.regex' => 'Use a 6-digit hex colour like #1D1D1F.',
+            'color_action.regex' => 'Use a 6-digit hex colour like #EF4444.',
         ]);
 
         Setting::setValue('brand.word', trim($this->brand_word), 'brand');

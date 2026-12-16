@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <style>
-    body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: #0D1B2A; line-height: 1.5; }
-    h1 { font-size: 22px; color: #0A6E6E; margin-bottom: 0; }
+    body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: #1D1D1F; line-height: 1.5; }
+    h1 { font-size: 22px; color: #0284C7; margin-bottom: 0; }
     .subtitle { color: #666; margin-top: 2px; margin-bottom: 24px; }
-    .section-title { font-size: 14px; font-weight: bold; color: #0A6E6E; margin-top: 22px; margin-bottom: 6px; border-bottom: 2px solid #D4A017; padding-bottom: 4px; }
+    .section-title { font-size: 14px; font-weight: bold; color: #0284C7; margin-top: 22px; margin-bottom: 6px; border-bottom: 2px solid #FACC15; padding-bottom: 4px; }
     ol, ul { margin: 4px 0 4px 18px; padding: 0; }
     li { margin-bottom: 6px; }
-    .credential-box { background: #fff8e6; border: 1px solid #D4A017; padding: 10px; margin-top: 10px; }
+    .credential-box { background: #fff8e6; border: 1px solid #FACC15; padding: 10px; margin-top: 10px; }
     .footer-note { margin-top: 30px; color: #666; font-size: 11px; border-top: 1px solid #eee; padding-top: 10px; }
 </style>
 </head>

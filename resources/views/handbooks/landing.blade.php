@@ -81,7 +81,7 @@
 </section>
 
 {{-- Popular handbooks and the See more button --}}
-<section id="popular" class="relative isolate overflow-hidden rounded-t-[30px] bg-[#0D1B2A] px-4 py-16 text-white -mt-8 sm:py-20 nx-ambient nx-ambient--rich" data-bg="dark">
+<section id="popular" class="relative isolate overflow-hidden rounded-t-[30px] bg-[#1D1D1F] px-4 py-16 text-white -mt-8 sm:py-20 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto max-w-6xl">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -128,7 +128,7 @@
 
 {{-- Free with your eSIM: read live from the admin's unlock rules --}}
 @if ($s['esim_unlock_enabled'])
-<section id="free-with-esim" class="relative isolate overflow-hidden rounded-t-[30px] bg-gradient-to-br from-[#0A6E6E] to-[#0D1B2A] px-4 py-20 text-white -mt-8 sm:py-24 nx-ambient nx-ambient--rich" data-bg="dark">
+<section id="free-with-esim" class="relative isolate overflow-hidden rounded-t-[30px] bg-gradient-to-br from-[#0284C7] to-[#1D1D1F] px-4 py-20 text-white -mt-8 sm:py-24 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
         <div>
             <p data-reveal class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-accent"><x-icon name="sim" class="h-4 w-4" />Free with your eSIM</p>
@@ -140,7 +140,7 @@
                     count(array_intersect(['regional', 'global'], (array) $s['esim_unlock_coverage'])) ? 'Regional or global eSIM: you pick '.($s['esim_regional_picks'] > 1 ? $s['esim_regional_picks'].' handbooks' : 'one handbook').' from the countries it covers.' : null,
                     $s['pro_unlock_enabled'] && $s['pro_slots'] > 0 ? 'Naara Pro: '.$s['pro_slots'].' free handbook unlocks every term.' : null,
                 ]) as $line)
-                    <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-accent text-[#0D1B2A]"><x-icon name="check" class="h-3.5 w-3.5" /></span><span>{{ $line }}</span></li>
+                    <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-accent text-[#1D1D1F]"><x-icon name="check" class="h-3.5 w-3.5" /></span><span>{{ $line }}</span></li>
                 @endforeach
             </ul>
             <div data-reveal class="mt-8 flex flex-wrap gap-3">
@@ -158,7 +158,7 @@
 @endif
 
 {{-- Browse by country and topic --}}
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 -mt-8 sm:py-24 dark:bg-[#0D1B2A] nx-ambient" data-bg="light">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 -mt-8 sm:py-24 dark:bg-[#1D1D1F] nx-ambient" data-bg="light">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-[#6B4D00] dark:text-accent">Browse</p>
@@ -174,7 +174,7 @@
         @if ($categories->isNotEmpty())
             <ul data-reveal class="mt-8 flex flex-wrap justify-center gap-2.5">
                 @foreach ($categories as $c)
-                    <li><a href="{{ route('handbooks.directory', ['category' => $c->slug]) }}" wire:navigate class="rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white dark:bg-accent/15 dark:text-accent dark:hover:bg-accent dark:hover:text-[#0D1B2A]">{{ $c->name }}</a></li>
+                    <li><a href="{{ route('handbooks.directory', ['category' => $c->slug]) }}" wire:navigate class="rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white dark:bg-accent/15 dark:text-accent dark:hover:bg-accent dark:hover:text-[#1D1D1F]">{{ $c->name }}</a></li>
                 @endforeach
             </ul>
         @endif
@@ -210,7 +210,7 @@
                 ['download', 'Keep a copy', 'Own a book to download it as an EPUB and a PDF, stamped with your name.'],
             ] as $i => [$ic, $t, $d])
                 <div data-reveal style="--reveal-delay: {{ ($i % 3) * 0.06 }}s" class="group rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 dark:border-white/10 dark:bg-[#16233d]">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:bg-accent/15 dark:text-accent dark:group-hover:bg-accent dark:group-hover:text-[#0D1B2A]"><x-icon :name="$ic" class="h-5 w-5" /></span>
+                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:bg-accent/15 dark:text-accent dark:group-hover:bg-accent dark:group-hover:text-[#1D1D1F]"><x-icon :name="$ic" class="h-5 w-5" /></span>
                     <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">{{ $t }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $d }}</p>
                 </div>
@@ -220,7 +220,7 @@
 </section>
 
 {{-- FAQ --}}
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 -mt-8 sm:py-24 dark:bg-[#0D1B2A]" data-bg="light">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 -mt-8 sm:py-24 dark:bg-[#1D1D1F]" data-bg="light">
     <div class="mx-auto max-w-3xl">
         <h2 data-reveal class="text-center text-3xl font-bold text-slate-900 sm:text-4xl dark:text-white">Questions, answered</h2>
         <div class="mt-10 divide-y divide-slate-200 rounded-3xl border border-slate-200 dark:divide-white/10 dark:border-white/10" data-faq>
@@ -233,7 +233,7 @@
 </section>
 
 {{-- Closing call to action --}}
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#0D1B2A] px-4 py-20 text-center text-white -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#1D1D1F] px-4 py-20 text-center text-white -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto max-w-2xl">
         <h2 data-reveal class="text-3xl font-bold sm:text-4xl">Know before you go.</h2>
         <p data-reveal class="mt-4 text-slate-300">Pick your destination and start reading in a minute.</p>

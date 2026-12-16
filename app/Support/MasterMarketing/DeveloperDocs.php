@@ -396,7 +396,7 @@ final class DeveloperDocs
                     ['`data-product-type`', '`esim`, `number`, `giftcard`', 'Show only one product. Leave it out to show everything the key allows, as tabs'],
                     ['`data-mode`', '`modal` (default), `redirect`', 'Open checkout in a pop-up, or send the shopper to a full page'],
                     ['`data-theme`', '`light`, `dark`, `auto`', 'Match your site. `auto` follows the visitor\'s setting'],
-                    ['`data-theme-color`', '`#0A6E6E`', 'Your accent colour as a six-digit hex value'],
+                    ['`data-theme-color`', '`#0284C7`', 'Your accent colour as a six-digit hex value'],
                     ['`data-target`', 'a CSS selector', 'Mount the widget somewhere other than `#naara-widget`'],
                     ['`data-account`', '`on` (default), `off`', 'Turn the shopper "My orders" area off'],
                     ['`data-start`', '`account`', 'Open straight on "My orders", for a dedicated page'],
@@ -404,7 +404,7 @@ final class DeveloperDocs
                 ['p', 'Verification numbers must be switched on by the operator, and the key needs the `number` product. Shoppers sign in to "My orders" with an emailed code, so nobody needs a password.'],
             ],
             'samples' => [
-                ['title' => 'eSIM-only shop in your colour', 'lang' => 'html', 'code' => "<div id=\"naara-widget\"></div>\n<script src=\"https://YOUR-DOMAIN/widgets/merchant-widget.js\"\n        data-naara-key=\"wk_live_your_public_key\"\n        data-product-type=\"esim\"\n        data-theme-color=\"#0A6E6E\"\n        data-theme=\"auto\" defer></script>"],
+                ['title' => 'eSIM-only shop in your colour', 'lang' => 'html', 'code' => "<div id=\"naara-widget\"></div>\n<script src=\"https://YOUR-DOMAIN/widgets/merchant-widget.js\"\n        data-naara-key=\"wk_live_your_public_key\"\n        data-product-type=\"esim\"\n        data-theme-color=\"#0284C7\"\n        data-theme=\"auto\" defer></script>"],
                 ['title' => 'A dedicated My orders page', 'lang' => 'html', 'code' => "<div id=\"naara-widget\"></div>\n<script src=\"https://YOUR-DOMAIN/widgets/merchant-widget.js\"\n        data-naara-key=\"wk_live_your_public_key\"\n        data-start=\"account\" defer></script>"],
             ],
         ];

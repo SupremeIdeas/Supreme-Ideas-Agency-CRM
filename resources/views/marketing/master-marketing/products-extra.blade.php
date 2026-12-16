@@ -13,7 +13,7 @@
 
 {{-- 1. The infrastructure statement --}}
 @if (! empty($q))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#0D1B2A] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#1D1D1F] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
         <div>
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-accent">{{ $q['eyebrow'] }}</p>
@@ -45,7 +45,7 @@
 
 {{-- 2. Three ways to earn --}}
 @if (! empty($earn))
-<section id="earn" class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#0D1B2A] nx-ambient" data-bg="light"
+<section id="earn" class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#1D1D1F] nx-ambient" data-bg="light"
          x-data="{ tab: 1 }">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
@@ -58,7 +58,7 @@
             @foreach ([1, 2, 3] as $n)
                 <button type="button" role="tab" :aria-selected="tab === {{ $n }}" @click="tab = {{ $n }}"
                         class="flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition"
-                        :class="tab === {{ $n }} ? 'bg-primary text-white shadow-lg shadow-primary/30 dark:bg-accent dark:text-[#0D1B2A]' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'">{{ $earn["tab{$n}_label"] }}</button>
+                        :class="tab === {{ $n }} ? 'bg-primary text-white shadow-lg shadow-primary/30 dark:bg-accent dark:text-[#1D1D1F]' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'">{{ $earn["tab{$n}_label"] }}</button>
             @endforeach
         </div>
 
@@ -104,7 +104,7 @@
         ];
     }
 @endphp
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#0D1B2A] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-[#1D1D1F] px-4 py-20 text-white sm:py-24 -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto max-w-6xl">
         <x-timed-tab-switcher :items="$netItems" tone="dark" id="mm-net" :eyebrow="$net['eyebrow']" :heading="$net['headline']" :subtext="$net['subtext']" :duration="9000" />
         <p data-reveal class="mx-auto mt-10 max-w-2xl text-center text-lg font-medium leading-relaxed text-slate-200">{{ $net['closing'] }}</p>
@@ -163,7 +163,7 @@
 
 {{-- 5. And a lot more --}}
 @if (! empty($more))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#0D1B2A]" data-bg="light">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-white px-4 py-20 sm:py-24 -mt-8 dark:bg-[#1D1D1F]" data-bg="light">
     <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-3xl text-center">
             <p data-reveal class="text-xs font-semibold uppercase tracking-[0.25em] text-[#6B4D00] dark:text-accent">{{ $more['eyebrow'] }}</p>
@@ -173,7 +173,7 @@
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach (PC::MORE_ICONS as $n => $icon)
                 <div data-reveal style="--reveal-delay: {{ ($n % 3) * 0.06 }}s" class="group rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 dark:border-white/10 dark:bg-[#16233d]">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:bg-accent/15 dark:text-accent dark:group-hover:bg-accent dark:group-hover:text-[#0D1B2A]"><x-icon :name="$icon" class="h-5 w-5" /></span>
+                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white dark:bg-accent/15 dark:text-accent dark:group-hover:bg-accent dark:group-hover:text-[#1D1D1F]"><x-icon :name="$icon" class="h-5 w-5" /></span>
                     <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">{{ $more["m{$n}_title"] }}</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $more["m{$n}_text"] }}</p>
                 </div>
@@ -185,7 +185,7 @@
 
 {{-- 6. Closing call to action --}}
 @if (! empty($cta))
-<section class="relative isolate overflow-hidden rounded-t-[30px] bg-gradient-to-br from-primary via-[#0B5C66] to-[#0D1B2A] px-4 py-20 text-center text-white -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
+<section class="relative isolate overflow-hidden rounded-t-[30px] bg-gradient-to-br from-primary via-[#0B5C66] to-[#1D1D1F] px-4 py-20 text-center text-white -mt-8 nx-ambient nx-ambient--rich" data-bg="dark">
     <div class="mx-auto max-w-2xl">
         <h2 data-reveal class="text-3xl font-bold sm:text-4xl">{{ $cta['headline'] }}</h2>
         <p data-reveal class="mt-4 text-lg text-white/80">{{ $cta['subtext'] }}</p>

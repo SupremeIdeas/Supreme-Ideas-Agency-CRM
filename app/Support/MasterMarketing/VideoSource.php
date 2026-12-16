@@ -17,7 +17,7 @@ final class VideoSource
     public const DEFAULT_MAX_MB = 800;
 
     /** Brand teal, used when the admin has not picked a player colour. */
-    public const DEFAULT_COLOR = '#0A6E6E';
+    public const DEFAULT_COLOR = '#0284C7';
 
     public static function maxMb(): int
     {

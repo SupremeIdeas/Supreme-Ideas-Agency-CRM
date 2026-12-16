@@ -34,9 +34,9 @@
         @if ($icon)
             {{-- 3D icon on a soft radial pedestal — floats up + brightens on hover. --}}
             <span class="relative flex items-center justify-center" aria-hidden="true">
-                <span class="absolute inset-0 -z-[1] rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(10,110,110,0.18),transparent_70%)] blur-md dark:bg-[radial-gradient(circle_at_50%_45%,rgba(45,212,191,0.22),transparent_70%)]"></span>
+                <span class="absolute inset-0 -z-[1] rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(2,132,199,0.18),transparent_70%)] blur-md dark:bg-[radial-gradient(circle_at_50%_45%,rgba(45,212,191,0.22),transparent_70%)]"></span>
                 <img src="{{ $icon }}" alt=""
-                     class="relative shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(13,27,42,0.18)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.07]"
+                     class="relative shrink-0 object-contain drop-shadow-[0_6px_14px_rgba(29,29,31,0.18)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.07]"
                      style="width: {{ $iconPx }}px; height: {{ $iconPx }}px; opacity: {{ $op }};">
             </span>
         @endif

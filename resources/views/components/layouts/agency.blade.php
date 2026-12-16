@@ -34,7 +34,7 @@
                                 <x-icon name="chevron-right" class="h-3.5 w-3.5 rotate-90 transition hover:rotate-[270deg]" />
                             </button>
                             <div x-show="hover" x-cloak x-transition.opacity.duration.150ms
-                                 class="absolute left-1/2 top-full z-50 mt-1 w-screen max-w-3xl -translate-x-1/2 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xl shadow-slate-900/10 ring-1 ring-black/5 dark:border-white/10 dark:bg-[#0D1B2A] dark:ring-white/10">
+                                 class="absolute left-1/2 top-full z-50 mt-1 w-screen max-w-3xl -translate-x-1/2 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-2xl shadow-slate-900/10 ring-1 ring-black/5 dark:border-white/10 dark:bg-agency-ink dark:ring-white/10">
                                 @include('agency.partials.mega-menu-'.$key)
                             </div>
                         </div>

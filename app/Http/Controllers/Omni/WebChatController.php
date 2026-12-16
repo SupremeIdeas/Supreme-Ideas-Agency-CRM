@@ -74,7 +74,7 @@ class WebChatController extends Controller
             'token' => WebChatToken::issue($c, $existing),
             'title' => (string) ($cfg['title'] ?? $c->label),
             'greeting' => (string) ($cfg['greeting'] ?? 'Hi! How can we help?'),
-            'color' => preg_match('/^#[0-9a-fA-F]{6}$/', (string) ($cfg['color'] ?? '')) ? $cfg['color'] : '#0A6E6E',
+            'color' => preg_match('/^#[0-9a-fA-F]{6}$/', (string) ($cfg['color'] ?? '')) ? $cfg['color'] : '#0284C7',
             'ask_email' => (bool) ($cfg['ask_email'] ?? true),
         ]);
     }

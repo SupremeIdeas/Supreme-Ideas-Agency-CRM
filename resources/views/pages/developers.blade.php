@@ -83,7 +83,7 @@
 
             .api-docs code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em;
                 background: rgb(241 245 249); padding: .12em .4em; border-radius: .35rem; }
-            .api-docs pre { background: rgb(13 27 42); color: rgb(226 232 240); padding: 1rem 1.1rem;
+            .api-docs pre { background: rgb(29 29 31); color: rgb(226 232 240); padding: 1rem 1.1rem;
                 border-radius: .75rem; overflow-x: auto; margin: 1rem 0; font-size: .85rem; }
             .api-docs pre code { background: transparent; padding: 0; color: inherit; }
             @media (prefers-color-scheme: dark) { .api-docs code { background: rgb(30 41 59); color: rgb(226 232 240); } }

@@ -22,7 +22,7 @@
             @endif
             <div x-ref="stage" @contextmenu.prevent="if (cur.protect) $event.preventDefault()" @touchstart.passive="ts($event)" @touchend.passive="te($event)"
                  class="nx-deck-stage group relative overflow-hidden rounded-[22px] bg-[#050d16] shadow-2xl shadow-slate-900/30 ring-1 ring-black/10 sm:rounded-[30px] dark:shadow-black/60 dark:ring-white/10"
-                 :class="portrait ? 'aspect-[9/16] max-h-[78vh]' : 'aspect-video'" style="background-image: linear-gradient(135deg, #0D1B2A, #0A6E6E)">
+                 :class="portrait ? 'aspect-[9/16] max-h-[78vh]' : 'aspect-video'" style="background-image: linear-gradient(135deg, #1D1D1F, #0284C7)">
 
                 {{-- picture first: each layer removes itself if it fails, so the next one shows --}}
                 <template x-if="cur.poster"><img :src="cur.poster" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" class="absolute inset-0 h-full w-full object-cover" x-on:error="$el.remove()"></template>
@@ -39,9 +39,9 @@
                 {{-- overlay: label, play, title --}}
                 <div x-show="!started" class="absolute inset-0">
                     <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" aria-hidden="true"></span>
-                    <span x-show="cur.label" class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur sm:left-6 sm:top-6 sm:text-sm"><span class="h-1.5 w-1.5 rounded-full bg-[#D4A017]"></span><span x-text="cur.label"></span></span>
+                    <span x-show="cur.label" class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur sm:left-6 sm:top-6 sm:text-sm"><span class="h-1.5 w-1.5 rounded-full bg-[#FACC15]"></span><span x-text="cur.label"></span></span>
                     <button type="button" x-show="!dead[idx]" @click="start()" class="absolute inset-0 flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-white" :aria-label="'Play: ' + cur.title">
-                        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#0A6E6E] shadow-2xl transition duration-200 group-hover:scale-110 sm:h-24 sm:w-24"><x-icon name="play" class="h-7 w-7 translate-x-0.5 sm:h-10 sm:w-10" /></span>
+                        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#0284C7] shadow-2xl transition duration-200 group-hover:scale-110 sm:h-24 sm:w-24"><x-icon name="play" class="h-7 w-7 translate-x-0.5 sm:h-10 sm:w-10" /></span>
                     </button>
                     <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-6">
                         <p class="max-w-[75%] text-sm font-semibold leading-snug text-white drop-shadow sm:text-lg" x-text="cur.title"></p>
@@ -53,7 +53,7 @@
                 <div x-show="started && hasBar && !failed" x-cloak @pointerdown="poke()" @pointermove="poke()" @focusin="poke()" :class="ui ? 'opacity-100' : 'pointer-events-none opacity-0'"
                      class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 pb-3 pt-12 transition-opacity duration-300 sm:px-5 sm:pb-4" data-wave-bar>
                     <div class="flex items-center gap-2.5 text-white sm:gap-3.5">
-                        <button type="button" @click="toggle()" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0A6E6E] shadow-lg transition hover:scale-105" :aria-label="playing ? 'Pause' : 'Play'">
+                        <button type="button" @click="toggle()" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0284C7] shadow-lg transition hover:scale-105" :aria-label="playing ? 'Pause' : 'Play'">
                             <svg x-show="!playing" class="h-4 w-4 translate-x-px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
                             <svg x-show="playing" x-cloak class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
                         </button>
@@ -63,8 +63,8 @@
                              @keydown.arrow-left.prevent="seekBy(-5)" @keydown.arrow-right.prevent="seekBy(5)" @keydown.space.prevent="toggle()">
                             <svg viewBox="0 0 400 44" preserveAspectRatio="none" class="h-full w-full overflow-visible" aria-hidden="true">
                                 <defs>
-                                    <linearGradient :id="'wg' + uid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A6E6E"/><stop offset=".55" stop-color="#2DD4BF"/><stop offset="1" stop-color="#D4A017"/></linearGradient>
-                                    <linearGradient :id="'wf' + uid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".55"/><stop offset="1" stop-color="#0A6E6E" stop-opacity="0"/></linearGradient>
+                                    <linearGradient :id="'wg' + uid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284C7"/><stop offset=".55" stop-color="#2DD4BF"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
+                                    <linearGradient :id="'wf' + uid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".55"/><stop offset="1" stop-color="#0284C7" stop-opacity="0"/></linearGradient>
                                     <clipPath :id="'wc' + uid"><rect x="0" y="-4" :width="pct * 400" height="52"/></clipPath>
                                     <clipPath :id="'wb' + uid"><rect x="0" y="-4" :width="bufPct * 400" height="52"/></clipPath>
                                 </defs>
@@ -77,7 +77,7 @@
                                 </g>
                             </svg>
                             <span class="pointer-events-none absolute top-0 h-full w-px bg-white/60" :style="'left:' + (pct * 100) + '%'"></span>
-                            <span class="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#0A6E6E] shadow-[0_0_12px_rgba(45,212,191,.95)]" :style="'left:' + (pct * 100) + '%; top:' + (headY * 100) + '%'"></span>
+                            <span class="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#0284C7] shadow-[0_0_12px_rgba(45,212,191,.95)]" :style="'left:' + (pct * 100) + '%; top:' + (headY * 100) + '%'"></span>
                             <span x-show="hoverT !== null" x-cloak class="pointer-events-none absolute -top-7 -translate-x-1/2 rounded-md bg-black/80 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-white" :style="'left:' + hoverX + '%'" x-text="fmt(hoverT || 0)"></span>
                         </div>
                         <span class="hidden w-10 shrink-0 text-xs font-semibold tabular-nums text-white/70 sm:block sm:text-sm" x-text="fmt(dur)">0:00</span>
@@ -107,7 +107,7 @@
                 <div x-show="started && !ready && !failed" x-cloak class="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/30"><span class="h-12 w-12 animate-spin rounded-full border-4 border-white/25 border-t-white"></span></div>
                 <div x-show="failed" x-cloak class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/70 p-6 text-center text-white" role="alert">
                     <p class="text-sm font-medium sm:text-base">This video could not load right now.</p>
-                    <button type="button" @click="retry()" class="rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#0A6E6E]">Try again</button>
+                    <button type="button" @click="retry()" class="rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#0284C7]">Try again</button>
                 </div>
             </div>
 

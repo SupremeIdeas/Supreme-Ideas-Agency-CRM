@@ -64,14 +64,14 @@
     </section>
 
     {{-- Code: from zero to an eSIM --}}
-    <section class="relative -mt-8 rounded-t-[30px] bg-[#0D1B2A] px-4 pb-28 pt-16 text-white" aria-labelledby="dv-calls">
+    <section class="relative -mt-8 rounded-t-[30px] bg-[#1D1D1F] px-4 pb-28 pt-16 text-white" aria-labelledby="dv-calls">
         <div class="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
             <div>
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#F2CB5C]">Quick start</p>
                 <h2 id="dv-calls" class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">From an empty balance to a delivered eSIM</h2>
                 <ol class="mt-8 space-y-5">
                     @foreach ([['List plans', 'GET /catalogue returns what you can sell, with your price on every plan.'], ['Quote the price', 'POST /quote confirms the exact amount before you spend anything.'], ['Place the order', 'POST /orders with a unique reference. Hand the QR code to your customer.'], ['Confirm delivery', 'GET /orders/{reference} until the status is completed.']] as $i => [$t, $d])
-                        <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D4A017] text-sm font-bold text-[#0D1B2A]">{{ $i + 1 }}</span><div><p class="font-semibold text-white">{{ $t }}</p><p class="mt-0.5 text-[15px] leading-relaxed text-slate-300">{{ $d }}</p></div></li>
+                        <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FACC15] text-sm font-bold text-[#1D1D1F]">{{ $i + 1 }}</span><div><p class="font-semibold text-white">{{ $t }}</p><p class="mt-0.5 text-[15px] leading-relaxed text-slate-300">{{ $d }}</p></div></li>
                     @endforeach
                 </ol>
                 <a href="{{ route('developers.docs', 'quick-start') }}" wire:navigate class="nx-btn nx-btn--primary mt-8 !px-7 !py-3">Follow the full guide</a>
@@ -156,11 +156,11 @@
 
     {{-- Closing call to action --}}
     <section class="px-4 pb-24">
-        <div class="mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0A6E6E] to-[#0D1B2A] p-8 text-white sm:p-12">
+        <div class="mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0284C7] to-[#1D1D1F] p-8 text-white sm:p-12">
             <h2 class="max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">Place your first test order today</h2>
             <p class="mt-3 max-w-xl text-lg text-slate-100">Create an account, make a key, top up a small balance and send three calls. Questions go to our support team.</p>
             <div class="mt-7 flex flex-wrap gap-3">
-                <a href="{{ route('developers.docs', 'quick-start') }}" wire:navigate class="rounded-full bg-[#D4A017] px-7 py-3 text-sm font-bold text-[#0D1B2A] transition hover:brightness-110">Open the quick start</a>
+                <a href="{{ route('developers.docs', 'quick-start') }}" wire:navigate class="rounded-full bg-[#FACC15] px-7 py-3 text-sm font-bold text-[#1D1D1F] transition hover:brightness-110">Open the quick start</a>
                 @guest<a href="{{ route('register') }}" class="rounded-full px-7 py-3 text-sm font-bold text-white ring-1 ring-white/50 transition hover:bg-white/10">Create an account</a>@endguest
             </div>
         </div>
