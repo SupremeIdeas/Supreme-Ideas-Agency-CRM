@@ -9,6 +9,17 @@
 
 ## NEXT
 
+0z. **Fixed the reseeded logo's tagline position/scale to match the original lockup.** Follow-up to
+   `0y` below — after the font-corrected lockup shipped, owner flagged the tagline ("mastermind
+   behind your brand...") sat flush-left under "Supreme" and read small: *"Position the tagline
+   well as before and scale it Abit."* Measured the actual pre-reseed lockup (`git show` the prior
+   commit's PNG, numpy dark-pixel bounding-box detection) to get the real proportions rather than
+   eyeballing a fix: tagline height ≈29.8% of wordmark height, gap ≈13.8% of wordmark height, and
+   the tagline's right edge flush with the wordmark's right edge (i.e. right-aligned under
+   "Ideas", not left-aligned under "Supreme"). Applied those exact ratios to the supreme-display.ttf
+   composition and re-verified live via Playwright (`.ns-more__brand` on `/adminheavens`, both
+   themes) with the same password reset/restore discipline as the entries below.
+
 0y. **Reseeded the Supreme Ideas logo files with the correct wordmark font.** Owner flagged that
    `public/brand/supreme-ideas-light.png`/`supreme-ideas-dark.png`'s "Supreme Ideas" text wasn't
    set in the real current brand font, with a (low-res, 183x49) reference screenshot showing the
