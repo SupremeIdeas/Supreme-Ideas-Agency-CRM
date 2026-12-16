@@ -19,6 +19,10 @@ class WhiteLabelLicensePayment extends Model
 
     public const KIND_THEME_ADDON = 'theme_addon';
 
+    /** Supreme Ideas CRM Phase 6 — a Cohurt group's funding pool released on
+     *  customization approval, not a self-service wallet charge. */
+    public const KIND_COHURT_FUNDING = 'cohurt_funding';
+
     protected $fillable = [
         'white_label_instance_id', 'amount_usd', 'kind', 'payment_reference',
     ];

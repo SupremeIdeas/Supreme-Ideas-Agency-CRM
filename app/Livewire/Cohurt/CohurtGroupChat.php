@@ -3,10 +3,12 @@
 namespace App\Livewire\Cohurt;
 
 use App\Exceptions\InsufficientBalanceException;
+use App\Models\CohurtCustomizationRequest;
 use App\Models\CohurtGroup;
 use App\Models\CohurtMessage;
 use App\Services\Cohurt\CohurtApprovalService;
 use App\Services\Cohurt\CohurtFundingService;
+use App\Services\Cohurt\CohurtUpdateRequestService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Layout;
@@ -41,6 +43,8 @@ class CohurtGroupChat extends Component
     public ?string $fundingError = null;
 
     public ?string $fundingNotice = null;
+
+    public string $updateRequestText = '';
 
     public function mount(CohurtGroup $group): void
     {
@@ -81,6 +85,30 @@ class CohurtGroupChat extends Component
                 default => 'Could not submit the request.',
             };
         }
+    }
+
+    /** Phase 6 §5 — any member of an already-approved group asks for a feature/capability change. */
+    public function submitUpdateRequest(): void
+    {
+        $this->fundingError = null;
+        $this->validate(['updateRequestText' => 'required|string|max:2000']);
+
+        $group = CohurtGroup::findOrFail($this->groupId);
+        abort_unless($group->isMember(Auth::user()), 403);
+
+        $instance = $group->customizationRequests()
+            ->where('status', CohurtCustomizationRequest::STATUS_APPROVED)
+            ->latest('reviewed_at')->first()?->licensedInstance;
+
+        if (! $instance) {
+            $this->fundingError = 'This group does not have an issued license yet.';
+
+            return;
+        }
+
+        app(CohurtUpdateRequestService::class)->submit($instance, Auth::user(), $this->updateRequestText);
+        $this->reset('updateRequestText');
+        $this->fundingNotice = 'Update request sent — our team will follow up.';
     }
 
     public function send(): void
@@ -145,10 +173,24 @@ class CohurtGroupChat extends Component
     {
         $group = CohurtGroup::with(['members.user', 'product'])->findOrFail($this->groupId);
 
+        $approvedRequest = $group->status === CohurtGroup::STATUS_APPROVED
+            ? $group->customizationRequests()
+                ->where('status', \App\Models\CohurtCustomizationRequest::STATUS_APPROVED)
+                ->with('licensedInstance')
+                ->latest('reviewed_at')
+                ->first()
+            : null;
+
+        $updateRequests = $approvedRequest?->licensedInstance
+            ? $approvedRequest->licensedInstance->updateRequests()->latest()->get()
+            : collect();
+
         return view('livewire.cohurt.group-chat', [
             'group' => $group,
             'messages' => $group->messages()->with('user')->get(),
             'typingNames' => $this->whoIsTyping($group),
+            'approvedRequest' => $approvedRequest,
+            'updateRequests' => $updateRequests,
         ]);
     }
 }

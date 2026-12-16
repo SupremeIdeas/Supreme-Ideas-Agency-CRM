@@ -21,7 +21,7 @@ class Product extends Model
     public const NAARASIM = 'naarasim';
 
     protected $fillable = [
-        'key', 'name', 'description', 'is_active', 'api_base_url',
+        'key', 'name', 'description', 'is_active', 'api_base_url', 'getting_started_pdf_path',
     ];
 
     protected function casts(): array

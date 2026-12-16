@@ -41,6 +41,47 @@
             <p class="ns-small" style="margin-top:10px">Customization request submitted — awaiting Supreme Ideas review.</p>
         @elseif ($group->status === \App\Models\CohurtGroup::STATUS_APPROVED)
             <p class="ns-small" style="margin-top:10px;color:rgb(var(--nx-good))">Approved — cohurt ID <strong>{{ $group->cohurt_public_id }}</strong>.</p>
+
+            @if ($approvedRequest?->licensedInstance)
+                @php($instance = $approvedRequest->licensedInstance)
+                <div class="ns-card" style="margin-top:12px;background:rgb(var(--nx-surface-2))">
+                    <p class="ns-small" style="font-weight:600;margin-bottom:6px">Your license</p>
+                    <div x-data="{ copied: false, copy() { navigator.clipboard.writeText('{{ $instance->license_key }}').then(() => { this.copied = true; setTimeout(() => this.copied = false, 1600); }).catch(() => {}); } }"
+                        style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                        <code class="ns-small" style="padding:4px 8px;border-radius:6px;background:rgb(var(--nx-text)/0.08);letter-spacing:.5px">{{ $instance->license_key }}</code>
+                        <button type="button" x-on:click="copy" class="ns-cta ns-cta--pill" style="padding:4px 10px;font-size:12px">
+                            <span x-show="!copied">Copy</span><span x-show="copied" x-cloak>Copied</span>
+                        </button>
+                    </div>
+                    <p class="ns-small" style="margin-top:6px;color:rgb(var(--nx-text-2))">Tier: {{ ucfirst($instance->tier) }} · Status: {{ ucfirst($instance->status) }}</p>
+
+                    @if ($group->product->getting_started_pdf_path)
+                        <a href="{{ $group->product->getting_started_pdf_path }}" target="_blank" rel="noopener" class="ns-cta ns-cta--pill" style="margin-top:10px;display:inline-block">
+                            Download Getting Started guide
+                        </a>
+                    @endif
+
+                    <p class="ns-small" style="font-weight:600;margin-top:14px">Need a change?</p>
+                    <form wire:submit="submitUpdateRequest" style="margin-top:6px;display:flex;gap:8px;align-items:flex-start">
+                        <div style="flex:1">
+                            <textarea wire:model="updateRequestText" rows="2" placeholder="Describe the feature or change you need" class="ns-input" style="width:100%"></textarea>
+                            @error('updateRequestText') <p class="ns-small" style="color:rgb(var(--nx-bad))">{{ $message }}</p> @enderror
+                        </div>
+                        <button type="submit" class="ns-cta ns-cta--pill" style="flex:none" wire:loading.attr="disabled" wire:target="submitUpdateRequest">Send</button>
+                    </form>
+
+                    @if ($updateRequests->isNotEmpty())
+                        <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+                            @foreach ($updateRequests as $ur)
+                                <div class="ns-small" style="display:flex;justify-content:space-between;gap:8px">
+                                    <span>{{ \Illuminate\Support\Str::limit($ur->description, 60) }}</span>
+                                    <span style="color:rgb(var(--nx-text-2))">{{ ucfirst($ur->status) }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @endif
         @endif
 
         @if ($fundingNotice) <p class="ns-small" style="margin-top:8px;color:rgb(var(--nx-good))">{{ $fundingNotice }}</p> @endif

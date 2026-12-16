@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Models\CohurtCustomizationRequest;
+use App\Models\WhiteLabelLicensePayment;
 use App\Services\Cohurt\CohurtApprovalService;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -21,6 +22,9 @@ class CohurtApprovalManager extends Component
     public ?int $rejectingId = null;
 
     public string $rejectReason = '';
+
+    /** The single approved/rejected request currently expanded into its full oversight view (Phase 6 §4). */
+    public ?int $expandedId = null;
 
     public function mount(): void
     {
@@ -60,6 +64,12 @@ class CohurtApprovalManager extends Component
         $this->dispatch('nx-toast', type: 'success', message: 'Request rejected — contributors refunded.');
     }
 
+    /** Toggle the "everything about this licensed group in one place" detail panel (Phase 6 §4). */
+    public function toggleExpand(int $id): void
+    {
+        $this->expandedId = $this->expandedId === $id ? null : $id;
+    }
+
     public function render()
     {
         $pending = CohurtCustomizationRequest::with(['group.product', 'requestedBy:id,name,email', 'licensePlan'])
@@ -69,6 +79,18 @@ class CohurtApprovalManager extends Component
             ->whereIn('status', [CohurtCustomizationRequest::STATUS_APPROVED, CohurtCustomizationRequest::STATUS_REJECTED])
             ->latest()->limit(25)->get();
 
-        return view('livewire.admin.cohurt-approval-manager', compact('pending', 'recent'));
+        $expanded = null;
+        if ($this->expandedId !== null) {
+            $expanded = $recent->firstWhere('id', $this->expandedId);
+            if ($expanded) {
+                $expanded->setRelation('group', $expanded->group->load(['contributions.user']));
+                $expanded->payment = $expanded->licensedInstance
+                    ? WhiteLabelLicensePayment::where('white_label_instance_id', $expanded->licensedInstance->id)
+                        ->where('kind', WhiteLabelLicensePayment::KIND_COHURT_FUNDING)->first()
+                    : null;
+            }
+        }
+
+        return view('livewire.admin.cohurt-approval-manager', compact('pending', 'recent', 'expanded'));
     }
 }

@@ -308,23 +308,35 @@ class LicensedInstance extends Model
         return $this->hasMany(WhiteLabelLicensePayment::class, 'white_label_instance_id');
     }
 
+    /** Supreme Ideas CRM Phase 6 §5 — feature/capability requests raised against this license. */
+    public function updateRequests(): HasMany
+    {
+        return $this->hasMany(CohurtUpdateRequest::class);
+    }
+
     /** Prompt 21-EXT §4 — the single source of truth for how much has
      *  actually been paid toward this instance's license, summed from its
      *  own payment ledger rather than re-derived from price_usd (which is
      *  only ever what was CHARGED for the initial purchase, not a running
      *  total once a balance-completion payment follows it). */
     /**
-     * Sum of LICENSE payments only (initial + balance-completion) — the
-     * figure the Normal→Extended balance-completion math is built on.
-     * Deliberately excludes theme_addon payments: a custom-theme add-on is
-     * a separate purchase and must never let a merchant pay their way to
-     * Extended early just by picking an expensive theme tier (money-safety
-     * rule 1 — retail is never silently discounted).
+     * Sum of LICENSE payments only (initial + balance-completion +
+     * Cohurt-funding — all three are what the license itself cost, just paid
+     * by a different route) — the figure the Normal→Extended
+     * balance-completion math is built on. Deliberately excludes
+     * theme_addon payments: a custom-theme add-on is a separate purchase and
+     * must never let a merchant pay their way to Extended early just by
+     * picking an expensive theme tier (money-safety rule 1 — retail is
+     * never silently discounted).
      */
     public function amountPaidTotal(): float
     {
         return round((float) $this->payments()
-            ->whereIn('kind', [WhiteLabelLicensePayment::KIND_INITIAL, WhiteLabelLicensePayment::KIND_BALANCE_COMPLETION])
+            ->whereIn('kind', [
+                WhiteLabelLicensePayment::KIND_INITIAL,
+                WhiteLabelLicensePayment::KIND_BALANCE_COMPLETION,
+                WhiteLabelLicensePayment::KIND_COHURT_FUNDING,
+            ])
             ->sum('amount_usd'), 2);
     }
 

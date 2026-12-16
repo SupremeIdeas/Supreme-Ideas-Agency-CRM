@@ -7,7 +7,9 @@ use App\Models\CohurtGroup;
 use App\Models\LicensedInstance;
 use App\Models\User;
 use App\Models\WhiteLabelInstance;
+use App\Models\WhiteLabelLicensePayment;
 use App\Models\WhiteLabelLicensePlan;
+use App\Services\Platform\PlatformEarningsService;
 use App\Services\Updater\WhiteLabelLicenseService;
 use App\Support\Auditor;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +33,7 @@ class CohurtApprovalService
     public function __construct(
         private readonly CohurtFundingService $funding = new CohurtFundingService,
         private readonly WhiteLabelLicenseService $licenseService = new WhiteLabelLicenseService,
+        private readonly PlatformEarningsService $earnings = new PlatformEarningsService,
     ) {}
 
     /** The group owner asks Supreme Ideas to turn a funded group into a licensed install. */
@@ -95,6 +98,24 @@ class CohurtApprovalService
 
             $this->funding->releaseAll($group);
             $this->ensureCohurtIdentity($group);
+
+            // The Cohurt pool is real collected money, not a self-service wallet
+            // charge — but it still paid for a license, so it needs the exact same
+            // two-sided ledger entry WhiteLabelLicenseService::approveAndActivate()
+            // writes for every other acquisition route: an immutable payment row
+            // (so amountPaidTotal()/balanceToExtended() see it) and the matching
+            // platform-earnings accrual (so the revenue is recognized at all).
+            // Idempotent on $ref — a double-approve (already guarded above by the
+            // STATUS_PENDING check) would still no-op the accrual if it ever ran twice.
+            $amountCollected = $group->totalContributedUsd();
+            $ref = 'cohurt:'.$group->id.':'.$request->id;
+            WhiteLabelLicensePayment::create([
+                'white_label_instance_id' => $instance->id,
+                'amount_usd' => $amountCollected,
+                'kind' => WhiteLabelLicensePayment::KIND_COHURT_FUNDING,
+                'payment_reference' => $ref,
+            ]);
+            $this->earnings->accrue($amountCollected, 'cohurt_funding', 'plat-earn:'.$ref, 'Cohurt-funded license — '.$instance->brand_name);
 
             $request->forceFill([
                 'status' => CohurtCustomizationRequest::STATUS_APPROVED,

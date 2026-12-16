@@ -9,9 +9,53 @@
 
 ## NEXT
 
+0v. **Phase 6 is now fully built (§1-5 all done) — the Cohurt Funding & Licensing blueprint has
+   nothing left outstanding.** Two things happened this pass, in order:
+   1. **Fixed a real revenue-recognition gap in the §1-3 work committed in `0u` below**, found
+      while re-reading `WhiteLabelLicenseService::approveAndActivate()` to scope §4-5: that method
+      ALWAYS pairs a wallet charge with a `WhiteLabelLicensePayment` row AND a
+      `PlatformEarningsService::accrue()` call, but `CohurtApprovalService::approve()` did neither —
+      money had genuinely been collected and marked `released`, but it was invisible to
+      `amountPaidTotal()`/`balanceToExtended()` (would read $0 paid) and never recognized in the
+      platform earnings ledger at all. Fixed: `approve()` now writes a `WhiteLabelLicensePayment`
+      row (new `KIND_COHURT_FUNDING` constant, included in `amountPaidTotal()`'s whereIn — it's
+      genuinely license payment, unlike `theme_addon` which stays excluded) and calls
+      `$this->earnings->accrue(...)` with the exact same `'plat-earn:'.$ref` idempotency convention
+      every other acquisition path uses. Verified via tinker: `amountPaidTotal()` now correctly
+      shows the funded amount, the earnings ledger balance moves by exactly that amount, and a
+      simulated double-approve doesn't double-count (the existing STATUS_PENDING guard already
+      prevented re-entry, confirmed the ledger call is never reached twice).
+   2. **Built §4-5**: a `products.getting_started_pdf_path` column + a real dompdf-generated
+      "Getting Started" PDF per product (`php artisan products:generate-getting-started-pdf`,
+      reusable/idempotent, reusing the exact `Barryvdh\DomPDF\Facade\Pdf` + brand-color Blade
+      convention `pdf/white-label-project-intake.blade.php` already established) — one static
+      document per PRODUCT, not per instance, matching the blueprint's "every purchasing team or
+      individual gets the same transparent next-steps document" literally. The Cohurt group page
+      now shows, once `approved`: the real license key (copy-to-clipboard, Alpine pattern lifted
+      from the existing `developer-code.blade.php` component) + tier/status + the PDF download
+      link. Admin's `CohurtApprovalManager` "Recent decisions" rows are now clickable
+      (`toggleExpand()`) into the "everything about this licensed group in one place" oversight
+      view the blueprint's §4 asks for: license key, the revenue-recognition payment row, and the
+      full per-contributor contribution ledger together. §5's escalation surface is a new
+      `cohurt_update_requests` table/model (`open`/`shipped`/`closed`) that reuses
+      `SupportConversation`/`SupportMessage` as its actual ticket engine exactly as the blueprint
+      says to (escalated=true, `escalation_reason: cohurt_update_request`) — confirmed by both
+      tinker AND Playwright that a submitted request shows up unmodified in the existing staff
+      `Admin\SupportQueue` ("Escalated conversations land here"), so zero new admin surface was
+      needed for staff to see and act on these. Resolution/shipping is still explicitly Phase 9's
+      job, not built here, per the blueprint's own scoping.
+   - **Verified two ways again**: a tinker run covering the full funded→approved→update-request
+     chain (license key present, product PDF path present, payment row + earnings delta correct,
+     conversation escalated and queue-visible, `updateRequests()` relation correct), AND a full
+     Playwright pass through the real browser (member sees license key + copy button + PDF link +
+     submits an update request → admin's recent-decisions row expands into the full oversight
+     view with revenue-recognized line + contribution ledger → the escalated ticket shows up in
+     `Admin\SupportQueue` under the requester's name). Every seeded test user/group/instance/
+     conversation was deleted afterward and the admin password hash was restored and confirmed
+     byte-for-byte equal to its original value.
+
 0u. **Phase 6 §1-3 (Cohurt Funding & Licensing) built and verified end-to-end: the funding-pool
-   mechanic, the customization-request/approval loop, and real license issuance — the next step is
-   §4-5 polish (getting-started PDF, update-request ticket surface), not yet started.** Read
+   mechanic, the customization-request/approval loop, and real license issuance.** Read
    `docs/blueprint/SupremeIdeasCRM_Phase6_CohurtFundingLicensing.md` in full before touching this —
    its own §0 names the reuse ("Batch 6/7's already-built design... generalized"), but its §3.6 draft
    named a primitive this fork does not actually have: **checked directly against the real code
@@ -67,12 +111,10 @@
      → admin approves → member sees "Approved — cohurt ID COHURT-XXXXXXXX" with a real issued license
      key), with every seeded test group/user/instance cleaned up afterward and the admin password
      hash restored to its original value.
-   - **Deliberately not built in this pass** (§4-5 of the blueprint): the `getting_started_pdf_path`
-     download, the full "everything about this licensed group in one place" admin oversight view
-     (contribution ledger + payment row alongside the key), and the `cohurt_update_requests`
-     escalation-ticket surface (reuses `app/Services/Support`'s ticket engine — Phase 9's job to
-     actually resolve). Scoped out on purpose to keep this increment verifiable in one pass, not an
-     oversight.
+   - **§4-5 (getting-started PDF, admin oversight view, update-request escalation surface) were
+     deliberately scoped out of THIS pass to keep it verifiable in one go — see `0v` above for
+     where they were built next, including a real revenue-recognition gap this pass's own approval
+     path left behind.**
 
 0t. **Form Builder Phase 2/3 batch (tasks #83-88) complete: conditional field logic now actually
    evaluates, submission notification emails actually send, and a dedicated submissions

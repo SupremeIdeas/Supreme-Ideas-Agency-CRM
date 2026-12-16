@@ -66,7 +66,8 @@
             </thead>
             <tbody>
                 @forelse ($recent as $r)
-                    <tr class="border-b border-[rgb(var(--nx-line))]" wire:key="cohurt-recent-{{ $r->id }}">
+                    <tr class="border-b border-[rgb(var(--nx-line))] {{ $r->licensedInstance ? 'cursor-pointer hover:bg-[rgb(var(--nx-surface-2))]' : '' }}"
+                        wire:key="cohurt-recent-{{ $r->id }}" @if ($r->licensedInstance) wire:click="toggleExpand({{ $r->id }})" @endif>
                         <td class="px-4 py-3 text-[rgb(var(--nx-text-2))]">{{ $r->group->name }}</td>
                         <td class="px-4 py-3">
                             @if ($r->status === 'approved')
@@ -77,13 +78,44 @@
                         </td>
                         <td class="px-4 py-3 text-xs text-[rgb(var(--nx-text-2))]">
                             @if ($r->licensedInstance)
-                                Issued (ID #{{ $r->licensedInstance->id }})
+                                Issued (ID #{{ $r->licensedInstance->id }}) — {{ $expandedId === $r->id ? 'hide' : 'view' }} details
                             @else
                                 —
                             @endif
                         </td>
                         <td class="px-4 py-3 text-xs text-[rgb(var(--nx-text-2))]">{{ $r->reviewed_at?->diffForHumans() ?? $r->updated_at?->diffForHumans() }}</td>
                     </tr>
+                    @if ($expanded && $expanded->id === $r->id)
+                        <tr wire:key="cohurt-recent-{{ $r->id }}-detail" class="border-b border-[rgb(var(--nx-line))] bg-[rgb(var(--nx-surface-2))]">
+                            <td colspan="4" class="px-4 py-4">
+                                <p class="text-xs font-semibold text-[rgb(var(--nx-text))]">License</p>
+                                <p class="mt-1 font-mono text-xs text-[rgb(var(--nx-text-2))]">{{ $expanded->licensedInstance->license_key }}</p>
+                                <p class="mt-1 text-xs text-[rgb(var(--nx-text-2))]">Tier: {{ ucfirst($expanded->licensedInstance->tier) }} · Status: {{ ucfirst($expanded->licensedInstance->status) }} · Product: {{ $expanded->group->product->name }}</p>
+
+                                @if ($expanded->payment)
+                                    <p class="mt-3 text-xs font-semibold text-[rgb(var(--nx-text))]">Revenue recognized</p>
+                                    <p class="mt-1 text-xs text-[rgb(var(--nx-text-2))]">${{ number_format($expanded->payment->amount_usd, 2) }} · ref {{ $expanded->payment->payment_reference }} · {{ $expanded->payment->created_at->format('M j, Y') }}</p>
+                                @endif
+
+                                <p class="mt-3 text-xs font-semibold text-[rgb(var(--nx-text))]">Contribution ledger</p>
+                                <table class="mt-1 w-full text-xs">
+                                    <thead>
+                                        <tr class="text-left text-[rgb(var(--nx-text-2))]"><th class="py-1 pr-4">Contributor</th><th class="py-1 pr-4">Amount</th><th class="py-1 pr-4">Status</th><th class="py-1">Date</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($expanded->group->contributions as $c)
+                                            <tr class="text-[rgb(var(--nx-text-2))]">
+                                                <td class="py-1 pr-4">{{ $c->user->name }}</td>
+                                                <td class="py-1 pr-4">${{ number_format($c->amount_usd, 2) }}</td>
+                                                <td class="py-1 pr-4">{{ ucfirst($c->status) }}</td>
+                                                <td class="py-1">{{ $c->created_at->format('M j, Y') }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    @endif
                 @empty
                     <tr><td colspan="4" class="px-4 py-8 text-center text-sm text-[rgb(var(--nx-text-2))]">No decisions yet.</td></tr>
                 @endforelse
